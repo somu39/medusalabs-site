@@ -1,0 +1,339 @@
+{
+  "_help": "Edit this file (or use the manager later). Sources that fail are skipped, never fatal. Weights decide what ranks higher: VFX / CG / simulation terms are boosted on purpose.",
+  "autopublish": true,
+  "providers": [
+    "claude",
+    "gemini",
+    "rules"
+  ],
+  "models": {
+    "claude": "claude-sonnet-5-5",
+    "gemini": [
+      "gemini-3.5-flash",
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "limits": {
+    "stories": 6,
+    "briefs": 4,
+    "max_per_source": 2,
+    "min_vfx_stories": 2,
+    "min_items_to_publish": 5,
+    "news_max_age_days": 5,
+    "research_max_age_days": 12,
+    "candidates_for_llm": 30,
+    "max_research": 2,
+    "min_general": 2,
+    "max_vfx": 4,
+    "brief_max_research": 1,
+    "brief_max_vfx": 2,
+    "depth_words": {
+      "short": 0,
+      "standard": 150,
+      "deep": 280
+    },
+    "llm_text_chars": 1400
+  },
+  "sources": [
+    {
+      "id": "hf-blog",
+      "name": "Hugging Face",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "weight": 2
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA Technical Blog",
+      "type": "rss",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "weight": 2
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "type": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "weight": 2
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "weight": 2
+    },
+    {
+      "id": "verge-ai",
+      "name": "The Verge AI",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "weight": 1
+    },
+    {
+      "id": "mit-tr",
+      "name": "MIT Technology Review",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "weight": 1
+    },
+    {
+      "id": "fxguide",
+      "name": "fxguide",
+      "type": "rss",
+      "url": "https://www.fxguide.com/feed/",
+      "weight": 3
+    },
+    {
+      "id": "cgchannel",
+      "name": "CG Channel",
+      "type": "rss",
+      "url": "https://www.cgchannel.com/feed/",
+      "weight": 3
+    },
+    {
+      "id": "cartoonbrew",
+      "name": "Cartoon Brew",
+      "type": "rss",
+      "url": "https://www.cartoonbrew.com/feed",
+      "weight": 2
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "type": "rss",
+      "url": "https://www.blender.org/feed/",
+      "weight": 2
+    },
+    {
+      "id": "sidefx",
+      "name": "SideFX",
+      "type": "rss",
+      "url": "https://www.sidefx.com/feed/",
+      "weight": 3,
+      "enabled": false,
+      "note": "no public feed found"
+    },
+    {
+      "id": "arxiv-gr",
+      "name": "arXiv Graphics",
+      "type": "arxiv",
+      "query": "cat:cs.GR",
+      "max": 25,
+      "weight": 2
+    },
+    {
+      "id": "arxiv-cv-sim",
+      "name": "arXiv Vision + Simulation",
+      "type": "arxiv",
+      "query": "cat:cs.CV AND (all:simulation OR all:\"neural rendering\" OR all:\"gaussian splatting\" OR all:animation OR all:\"video generation\" OR all:\"3D generation\")",
+      "max": 20,
+      "weight": 2
+    },
+    {
+      "id": "arxiv-agents",
+      "name": "arXiv Agents",
+      "type": "arxiv",
+      "query": "cat:cs.AI AND (all:agent OR all:\"tool use\")",
+      "max": 12,
+      "weight": 1
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News",
+      "type": "hn",
+      "query": "AI",
+      "min_points": 80,
+      "weight": 1
+    },
+    {
+      "id": "80lv",
+      "name": "80 Level",
+      "type": "rss",
+      "url": "https://80.lv/feed",
+      "weight": 2
+    },
+    {
+      "id": "ars-ai",
+      "name": "Ars Technica",
+      "type": "rss",
+      "url": "https://arstechnica.com/ai/feed/",
+      "weight": 1
+    },
+    {
+      "id": "mit-news",
+      "name": "MIT News",
+      "type": "rss",
+      "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml",
+      "weight": 1
+    },
+    {
+      "id": "google-research",
+      "name": "Google Research",
+      "type": "rss",
+      "url": "https://research.google/blog/rss/",
+      "weight": 1
+    },
+    {
+      "id": "stat-health",
+      "name": "STAT (AI in health)",
+      "type": "rss",
+      "url": "https://www.statnews.com/category/health-tech/feed/",
+      "weight": 1,
+      "requires": [
+        "ai",
+        "artificial intelligence",
+        "machine learning",
+        "llm",
+        "chatbot"
+      ]
+    }
+  ],
+  "weights": {
+    "vfx": {
+      "houdini": 7,
+      "sidefx": 7,
+      "vfx": 6,
+      "visual effects": 6,
+      "cgi": 5,
+      "computer graphics": 5,
+      "openusd": 6,
+      "usd": 3,
+      "solaris": 4,
+      "karma": 4,
+      "simulation": 4,
+      "cloth": 5,
+      "vellum": 6,
+      "hair": 3,
+      "groom": 4,
+      "muscle": 4,
+      "fluid": 3,
+      "physics": 2,
+      "rigging": 4,
+      "kinefx": 6,
+      "rendering": 3,
+      "ray tracing": 3,
+      "path tracing": 4,
+      "neural rendering": 5,
+      "gaussian splatting": 5,
+      "nerf": 4,
+      "materialx": 5,
+      "shader": 3,
+      "motion capture": 4,
+      "mocap": 4,
+      "animation": 3,
+      "character": 2,
+      "digital human": 4,
+      "3d generation": 4,
+      "text-to-3d": 4,
+      "mesh": 2,
+      "video generation": 4,
+      "generative video": 4,
+      "diffusion": 2,
+      "blender": 4,
+      "unreal": 3,
+      "omniverse": 4,
+      "pixar": 4,
+      "weta": 4,
+      "industrial light": 5,
+      "compositing": 4,
+      "nuke": 5,
+      "pipeline": 2,
+      "post-production": 3,
+      "film": 1,
+      "game engine": 3
+    },
+    "ai": {
+      "agent": 2,
+      "agents": 2,
+      "open-source": 2,
+      "open source": 2,
+      "release": 1,
+      "benchmark": 1,
+      "model": 1,
+      "multimodal": 2,
+      "reasoning": 1,
+      "tool use": 2,
+      "mcp": 3,
+      "fine-tun": 2,
+      "local": 1,
+      "launch": 1,
+      "announce": 1
+    },
+    "penalty": {
+      "how to": 4,
+      "tutorial": 4,
+      "tips": 3,
+      "beginner": 3,
+      "learn ": 2,
+      "watch": 2,
+      "free tools": 3,
+      "download": 1,
+      "deal": 3,
+      "giveaway": 4,
+      "best ": 2,
+      "top 10": 4,
+      "release date": 2,
+      "u.s. release": 2,
+      "shortlist": 2,
+      "box office": 2,
+      "trailer": 2,
+      "default cube": 2,
+      "festival": 2,
+      "oscars": 2,
+      "diary": 2,
+      "sets april": 2
+    }
+  },
+  "categories": {
+    "VFX & CG": {
+      "min_vfx_score": 6
+    },
+    "Agents": {
+      "terms": [
+        "agent",
+        "agents",
+        "tool use",
+        "mcp",
+        "workflow",
+        "autonomous"
+      ]
+    },
+    "Tools": {
+      "terms": [
+        "tool",
+        "library",
+        "plugin",
+        "app",
+        "sdk",
+        "framework",
+        "release",
+        "launch",
+        "open-source",
+        "open source",
+        "api"
+      ]
+    },
+    "Models": {
+      "terms": [
+        "model",
+        "llm",
+        "language model",
+        "diffusion",
+        "gpt",
+        "gemini",
+        "claude",
+        "llama",
+        "benchmark",
+        "multimodal"
+      ]
+    }
+  },
+  "allowed_categories": [
+    "Models",
+    "Agents",
+    "Tools",
+    "Research",
+    "VFX & CG"
+  ]
+}

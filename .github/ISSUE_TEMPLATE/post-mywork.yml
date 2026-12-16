@@ -1,0 +1,30 @@
+name: Post to My Work
+description: Publish a tool update, research note or project news to the "My Work" tab (works from your phone)
+title: "Post: "
+labels: ["post-mywork"]
+body:
+  - type: input
+    id: title
+    attributes: {label: Title}
+    validations: {required: true}
+  - type: input
+    id: summary
+    attributes: {label: One-line summary, description: Shown on the card.}
+  - type: textarea
+    id: details
+    attributes: {label: Details, description: "Separate paragraphs with a blank line."}
+  - type: dropdown
+    id: type
+    attributes: {label: Type, options: [Tool news, Research note, Project update]}
+  - type: input
+    id: link
+    attributes: {label: Link, description: "Download or project page (https://...)"}
+  - type: input
+    id: video
+    attributes: {label: Video (YouTube link, optional)}
+  - type: input
+    id: when
+    attributes: {label: "Publish on (optional, YYYY-MM-DD)", description: Leave empty to publish now.}
+  - type: dropdown
+    id: lead
+    attributes: {label: Pin as lead story?, options: ["No", "Yes"]}

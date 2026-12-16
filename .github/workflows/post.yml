@@ -1,0 +1,27 @@
+name: Post to My Work
+on:
+  issues: {types: [opened]}
+permissions: {contents: write, pages: write, id-token: write, issues: write}
+jobs:
+  add:
+    # only the repository owner can post, and only through the form label
+    if: ${{ github.event.issue.user.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'post-mywork') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Add the post
+        env: {ISSUE_BODY: "${{ github.event.issue.body }}"}
+        run: python -X utf8 -I agent/post_mywork.py
+      - name: Commit and close the issue
+        env: {GH_TOKEN: "${{ github.token }}", NUM: "${{ github.event.issue.number }}"}
+        run: |
+          git config user.name "medusalabs-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add site/data/mywork.json
+          git commit -m "My Work post from issue #$NUM" && git push
+          gh issue close "$NUM" --comment "Posted. The site updates in about a minute."
+  deploy:
+    needs: add
+    uses: ./.github/workflows/deploy.yml

@@ -1,0 +1,10 @@
+# never publish or sync-to-git these
+backups/
+manager/
+agent/out/
+agent/logs/
+agent/__pycache__/
+agent/secrets*.json
+*.env
+.env*
+secrets*.json

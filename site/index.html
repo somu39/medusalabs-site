@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedusaLabs — CFX &amp; VFX Studio (demo)</title>
+<meta name="description" content="Demo portfolio: cloth, hair, muscle and FX for film. Built as a free, zero-cost static site.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("medusa-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta name="theme-color" content="#fbf7f1">
+<link rel="icon" type="image/svg+xml" href="assets/logo_mark_perfect.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="mk" data-mark></span>MedusaLabs</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#craft">Craft</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="tools.html" class="keep">Tools</a>
+    <a href="ai.html" class="keep">AI Dev</a>
+    <a href="#contact" class="pill">Let's talk</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">CFX · Cloth · Hair · Muscle · FX</p>
+      <h1 class="reveal">
+        <span class="line"><span>We help digital</span></span>
+        <span class="line"><span>characters <em>move</em></span></span>
+        <span class="line"><span>and feel <em>alive.</em></span></span>
+      </h1>
+      <p class="lead reveal">Hi, we're MedusaLabs. We make cloth, hair and muscle behave beautifully on screen. Move your mouse over the hero and say hello to the wind.</p>
+      <div class="cta reveal">
+        <a href="#work" class="btn primary">See the work <span>→</span></a>
+        <a href="#contact" class="btn ghost">Start a project</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Karma</span><span>Houdini</span><span>Vellum</span><span>KineFX</span><span>Solaris</span><span>MaterialX</span><span>Groom</span><span>Muscle</span><span>PDG</span>
+      <span>Karma</span><span>Houdini</span><span>Vellum</span><span>KineFX</span><span>Solaris</span><span>MaterialX</span><span>Groom</span><span>Muscle</span><span>PDG</span>
+    </div>
+  </div>
+
+  <section id="work" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Shots that <em>breathe</em></h2>
+    </div>
+    <div class="grid">
+      <article class="card c1 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Silk in the Wind</h3><p>Vellum cloth · Karma</p></div>
+        <span class="num">01</span>
+      </article>
+      <article class="card c2 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Mane</h3><p>Hair groom · Guides</p></div>
+        <span class="num">02</span>
+      </article>
+      <article class="card c3 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Under the Skin</h3><p>Muscle &amp; flesh sim</p></div>
+        <span class="num">03</span>
+      </article>
+      <article class="card c4 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Ember Run</h3><p>Pyro FX · Solaris</p></div>
+        <span class="num">04</span>
+      </article>
+      <article class="card c5 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Tidal</h3><p>Ocean · Whitewater</p></div>
+        <span class="num">05</span>
+      </article>
+      <article class="card c6 reveal" data-tilt>
+        <div class="art"><i></i><i></i><i></i></div>
+        <div class="meta"><h3>Wild Terrain</h3><p>Procedural environments</p></div>
+        <span class="num">06</span>
+      </article>
+    </div>
+    <p class="note reveal">Placeholder visuals — swap in real stills and reels (embed from YouTube or Vimeo to keep hosting free).</p>
+  </section>
+
+  <section id="craft" class="section split">
+    <div class="section-head reveal">
+      <p class="eyebrow">Craft</p>
+      <h2>Simulation with <em>intent</em></h2>
+      <p class="lead">Physics gets you most of the way. Art direction gets you the rest.</p>
+    </div>
+    <ul class="skills">
+      <li class="reveal"><b>01</b><div><h3>Cloth &amp; Vellum</h3><p>Garments, flags, soft bodies and constraints that hold up in close-up.</p></div></li>
+      <li class="reveal"><b>02</b><div><h3>Hair &amp; Groom</h3><p>Guides, clumping and wind-driven dynamics that stay controllable.</p></div></li>
+      <li class="reveal"><b>03</b><div><h3>Muscle &amp; KineFX</h3><p>Skin slide, jiggle and rig-driven deformation on animated characters.</p></div></li>
+      <li class="reveal"><b>04</b><div><h3>Lighting &amp; Render</h3><p>Karma and MaterialX look-dev, lit and delivered with clean AOVs.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="stats section">
+    <div class="stat reveal"><strong data-count="120">0</strong><span>Shots delivered</span></div>
+    <div class="stat reveal"><strong data-count="8">0</strong><span>Years of sim</span></div>
+    <div class="stat reveal"><strong data-count="24">0</strong><span>Hour turnarounds</span></div>
+    <div class="stat reveal"><strong data-count="100">0</strong><span>% Houdini</span></div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Process</p>
+      <h2>From brief to <em>final frame</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h3>Brief &amp; reference</h3><p>We lock the look, timing and technical limits.</p></li>
+      <li class="reveal"><span>2</span><h3>Setup &amp; blocking</h3><p>Fast, low-res passes to approve motion early.</p></li>
+      <li class="reveal"><span>3</span><h3>Sim &amp; refine</h3><p>High-res caches, art-directed tweaks, review rounds.</p></li>
+      <li class="reveal"><span>4</span><h3>Render &amp; deliver</h3><p>Karma passes, EXR sequences, handoff ready.</p></li>
+    </ol>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="about-photo reveal">
+      <div class="ring"><div class="face"><img src="assets/somesh.jpg" alt="Portrait of Somesh Das, founder of MedusaLabs" width="400" height="400" loading="lazy"></div></div>
+      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+      <div class="tagcard"><b>Somesh Das</b><span>Founder &middot; CFX &amp; Houdini TD</span></div>
+    </div>
+    <div class="about-copy">
+      <div class="section-head reveal">
+        <p class="eyebrow">About</p>
+        <h2>The person behind <em>the sim</em></h2>
+      </div>
+      <p class="lead reveal">Hi, I'm Somesh. I make digital characters move &mdash; cloth, hair and muscle &mdash; and I build the Houdini tools that make that work faster and repeatable.</p>
+      <p class="reveal">MedusaLabs started as a way to share the tools I use every day. Today it is a small studio for character effects, lighting and look-dev, plus a shelf of production tools and notes on building with AI.</p>
+      <ul class="chips reveal"><li>Cloth &amp; Vellum</li><li>Hair &amp; Groom</li><li>Muscle &amp; KineFX</li><li>Karma &amp; MaterialX</li><li>TOPs / PDG</li><li>Procedural FX</li></ul>
+      <p class="reveal"><a class="btn primary" href="#contact">Work with me</a> <a class="btn ghost" href="tools.html">See my tools</a></p>
+      <p class="note reveal">Placeholder bio &mdash; tell me what to change.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="bigmark" data-mark aria-hidden="true"></div>
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Got a shot that needs a <em>hand?</em></h2>
+      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <p class="note">Demo address — replace with your own. A free form service can be added later.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="fmark"><i data-mark></i>© <span id="yr"></span> MedusaLabs — demo site</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

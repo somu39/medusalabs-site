@@ -1,0 +1,68 @@
+{
+  "updated": "2026-12-16T16:24:12.415Z",
+  "items": [
+    {
+      "id": "w1",
+      "section": "mywork",
+      "kind": "tool",
+      "cat": "Tool news",
+      "hue": 24,
+      "art": "stack",
+      "read": 3,
+      "featured": true,
+      "title": "Shot Sculpt Cluster: sculpt animated bodies with soft handles",
+      "blurb": "A Houdini tool that lets you push and shape a character shot with point handles and falloff, without breaking the animation underneath.",
+      "mark": "point handles and falloff",
+      "body": [
+        "Placeholder text. Describe what the tool does in two or three sentences, who it is for and what problem it removes from a shot.",
+        "Add a short how-to, a link to the download and the Houdini version it was tested on."
+      ],
+      "source": {
+        "name": "MedusaLabs",
+        "url": ""
+      },
+      "date": "2026-12-16",
+      "sample": true
+    },
+    {
+      "id": "w2",
+      "section": "mywork",
+      "kind": "tool",
+      "cat": "Tool news",
+      "hue": 342,
+      "art": "graph",
+      "read": 3,
+      "title": "Karma Render Manager: queue renders without leaving Houdini",
+      "blurb": "A small farm manager for Karma: jobs, progress and logs in one window, with the job list saved next to your hip file.",
+      "body": [
+        "Placeholder text for the Karma Render Manager post."
+      ],
+      "source": {
+        "name": "MedusaLabs",
+        "url": ""
+      },
+      "date": "2026-12-16",
+      "sample": true
+    },
+    {
+      "id": "w3",
+      "section": "mywork",
+      "kind": "research",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 6,
+      "title": "Research note: wind-driven cloth that stays art-directable",
+      "blurb": "Notes from my tests on guiding Vellum cloth with a velocity field, and where the approach breaks down.",
+      "body": [
+        "Placeholder text. Summarise the question, the method, what you measured and what you would try next."
+      ],
+      "source": {
+        "name": "MedusaLabs",
+        "url": ""
+      },
+      "date": "2026-12-16",
+      "sample": true
+    }
+  ]
+}
