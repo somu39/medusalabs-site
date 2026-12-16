@@ -1,6 +1,6 @@
 name: Daily AI news
 on:
-  schedule: [{cron: "20 5 * * *"}]   # every day 05:20 UTC, no PC needed
+  schedule: [{cron: "20 5 * * *"}]   # set by the manager (UTC)
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write, issues: write}
 concurrency: {group: agent, cancel-in-progress: false}

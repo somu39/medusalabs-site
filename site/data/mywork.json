@@ -22,7 +22,8 @@
         "url": ""
       },
       "date": "2026-12-16",
-      "sample": true
+      "sample": true,
+      "hidden": true
     },
     {
       "id": "w2",
@@ -42,7 +43,8 @@
         "url": ""
       },
       "date": "2026-12-16",
-      "sample": true
+      "sample": true,
+      "hidden": true
     },
     {
       "id": "w3",
@@ -62,7 +64,8 @@
         "url": ""
       },
       "date": "2026-12-16",
-      "sample": true
+      "sample": true,
+      "hidden": true
     }
   ]
 }

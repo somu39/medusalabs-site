@@ -55,4 +55,5 @@ def main() -> int:
     print(f"added: {item['title']} ({'scheduled ' + item['publishAt'] if 'publishAt' in item else 'live on next deploy'})")
     return 0
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

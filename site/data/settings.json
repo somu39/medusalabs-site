@@ -1,0 +1,10 @@
+{
+  "ai": {
+    "background": "dot-matrix",
+    "switcher": true
+  },
+  "tools": {
+    "background": "node-network",
+    "switcher": true
+  }
+}

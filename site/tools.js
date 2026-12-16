@@ -312,8 +312,9 @@
      Backgrounds live in /backgrounds. Pick one with ?bg=node-network or ?bg=tool-graph,
      or use the "Background" switcher (bottom-left). When you decide: set BG_DEFAULT,
      set SHOW_SWITCHER = false, and delete the file you don't need. */
-  const BG_DEFAULT = 'node-network';
-  const SHOW_SWITCHER = true;
+  let BG_DEFAULT = 'node-network';
+  let SHOW_SWITCHER = true;
+  function bootBG() {
   const bgCv = $('#bg'); if (!bgCv || !window.MedusaBG) return;
   let stopBG = null, current = null;
   const sw = SHOW_SWITCHER ? document.createElement('div') : null;
@@ -333,6 +334,8 @@
     document.body.appendChild(sw); sw.querySelectorAll('button').forEach(bindCursor);
   }
   let want = new URLSearchParams(location.search).get('bg');
-  if (!want) { try { want = localStorage.getItem('medusa-bg'); } catch (e) {} }
+  if (!want && SHOW_SWITCHER) { try { want = localStorage.getItem('medusa-bg'); } catch (e) {} }
   setBG(want || BG_DEFAULT, false);
+  }
+  fetch('data/settings.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((c) => { const o = (c && c.tools) || {}; if (o.background) BG_DEFAULT = o.background; if ('switcher' in o) SHOW_SWITCHER = !!o.switcher; bootBG(); });
 })();

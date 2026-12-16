@@ -412,9 +412,9 @@
      Backgrounds live in /backgrounds. Pick one with ?bg=dot-matrix, dot-tide, dot-galaxy, dot-morph, ai-layers or neuron-bloom, or use the
      "Background" switcher (bottom-left). When you decide: set BG_DEFAULT, set SHOW_SWITCHER = false
      and delete the file you don't need. */
-  const BG_DEFAULT = 'dot-matrix', SHOW_SWITCHER = true;
+  let BG_DEFAULT = 'dot-matrix', SHOW_SWITCHER = true;
   const bgCv = $('#bg');
-  if (bgCv && window.MedusaBG) {
+  const bootBG = () => { if (bgCv && window.MedusaBG) {
     let stopBG = null, current = null;
     const sw = SHOW_SWITCHER ? document.createElement('div') : null;
     const setBG = (name, remember = true) => {
@@ -432,6 +432,7 @@
       sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setBG(b.dataset.bg); });
       document.body.appendChild(sw); $$('button', sw).forEach(bindCursor);
     }
-    setBG(new URLSearchParams(location.search).get('bg') || store.get('medusa-ai-bg', null) || BG_DEFAULT, false);
-  }
+    setBG(new URLSearchParams(location.search).get('bg') || (SHOW_SWITCHER ? store.get('medusa-ai-bg', null) : null) || BG_DEFAULT, false);
+  } };
+  fetch('data/settings.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((c) => { const o = (c && c.ai) || {}; if (o.background) BG_DEFAULT = o.background; if ('switcher' in o) SHOW_SWITCHER = !!o.switcher; bootBG(); });
 })();

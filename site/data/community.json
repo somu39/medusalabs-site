@@ -1,152 +1,7 @@
 {
-  "updated": "2026-12-16T17:30:44+00:00",
+  "updated": "2026-12-16T19:16:36+00:00",
   "generator": "gemini",
   "items": [
-    {
-      "id": "ad2bfa0f04",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
-      "read": 1,
-      "featured": true,
-      "depth": "short",
-      "title": "Check out DNEG’s ass-kicking VFX breakdown for Street Fighter",
-      "blurb": "DNEG has released a VFX breakdown showcasing its digital work for the live-action Street Fighter film adaptation.",
-      "body": [
-        "Visual effects studio DNEG has released a VFX breakdown video highlighting its work on the live-action movie adaptation of Capcom’s Street Fighter video game franchise. The breakdown showcases a range of visual effects built to enhance the film's martial arts combat sequences.",
-        "Specific shots featured in the video include wire removals, face replacements, digital doubles, and practical impact effects. DNEG also created custom CG elements for signature character gear—including Chun Li’s knife and Vega’s mask and claw—as well as energy FX for M. Bison’s signature 'Psycho Crusher' move, culminating in an extended look at an energetic bar fight sequence."
-      ],
-      "takeaways": [
-        "DNEG released a VFX breakdown reel for the live-action Street Fighter adaptation.",
-        "Work featured digital doubles, face replacements, wire removals, and impact FX.",
-        "Showcases character-specific assets including Vega's mask and M. Bison's Psycho Crusher effects."
-      ],
-      "topics": [
-        "vfx",
-        "physics"
-      ],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "cRa6bqO3mXw"
-        }
-      ],
-      "source": {
-        "name": "CG Channel",
-        "url": "https://www.cgchannel.com/2026/12/check-out-dnegs-ass-kicking-vfx-breakdown-for-street-fighter/"
-      },
-      "date": "2026-12-16",
-      "auto": true
-    },
-    {
-      "id": "a9451cd08c",
-      "section": "community",
-      "kind": "research",
-      "cat": "Research",
-      "hue": 258,
-      "art": "wave",
-      "read": 2,
-      "featured": false,
-      "depth": "standard",
-      "title": "Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans",
-      "blurb": "Design2Real pairs a coding agent with a video diffusion model to create view-consistent 3D indoor walkthrough videos from 2D floor plans.",
-      "body": [
-        "Researchers have introduced Design2Real, a video generation framework designed to produce architectural walkthroughs from 2D floor plans, style prompts, and furniture reference images. Standard layout-conditioned generators often suffer from 3D layout drift, object interference, and appearance loss across extended camera movements.",
-        "To resolve these issues, Design2Real couples a coding agent with a pretrained reference-to-video model centered around an editable 3D scene program. The agent converts 2D floor plans into verified 3D box programs rendered into Depth-UV-Front (DUVF) proxy videos to control camera views. It uses region-routed LoRA conditioning to apply reference textures to targeted areas without cross-object interference, alongside a 3D persistent memory that caches object appearances to prevent drift when revisits occur.",
-        "In evaluations across 36 floor-plan designs, Design2Real reduced camera pose errors by up to 46% and doubled 3D layout mIoU compared to existing layout-conditioned models.",
-        "Provides architectural visualization artists and developers a reliable method for generating view-consistent indoor video walkthroughs directly from 2D layouts."
-      ],
-      "takeaways": [
-        "Pairs an agentic 3D scene programmer with a video model to maintain 3D layout consistency.",
-        "Uses region-routed LoRA conditioning to eliminate cross-object appearance interference.",
-        "Caches persistent 3D object IDs to prevent visual drift when furniture reappears across clips."
-      ],
-      "topics": [
-        "video generation"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.24569v1"
-      },
-      "date": "2026-12-15",
-      "auto": true
-    },
-    {
-      "id": "a64509c1fa",
-      "section": "community",
-      "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 2,
-      "featured": false,
-      "depth": "short",
-      "title": "Brazil's Nubank will provide an MCP server for AI agents",
-      "blurb": "Brazilian neobank Nubank is opening an MCP server that lets user-authorized AI agents check account details and initiate Pix e-commerce payments.",
-      "body": [
-        "Brazilian financial institution Nubank has announced support for an official Model Context Protocol (MCP) server, allowing customers to connect AI agents directly to their accounts. Compatible with tools like ChatGPT, Claude, and Grok Bot, the connection lets authorized AI assistants view balance details, inspect card information, and stage payment requests.",
-        "Security remains centered on the bank's mobile application. All AI-initiated payments require explicit manual approval from the user within the app, and customers can configure daily and per-transaction spending limits. Launching initially via a waitlist in Brazil, the integration currently supports Pix e-commerce purchases while excluding personal transfers and card transactions."
-      ],
-      "takeaways": [
-        "Nubank provides an open MCP server for AI agents to connect to consumer bank accounts.",
-        "Supports account queries and Pix payment staging for compatible bots like Claude and ChatGPT.",
-        "Requires manual in-app approval for every transaction and enforces daily spending limits."
-      ],
-      "topics": [
-        "mcp",
-        "agents"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://nu-mcp.nubank.com.br/?lang=en"
-      },
-      "date": "2026-12-15",
-      "auto": true
-    },
-    {
-      "id": "a5bd7598fa",
-      "section": "community",
-      "kind": "news",
-      "cat": "Models",
-      "hue": 24,
-      "art": "stack",
-      "read": 2,
-      "featured": false,
-      "depth": "standard",
-      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-      "blurb": "NVIDIA has launched Nemotron 3.5 Decision, an open 8B parameter model designed to make fast categorical choices for AI agents without generating text.",
-      "body": [
-        "NVIDIA has released Nemotron 3.5 Decision, an open-weights 8-billion-parameter model designed to handle bounded choice tasks in AI agent pipelines. Instead of generating text responses that require downstream parsing, the model accepts a state, a question, and a set of predefined options, returning probability scores for each choice in a single pass.",
-        "The model features two operational modes: a fast mode that evaluates multiple questions against a single state read to reduce compute, and an accurate mode that processes the state alongside each question for complex contexts. Output probabilities allow agent architectures to route low-confidence choices to larger reasoning models or human operators.",
-        "NVIDIA reports that decision-making calls account for over 20% of requests on OpenRouter as agentic workflows expand. Nemotron 3.5 Decision currently leads Hugging Face's Decision Index for 5B-10B parameter models.",
-        "Provides developers building AI agent frameworks a lightweight decision engine for fast routing, tool selection, and safety checks."
-      ],
-      "takeaways": [
-        "Open 8B model evaluates agent choices directly by returning probabilities without text generation.",
-        "Features fast single-pass evaluation and accurate joint-context evaluation modes.",
-        "Reduces latency and compute costs for tool selection, safety checks, and workflow routing."
-      ],
-      "topics": [
-        "agents",
-        "agent"
-      ],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "fAKIghb2pXg"
-        }
-      ],
-      "source": {
-        "name": "NVIDIA Technical Blog",
-        "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
-      },
-      "date": "2026-12-15",
-      "auto": true
-    },
     {
       "id": "a4aa6b3349",
       "section": "community",
@@ -155,18 +10,18 @@
       "hue": 200,
       "art": "stack",
       "read": 1,
-      "featured": false,
+      "featured": true,
       "depth": "short",
       "title": "Make Blender Animation Easier With These Free Tools",
-      "blurb": "Developer Ehsan Bayat has ported the Animo animation toolset from Maya to Blender, introducing native-style animation layers for free.",
+      "blurb": "Tool developer Ehsan Bayat has ported Animo from Maya to Blender, bringing animation layer tools and workflow utilities to Blender users for free.",
       "body": [
-        "Developer Ehsan Bayat has ported Animo, a popular animation toolset originally built for Autodesk Maya, over to Blender. Available for free across personal, professional, and commercial projects, the add-on aims to streamline character animation and ease the workflow transition for artists moving between DCC platforms.",
-        "A key feature of the Blender release is the Animation Layer Tool, which adds support for creating, combining, and merging Additive and Override animation layers—a workflow Blender does not natively provide. The package also integrates Bayat's Pickify tool alongside existing animation utilities."
+        "Developer Ehsan Bayat has officially brought Animo, previously a set of free Maya animation tools, over to Blender. The new Blender release incorporates almost all tools found in its Maya counterpart, including Pickify. A primary addition is an Animation Layer Tool, which introduces native-style Additive and Override animation layers and layer merging to Blender.",
+        "Animo is available completely free of charge without restrictions for personal, professional, and commercial projects. The release aims to streamline rigging and animation workflows in Blender while helping ease the transition for artists migrating from Maya."
       ],
       "takeaways": [
-        "Ehsan Bayat has ported the Animo Maya animation toolset to Blender as a free release.",
-        "Adds native-style animation layer management with support for Additive and Override layers.",
-        "Includes Pickify integration and carries no commercial usage restrictions."
+        "Animo ported from Maya to Blender as a free toolkit.",
+        "Introduces native-style Additive and Override Animation Layers to Blender.",
+        "Free for personal and commercial production workflows."
       ],
       "topics": [
         "blender",
@@ -194,40 +49,175 @@
       "auto": true
     },
     {
-      "id": "ad10ae6e87",
+      "id": "a383cc2961",
+      "section": "community",
+      "kind": "research",
+      "cat": "Research",
+      "hue": 258,
+      "art": "matrix",
+      "read": 2,
+      "featured": false,
+      "depth": "standard",
+      "title": "Controllable Fluid Motion Synthesis with Video Diffusion Model",
+      "blurb": "Researchers have introduced SketchFluid, a novel video diffusion framework that generates controllable fluid motion from sketch inputs and text prompts.",
+      "body": [
+        "SketchFluid is a generative framework designed to animate fluid elements in landscape images using intuitive sketch controls combined with text prompts. The pipeline begins with a conditional text-to-image diffusion model that converts input sketches and prompts into an initial fluid motion field.",
+        "A temporal motion prediction network then models the evolution of fluid dynamics over time or between specified start and end keyframes. This predicted motion sequence guides a Diffusion Transformer (DiT) image-to-video model, enabling controllable fluid video synthesis across both realistic and stylized scenes.",
+        "Precise sketch-driven fluid synthesis gives VFX artists greater artistic control over complex fluid dynamics in generative video pipelines."
+      ],
+      "takeaways": [
+        "SketchFluid enables user control over fluid animation using sketch inputs and text prompts.",
+        "Uses a motion prediction network to drive DiT-based image-to-video generation.",
+        "Supports motion synthesis between keyframes or from single initial sketches."
+      ],
+      "topics": [
+        "video generation",
+        "fluid",
+        "diffusion"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.24213v1"
+      },
+      "date": "2026-12-15",
+      "auto": true
+    },
+    {
+      "id": "a64509c1fa",
       "section": "community",
       "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
+      "cat": "Agents",
+      "hue": 330,
       "art": "graph",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Watch Base FX’s varied VFX breakdown for VisionQuest",
-      "blurb": "Base FX has published a VFX breakdown showing its 684 visual effects shots for Marvel’s Disney+ series VisionQuest.",
+      "title": "Brazil's Nubank will provide an MCP server for AI agents",
+      "blurb": "Nubank is introducing an open Model Context Protocol server, allowing AI agents to draft Pix payments and access account information with user authorization.",
       "body": [
-        "Visual effects studio Base FX has released a breakdown video highlighting its work on the Marvel Cinematic Universe series VisionQuest for Disney+. The studio delivered 684 VFX shots across the show, focusing on primary character superpowers and digital environment builds.",
-        "Key visual elements featured in the reel include full-body energy field effects for Vision, super-speed visual sequences for Tommy, and 3D environment builds for the island city-state of Madripoor. The breakdown also showcases detailed asset work, including a photorealistic digital severed eyeball created for a retinal scanner sequence."
+        "Nubank announced an upcoming integration allowing AI agents to connect to financial services using the open Model Context Protocol (MCP). Compatible platforms including ChatGPT, Claude, and Grok Bot will be able to query account balances, view transaction history, and draft online Pix payment requests.",
+        "Safety controls require explicit user approval via the Nubank mobile app for every transaction. Users can set daily and per-payment limits or revoke the connection at any time, ensuring agents cannot execute financial transfers autonomously."
       ],
       "takeaways": [
-        "Base FX completed 684 visual effects shots for Marvel's VisionQuest.",
-        "Reel showcases character FX like energy fields, super-speed, and Madripoor environment builds.",
-        "Includes specialized digital asset work such as a photorealistic severed eyeball asset."
+        "Nubank launches an MCP server to connect AI agents with bank accounts.",
+        "Compatible with open standards used by Claude, ChatGPT, and Grok.",
+        "Mandates explicit user app confirmation for every initiated payment."
       ],
       "topics": [
-        "vfx"
+        "mcp",
+        "agents"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://nu-mcp.nubank.com.br/?lang=en"
+      },
+      "date": "2026-12-15",
+      "auto": true
+    },
+    {
+      "id": "a5bd7598fa",
+      "section": "community",
+      "kind": "news",
+      "cat": "Models",
+      "hue": 24,
+      "art": "stack",
+      "read": 2,
+      "featured": false,
+      "depth": "standard",
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "blurb": "NVIDIA has released Nemotron 3.5 Decision, an open 8-billion parameter model designed to execute fast, probability-based decision choices for agentic workflows.",
+      "body": [
+        "NVIDIA Nemotron 3.5 Decision is an open 8B parameter model targeted at handling bounded decision-making calls within AI agent architectures. Rather than generating text responses that require parsing, the model processes a given state, question, and set of options to return probability scores for each defined choice.",
+        "The model features two operational modes: a Fast mode that processes a single state once to answer multiple questions, and an Accurate mode that evaluates the state and question together. NVIDIA reports high performance on Hugging Face's Decision Index for 5B to 10B parameter models.",
+        "Replaces slow LLM text generation with direct classification for agent tool selection, safety checks, and task routing."
+      ],
+      "takeaways": [
+        "Open 8B model built specifically for structured agent decision-making.",
+        "Outputs probabilities directly instead of generating freeform text.",
+        "Features Fast and Accurate modes to optimize compute context."
+      ],
+      "topics": [
+        "agents",
+        "agent"
       ],
       "videos": [
         {
-          "p": "vimeo",
-          "id": "1252316454"
+          "p": "youtube",
+          "id": "fAKIghb2pXg"
         }
       ],
       "source": {
-        "name": "CG Channel",
-        "url": "https://www.cgchannel.com/2026/12/watch-basefxs-varied-vfx-breakdown-for-visionquest/"
+        "name": "NVIDIA Technical Blog",
+        "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
       },
-      "date": "2026-12-14",
+      "date": "2026-12-15",
+      "auto": true
+    },
+    {
+      "id": "ab58f395e0",
+      "section": "community",
+      "kind": "news",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 2,
+      "featured": false,
+      "depth": "standard",
+      "title": "OpenAI thinks AI agents need to get simpler",
+      "blurb": "OpenAI is focusing its 2027 product strategy on simplifying AI agent interfaces and unifying features into main ChatGPT workflows.",
+      "body": [
+        "OpenAI is shifting its focus toward streamlining user interaction with AI agents, aiming to merge disparate tools into single interfaces. According to core products lead Thibault Sottiaux, the company plans to consolidate capabilities into primary workflows, such as combining ChatGPT and ChatGPT Work.",
+        "The initiative aims to push practical adoption of agents for personal productivity and enterprise tasks like email management and booking. This strategy reflects a broader pivot away from standalone experimental features toward core revenue drivers ahead of a potential 2027 IPO.",
+        "Indicates a broader industry push to make complex AI agent systems simpler and more accessible for end users."
+      ],
+      "takeaways": [
+        "OpenAI aims to consolidate multi-agent features into unified interfaces.",
+        "Merges ChatGPT and ChatGPT Work into single production environments.",
+        "Prioritizes enterprise integration and practical productivity tasks."
+      ],
+      "topics": [
+        "agents"
+      ],
+      "videos": [],
+      "source": {
+        "name": "The Verge AI",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview"
+      },
+      "date": "2026-12-16",
+      "auto": true
+    },
+    {
+      "id": "a116f61e38",
+      "section": "community",
+      "kind": "news",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "text",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "A more helpful creative agent in Google Flow",
+      "blurb": "Google has updated Google Flow with an AI agent that plans, generates, scores, and edits multi-shot videos up to 60 seconds within a single chat thread.",
+      "body": [
+        "Google has released an updated creative agent within Google Flow, available in early access for Google AI Ultra subscribers on desktop web. The system allows creators to plan, generate, score, and edit multi-shot videos up to 60 seconds long inside a continuous chat thread.",
+        "The agent incorporates Standard and Deep Thinking modes to assist with shot lists, visual generation, voiceovers, and audio synchronization. Users retain creative control to perform targeted fixes on individual clips or narration without regenerating the entire project."
+      ],
+      "takeaways": [
+        "Google Flow agent creates and edits multi-shot videos up to 60 seconds.",
+        "Maintains multi-shot project state inside a single continuous chat thread.",
+        "Includes Standard and Deep Thinking modes for iterative video asset creation."
+      ],
+      "topics": [
+        "agent"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+      },
+      "date": "2026-12-15",
       "auto": true
     },
     {
@@ -237,20 +227,20 @@
       "cat": "Research",
       "hue": 258,
       "art": "wave",
-      "read": 2,
+      "read": 1,
       "featured": false,
       "depth": "standard",
       "title": "AMS-LayoutBench: Graded Physical Verification and Mismatch-Aware Evaluation of LLM Agents for Analog and Mixed-Signal Circuit Layout",
-      "blurb": "AMS-LayoutBench evaluates LLM agents on analog layout tasks using graded physical verification and device mismatch metrics.",
+      "blurb": "Researchers introduced AMS-LayoutBench to evaluate LLM agents on analog circuit layout, highlighting performance drops under spatial device mismatch.",
       "body": [
-        "Researchers have introduced AMS-LayoutBench, a benchmark designed to evaluate language model agents performing analog and mixed-signal circuit layout across 18 netlists in the SKY130 process node. The benchmark replaces simple binary pass/fail checks with graded scoring for individual design rule compliance and extracted circuit graph connectivity.",
-        "In evaluations across four agents over 216 layout attempts, graded connectivity accurately captured incremental fixes, such as gate reconnections, in 98.6% of partial-failure tests. However, when introducing spatial gradients and device mismatch to physically verified layouts, agent success rates dropped significantly, with each agent solving at least one-third fewer circuits under mismatch conditions.",
-        "Highlights the current limitations of LLM agents in handling low-level physical spatial layout and device mismatch constraints."
+        "AMS-LayoutBench is an evaluation benchmark designed to test language model agents on 18 analog and mixed-signal netlists using the SKY130 process node. The benchmark replaces binary pass/fail checks with location-level design rule compliance and circuit graph connectivity metrics.",
+        "Evaluation results across four LLM agents demonstrated that nominal physical verification can mask real-world failures. When subject to simulated device mismatch, the number of passing layouts dropped from 77 to 39, with agents solving at least one-third fewer circuits overall.",
+        "Provides rigorous benchmarking methodology for evaluating autonomous agents on complex physical and spatial engineering constraints."
       ],
       "takeaways": [
-        "AMS-LayoutBench introduces graded connectivity and DRC metrics for chip layout agents.",
-        "Graded scoring gives partial credit for incremental circuit repairs over binary pass/fail tests.",
-        "Device mismatch testing reduced agent success rates on physically verified layouts by over 33%."
+        "AMS-LayoutBench introduces graded scoring for LLM agent circuit design tasks.",
+        "Highlights significant agent performance degradation under real-world device mismatch.",
+        "Shows that binary evaluation metrics undercount incremental layout fixes."
       ],
       "topics": [
         "simulation"
@@ -264,22 +254,51 @@
       "auto": true
     },
     {
+      "id": "adf1d84aeb",
+      "section": "community",
+      "kind": "brief",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "LargeGS: Efficient Gaussian Splatting Training for Large-Scale UAV Scene Reconstruction",
+      "blurb": "LargeGS accelerates 3D Gaussian Splatting for aerial drone surveys using host memory offloading and factored spherical harmonic gradients.",
+      "body": [],
+      "takeaways": [
+        "Accelerates 3D Gaussian Splatting training for aerial drone datasets.",
+        "Keeps peak GPU VRAM usage below 4.3 GiB via host memory offloading."
+      ],
+      "topics": [
+        "gaussian splatting",
+        "rendering",
+        "pipeline"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.23870v1"
+      },
+      "date": "2026-12-15",
+      "auto": true
+    },
+    {
       "id": "aa5cb5e940",
       "section": "community",
       "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
+      "cat": "VFX & CG",
+      "hue": 342,
       "art": "text",
       "read": 1,
       "featured": false,
       "depth": "short",
       "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
-      "blurb": "DirectX Shader Model 6.10 brings DirectX Linear Algebra to general availability, allowing HLSL shaders on NVIDIA RTX GPUs to run neural network…",
+      "blurb": "Microsoft and NVIDIA introduced DirectX Shader Model 6.10 with linear algebra shader support, while showcasing RTX Mega Geometry for ray-traced…",
       "body": [],
       "takeaways": [
-        "Shader Model 6.10 brings DirectX Linear Algebra to general availability in HLSL.",
-        "Hardware-accelerates neural network operations on NVIDIA RTX GPUs inside shaders.",
-        "Enables real-time neural rendering techniques like neural radiance caching."
+        "Shader Model 6.10 introduces hardware-accelerated linear algebra in HLSL shaders.",
+        "RTX Mega Geometry allows full-detail Nanite meshes to render in ray-traced shadows and reflections."
       ],
       "topics": [
         "neural rendering",
@@ -295,67 +314,7 @@
       "auto": true
     },
     {
-      "id": "ae5347274e",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "GaMEnhancer: Efficient Diffusion-Based Continuous Space-Time Video Super-Resolution with Content-Adaptive Gaussian Modeling",
-      "blurb": "GaMEnhancer decodes video diffusion latents into continuous 2D Gaussians, enabling spatiotemporal video super-resolution at fixed inference cost.",
-      "body": [],
-      "takeaways": [
-        "Decodes video diffusion latents into continuous 2D Gaussians.",
-        "Supports arbitrary spatiotemporal upscaling from shared latents.",
-        "Maintains fixed diffusion inference costs regardless of target resolution."
-      ],
-      "topics": [
-        "video generation",
-        "rendering",
-        "diffusion"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.24557v1"
-      },
-      "date": "2026-12-15",
-      "auto": true
-    },
-    {
-      "id": "a116f61e38",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "text",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "A more helpful creative agent in Google Flow",
-      "blurb": "Google Flow has updated its AI agent to help users plan, generate, score, and edit multi-shot videos up to 60 seconds long in a single chat thread.",
-      "body": [],
-      "takeaways": [
-        "Google Flow agent now generates and edits multi-shot videos up to 60 seconds.",
-        "Operates within a single continuous chat thread for planning, visuals, and audio.",
-        "Early access is available to Google AI Ultra subscribers on desktop."
-      ],
-      "topics": [
-        "agent"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Google AI",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-      },
-      "date": "2026-12-15",
-      "auto": true
-    },
-    {
-      "id": "ab58f395e0",
+      "id": "ad6ede1bb5",
       "section": "community",
       "kind": "brief",
       "cat": "Agents",
@@ -364,23 +323,48 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "OpenAI thinks AI agents need to get simpler",
-      "blurb": "OpenAI plans to focus its 2027 product strategy on simplifying AI agent interaction models to drive broader user adoption.",
+      "title": "The free Gemini Agent begins rolling out in Gemini app today",
+      "blurb": "Google has begun rolling out its free Gemini Agent across desktop and mobile platforms.",
       "body": [],
       "takeaways": [
-        "OpenAI aims to simplify AI agent interaction models to boost adoption.",
-        "Follows previous industry phases of ideation, experimentation, and initial deployment.",
-        "Streamlining remains a priority even as AI safety and security concerns persist."
+        "Free Gemini Agent rolling out across mobile and desktop platforms.",
+        "Maintains persistent continuous chat across devices."
       ],
       "topics": [
-        "agents"
+        "agent"
       ],
       "videos": [],
       "source": {
-        "name": "The Verge AI",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview"
+        "name": "Ars Technica",
+        "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/"
       },
-      "date": "2026-12-16",
+      "date": "2026-12-14",
+      "auto": true
+    },
+    {
+      "id": "a21551c22a",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Oscars shortlists announced for the 99th Academy Awards",
+      "blurb": "The Academy of Motion Picture Arts and Sciences announced its shortlists for the 99th Academy Awards, including Visual Effects and Animated Short…",
+      "body": [],
+      "takeaways": [
+        "10 films shortlisted for the Visual Effects Oscar.",
+        "15 films selected for the Animated Short Film shortlist."
+      ],
+      "topics": [],
+      "videos": [],
+      "source": {
+        "name": "fxguide",
+        "url": "https://www.fxguide.com/quicktakes/oscars-shortlists-announced-for-the-99th-academy-awards/"
+      },
+      "date": "2026-12-15",
       "auto": true
     }
   ]

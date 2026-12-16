@@ -23,8 +23,8 @@
     "research_max_age_days": 12,
     "candidates_for_llm": 30,
     "max_research": 2,
-    "min_general": 2,
-    "max_vfx": 4,
+    "min_general": 4,
+    "max_vfx": 2,
     "brief_max_research": 1,
     "brief_max_vfx": 2,
     "depth_words": {
@@ -40,70 +40,80 @@
       "name": "Hugging Face",
       "type": "rss",
       "url": "https://huggingface.co/blog/feed.xml",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "nvidia",
       "name": "NVIDIA Technical Blog",
       "type": "rss",
       "url": "https://developer.nvidia.com/blog/feed/",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "google-ai",
       "name": "Google AI",
       "type": "rss",
       "url": "https://blog.google/technology/ai/rss/",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "openai",
       "name": "OpenAI",
       "type": "rss",
       "url": "https://openai.com/news/rss.xml",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "verge-ai",
       "name": "The Verge AI",
       "type": "rss",
       "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "mit-tr",
       "name": "MIT Technology Review",
       "type": "rss",
       "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "fxguide",
       "name": "fxguide",
       "type": "rss",
       "url": "https://www.fxguide.com/feed/",
-      "weight": 3
+      "weight": 3,
+      "enabled": true
     },
     {
       "id": "cgchannel",
       "name": "CG Channel",
       "type": "rss",
       "url": "https://www.cgchannel.com/feed/",
-      "weight": 3
+      "weight": 3,
+      "enabled": false
     },
     {
       "id": "cartoonbrew",
       "name": "Cartoon Brew",
       "type": "rss",
       "url": "https://www.cartoonbrew.com/feed",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "blender",
       "name": "Blender",
       "type": "rss",
       "url": "https://www.blender.org/feed/",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "sidefx",
@@ -120,7 +130,8 @@
       "type": "arxiv",
       "query": "cat:cs.GR",
       "max": 25,
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "arxiv-cv-sim",
@@ -128,7 +139,8 @@
       "type": "arxiv",
       "query": "cat:cs.CV AND (all:simulation OR all:\"neural rendering\" OR all:\"gaussian splatting\" OR all:animation OR all:\"video generation\" OR all:\"3D generation\")",
       "max": 20,
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "arxiv-agents",
@@ -136,7 +148,8 @@
       "type": "arxiv",
       "query": "cat:cs.AI AND (all:agent OR all:\"tool use\")",
       "max": 12,
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "hn",
@@ -144,35 +157,40 @@
       "type": "hn",
       "query": "AI",
       "min_points": 80,
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "80lv",
       "name": "80 Level",
       "type": "rss",
       "url": "https://80.lv/feed",
-      "weight": 2
+      "weight": 2,
+      "enabled": true
     },
     {
       "id": "ars-ai",
       "name": "Ars Technica",
       "type": "rss",
       "url": "https://arstechnica.com/ai/feed/",
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "mit-news",
       "name": "MIT News",
       "type": "rss",
       "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml",
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "google-research",
       "name": "Google Research",
       "type": "rss",
       "url": "https://research.google/blog/rss/",
-      "weight": 1
+      "weight": 1,
+      "enabled": true
     },
     {
       "id": "stat-health",
@@ -186,7 +204,8 @@
         "machine learning",
         "llm",
         "chatbot"
-      ]
+      ],
+      "enabled": true
     }
   ],
   "weights": {
