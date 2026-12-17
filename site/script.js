@@ -4,7 +4,7 @@
   /* ===== look: light (friendly, default) or dark. Canvases read these colours. ===== */
   const LIGHT = document.documentElement.dataset.theme !== 'dark';
   const THEME = window.MedusaTheme = LIGHT ? {
-    light: true, bg: '#fbf7f1', bg2: '#f4ede3', fade: a => `rgba(251,247,241,${a})`, ink: '#26232f', mute: '#6c6878',
+    light: true, bg: '#e8e4db', bg2: '#ddd8cd', fade: a => `rgba(232,228,219,${a})`, ink: '#25222d', mute: '#5d5966',
     node: '#ffffff', nodeHot: '#ffffff', edge: 'rgba(38,35,47,.2)', faint: 'rgba(38,35,47,.08)', grid: 'rgba(38,35,47,.12)',
     track: 'rgba(38,35,47,.09)', wire: 'rgba(38,35,47,.24)', artTop: h => `hsl(${h},90%,95%)`, shadow: 'rgba(90,60,30,.22)',
     grad: ['#ff8a2a', '#f0457f', '#7a5cf0']
@@ -450,7 +450,9 @@
         'flow-field': { tag: 'Catch a breeze', c: ['#7dd3fc', '#a78bfa'] },
         'home-ink':   { tag: 'Make a mess', c: ['#fb923c', '#8b5cf6'] },
         'home-hair':  { tag: 'Comb the grass', c: ['#4ade80', '#14532d'] },
-        'home-silk':  { tag: 'Float and flow', c: ['#f0abfc', '#f472b6'] }
+        'home-silk':  { tag: 'Float and flow', c: ['#f0abfc', '#f472b6'] },
+        'home-pond':  { tag: 'Feed the koi', c: ['#fb923c', '#0f766e'] },
+        'home-meadow': { tag: 'Say hi to the cats', c: ['#a3c43a', '#f59e42'] }
       };
       const sw = document.createElement('div'); sw.className = 'mood';
       sw.innerHTML = '<button class="mood-fab" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change the background mood">' +
@@ -495,7 +497,7 @@
   const h = document.querySelector('h1.rot'); if (!h) return;
   const sets = [...h.querySelectorAll('.hset')]; if (sets.length < 2) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FX = { 'flow-field': 'wind', 'home-ink': 'ink', 'home-hair': 'hair', 'home-silk': 'silk' };
+  const FX = { 'flow-field': 'wind', 'home-ink': 'ink', 'home-hair': 'hair', 'home-silk': 'silk', 'home-pond': 'pond', 'home-meadow': 'wind' };
   const HOLD = 6500;
   // split every heading into letters (plain words) or whole words (gradient words) so they can be animated one by one
   sets.forEach((s) => {
