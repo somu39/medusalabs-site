@@ -153,7 +153,7 @@
       const X = h.x, Y = h.y, tx = X[M - 1], ty = Y[M - 1], ang = Math.atan2(ty - Y[M - 3], tx - X[M - 3]);
       const c = hex(h.fc), size = h.fs * (1 + .035 * Math.sin(t * 1.3 + h.ph)), N = 6;
       ctx.save(); ctx.translate(tx, ty); ctx.rotate(ang + Math.PI / 2 * 0);
-      if (!LIGHT) { ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = `rgba(${c[0]},${c[1]},${c[2]},.9)`; ctx.shadowBlur = 14; }
+      if (!LIGHT) { ctx.globalCompositeOperation = 'lighter'; const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.6); hg.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},.32)`); hg.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, size * 1.6, 0, Math.PI * 2); ctx.fill(); }   // cheap halo instead of shadowBlur (which is very slow on canvas)
       for (let k = 0; k < N; k++) {
         const a = k / N * Math.PI * 2 + h.ph * .1;
         ctx.save(); ctx.rotate(a); ctx.translate(size * .62, 0);
@@ -164,7 +164,6 @@
         if (LIGHT) { ctx.strokeStyle = 'rgba(40,70,45,.32)'; ctx.lineWidth = .7; ctx.stroke(); }
         ctx.restore();
       }
-      ctx.shadowBlur = 0;
       const eye = ctx.createRadialGradient(0, 0, 0, 0, 0, size * .34);
       eye.addColorStop(0, '#fff3c4'); eye.addColorStop(.55, '#f2b52e'); eye.addColorStop(1, '#d98a12');
       ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = eye; ctx.beginPath(); ctx.arc(0, 0, size * .3, 0, Math.PI * 2); ctx.fill();

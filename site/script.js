@@ -355,15 +355,22 @@
 
   function drawCore() {}                                      // no marker: the circle is just the solid mark
 
+  const DB = new Map();                                       // dark look: strokes are batched by colour (one stroke per bucket instead of one per particle)
   function drawDark() {
     ctx.fillStyle = THEME.fade(.075); ctx.fillRect(0, 0, W, H);
+    DB.clear();
     for (const p of parts) {
       const { k, a, nx, ny } = step(p);
-      if (k > .3) { ctx.strokeStyle = `hsla(${22 + (1 - k) * 40},100%,${66 + k * 14}%,${Math.min(.9, .4 + k * .6)})`; ctx.lineWidth = 1.3; }
-      else { ctx.strokeStyle = `hsla(${18 + ((a * 18) % 60) + (p.x / W) * 300 * .25},95%,60%,.55)`; ctx.lineWidth = 1.1; }
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+      const key = k > .3 ? 100 + Math.round(k * 6) : Math.round(((a * 18) % 60 + (p.x / W) * 75) / 5);
+      let e = DB.get(key); if (!e) { e = new Path2D(); DB.set(key, e); }
+      e.moveTo(p.x, p.y); e.lineTo(nx, ny);
       p.x = nx; p.y = ny;
       if (dead(p)) Object.assign(p, spawn());
+    }
+    for (const [key, e] of DB) {
+      if (key >= 100) { const k = (key - 100) / 6; ctx.strokeStyle = `hsla(${22 + (1 - k) * 40},100%,${66 + k * 14}%,${Math.min(.9, .4 + k * .6)})`; ctx.lineWidth = 1.3; }
+      else { ctx.strokeStyle = `hsla(${18 + key * 5},95%,60%,.6)`; ctx.lineWidth = 1.1; }
+      ctx.stroke(e);
     }
     ctx.globalAlpha = 1; ctx.drawImage(plate, pbox.x, pbox.y, pbox.w, pbox.h, pbox.x, pbox.y, pbox.w, pbox.h); ctx.globalAlpha = 1;   // solid mark
     drawCore();
