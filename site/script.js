@@ -437,9 +437,30 @@
     if (qe) qe.textContent = (B[name] && B[name].quip) || QUIPS[name] || QUIPS._default;          // the rotating headline reads this to pick its switch effect
     if (name === 'flow-field') startFlow(); else B[name].start(cv, reduce);
     if (o.switcher) {
-      const sw = document.createElement('div'); sw.className = 'bgswitch';
-      sw.innerHTML = '<span>Background</span>' + Object.entries(B).filter(([k]) => k === 'flow-field' || k.indexOf('home-') === 0).map(([k, v]) => `<button data-bg="${k}"${k === name ? ' class="on"' : ''}>${v.label}</button>`).join('');
-      sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.bg === name) return; store.set('medusa-home-bg', b.dataset.bg);
+      /* playful "mood" picker: a floating button (bottom-left) that opens a small card of background tiles.
+         NEW BACKGROUND? optionally add a line to MOODS (tag + two swatch colours); it still works without one. */
+      const MOODS = {
+        'flow-field': { tag: 'Catch a breeze', c: ['#7dd3fc', '#a78bfa'] },
+        'home-ink':   { tag: 'Make a mess', c: ['#fb923c', '#8b5cf6'] },
+        'home-hair':  { tag: 'Comb the grass', c: ['#4ade80', '#14532d'] },
+        'home-silk':  { tag: 'Float and flow', c: ['#f0abfc', '#f472b6'] }
+      };
+      const sw = document.createElement('div'); sw.className = 'mood';
+      sw.innerHTML = '<button class="mood-fab" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change the background mood">' +
+          '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>' +
+          '<span class="mood-tip">Change the mood</span></button>' +
+        '<div class="mood-pop" role="group" aria-label="Pick a background mood"><p class="mood-h">Pick a mood <small>the page will remix itself</small></p>' +
+        Object.entries(B).filter(([k]) => k === 'flow-field' || k.indexOf('home-') === 0).map(([k, v], i) => {
+          const m = MOODS[k] || { tag: '', c: ['#a78bfa', '#f472b6'] };
+          return `<button type="button" class="mood-opt${k === name ? ' on' : ''}" data-bg="${k}" style="--i:${i};--c1:${m.c[0]};--c2:${m.c[1]}"><i class="mood-dot"></i><span><b>${v.label}</b><small>${m.tag}</small></span></button>`;
+        }).join('') + '</div>';
+      const fab = sw.querySelector('.mood-fab');
+      const setOpen = (on) => { sw.classList.toggle('open', on); fab.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { sw.classList.remove('nudge'); store.set('medusa-mood-seen', '1'); } };
+      fab.addEventListener('click', () => setOpen(!sw.classList.contains('open')));
+      document.addEventListener('click', (e) => { if (!sw.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      if (!store.get('medusa-mood-seen')) setTimeout(() => { if (!sw.classList.contains('open')) sw.classList.add('nudge'); }, 2500);   // first visit: wiggle + show the hint once
+      sw.addEventListener('click', (e) => { const b = e.target.closest('.mood-opt'); if (!b || b.dataset.bg === name) return; store.set('medusa-home-bg', b.dataset.bg);
         const u = new URL(location.href); u.hash = '';                       // drop #work etc. so the page opens at the top
         if (u.searchParams.has('bg')) u.searchParams.set('bg', b.dataset.bg);   // a ?bg= test link would otherwise override the click
         try { history.scrollRestoration = 'manual'; history.replaceState(null, '', u.pathname + u.search); } catch (err) {}
