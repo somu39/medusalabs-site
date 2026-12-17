@@ -182,6 +182,7 @@
      Dark look : glowing trails (fade accumulation).  Light look: ink-on-paper trails redrawn each frame (no haze). */
   const cv = document.getElementById('field');
   if (!cv || reduce) return;
+  const startFlow = () => {
   const ctx = cv.getContext('2d');
   let W, H, dpr, parts = [], mouse = { x: -9999, y: -9999 }, t = 0;
   let plate = null, box = { x: 0, y: 0, w: 0, h: 0 }, pbox = { x: 0, y: 0, w: 1, h: 1 };
@@ -413,4 +414,146 @@
   resize(); frame();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 180); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(resize, 50));
+  };
+
+  /* hero background choice: site/data/settings.json -> "home": {"background": "...", "switcher": true|false}
+     ids: flow-field (original, above), home-ink, home-hair, home-silk (backgrounds/*.js). ?bg=<id> forces one for testing. */
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  fetch('data/settings.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((c) => {
+    const o = (c && c.home) || {}, B = window.MedusaBG || {};
+    let name = new URLSearchParams(location.search).get('bg') || (o.switcher ? store.get('medusa-home-bg') : null) || o.background || 'flow-field';
+    if (!B[name]) name = 'flow-field';
+    document.documentElement.dataset.homebg = name;
+    /* last sentence of the hero intro follows the active background (humour matched to its theme).
+       NEW BACKGROUND? give it a line: either set `quip` on its MedusaBG entry or add it to QUIPS below. */
+    const QUIPS = {
+      'flow-field': 'Nothing here bites, except maybe the chilling wind currents.',
+      'home-ink': 'Nothing here bites, but mind the ink. It never fully washes off.',
+      'home-hair': 'Nothing here bites, but mind the grass. Something small is hiding in there, and it has been watching you since you arrived.',
+      'home-silk': 'Nothing here bites, but the curtains are delicate, so no dramatic exits.',
+      _default: 'Nothing here bites.'
+    };
+    const qe = document.querySelector('.hero .quip');
+    if (qe) qe.textContent = (B[name] && B[name].quip) || QUIPS[name] || QUIPS._default;          // the rotating headline reads this to pick its switch effect
+    if (name === 'flow-field') startFlow(); else B[name].start(cv, reduce);
+    if (o.switcher) {
+      const sw = document.createElement('div'); sw.className = 'bgswitch';
+      sw.innerHTML = '<span>Background</span>' + Object.entries(B).filter(([k]) => k === 'flow-field' || k.indexOf('home-') === 0).map(([k, v]) => `<button data-bg="${k}"${k === name ? ' class="on"' : ''}>${v.label}</button>`).join('');
+      sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.bg === name) return; store.set('medusa-home-bg', b.dataset.bg);
+        const u = new URL(location.href); u.hash = '';                       // drop #work etc. so the page opens at the top
+        if (u.searchParams.has('bg')) u.searchParams.set('bg', b.dataset.bg);   // a ?bg= test link would otherwise override the click
+        try { history.scrollRestoration = 'manual'; history.replaceState(null, '', u.pathname + u.search); } catch (err) {}
+        scrollTo(0, 0); location.reload(); });
+      setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (err) {} }, 1500);
+      document.body.appendChild(sw);
+    }
+  });
+})();
+
+/* film carousel arrows */
+(() => {
+  const wrap = document.querySelector('.film-wrap'); if (!wrap) return;
+  const g = wrap.querySelector('.film-grid'), pv = wrap.querySelector('.prev'), nx = wrap.querySelector('.next');
+  const step = () => { const c = g.querySelector('.fcard'); return c ? c.getBoundingClientRect().width + 20 : g.clientWidth; };
+  const upd = () => { pv.disabled = g.scrollLeft < 10; nx.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 10; };
+  pv.addEventListener('click', () => g.scrollBy({ left: -step(), behavior: 'smooth' }));
+  nx.addEventListener('click', () => g.scrollBy({ left: step(), behavior: 'smooth' }));
+  g.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  g.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); nx.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); pv.click(); } });
+})();
+
+/* rotating hero headline: swaps between the .hset headings every few seconds; the effect follows the active background */
+(() => {
+  const h = document.querySelector('h1.rot'); if (!h) return;
+  const sets = [...h.querySelectorAll('.hset')]; if (sets.length < 2) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FX = { 'flow-field': 'wind', 'home-ink': 'ink', 'home-hair': 'hair', 'home-silk': 'silk' };
+  const HOLD = 6500;
+  // split every heading into letters (plain words) or whole words (gradient words) so they can be animated one by one
+  sets.forEach((s) => {
+    let i = 0;
+    const unit = (el) => { el.style.setProperty('--i', i++); el.style.setProperty('--r', Math.random().toFixed(3)); return el; };
+    s.querySelectorAll('.line > span').forEach((ln) => {
+      const out = document.createDocumentFragment();
+      ln.childNodes.forEach((n) => {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { out.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            [...t].forEach((ch) => { const u = document.createElement('span'); u.className = 'u'; u.textContent = ch; w.appendChild(unit(u)); });
+            out.appendChild(w);
+          });
+        } else if (n.nodeType === 1) {
+          const w = document.createElement('span'); w.className = 'w u'; w.appendChild(n.cloneNode(true)); out.appendChild(unit(w));
+        }
+      });
+      ln.textContent = ''; ln.appendChild(out);
+    });
+    if (s !== sets[0]) s.setAttribute('aria-hidden', 'true');
+  });
+  if (reduce) return;
+  let cur = 0, busy = false, vis = true;
+  const hero = h.closest('.hero');
+  if (hero && 'IntersectionObserver' in window) new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(hero);
+  const next = () => {
+    if (busy || document.hidden || !vis) return;
+    busy = true;
+    h.classList.add('fx');
+    h.dataset.fx = FX[document.documentElement.dataset.homebg] || 'wind';
+    const a = sets[cur], b = sets[(cur + 1) % sets.length];
+    a.classList.remove('on'); a.classList.add('out'); a.setAttribute('aria-hidden', 'true');
+    b.removeAttribute('aria-hidden'); b.classList.add('on');
+    cur = (cur + 1) % sets.length;
+    setTimeout(() => { a.classList.remove('out'); busy = false; }, 2600);
+  };
+  setInterval(next, HOLD);
+  window.__heroNext = next;                                 // handy for testing
+})();
+
+/* showreel: digital slate; YouTube is only loaded when played (youtube-nocookie) */
+(() => {
+  const reel = document.querySelector('.reel'); if (!reel) return;
+  const btn = reel.querySelector('.reel-play'), stage = reel.querySelector('.reel-stage'), id = btn.dataset.yt;
+  const style = 'clap';   // the digital slate is the chosen showreel style (classic styling remains in CSS, unused)
+  reel.dataset.style = style;
+  const frame = () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1'; f.title = '2025 CFX Showreel'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f; };
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* digital slate: red 7-segment LED timecode (HH:MM:SS:FF at 24 fps) */
+  const lcd = btn.querySelector('.slate-lcd');
+  const NS = 'http://www.w3.org/2000/svg';
+  const SEG = { a: '4.5,1 19.5,1 17.2,4.4 6.8,4.4', b: '21.2,2.2 21.2,19.2 18.1,16.2 18.1,5.4', c: '21.2,20.8 21.2,37.8 18.1,34.6 18.1,23.8', d: '4.5,39 6.8,35.6 17.2,35.6 19.5,39', e: '2.8,20.8 5.9,23.8 5.9,34.6 2.8,37.8', f: '2.8,2.2 5.9,5.4 5.9,16.2 2.8,19.2', g: '4.5,20 7,16.8 17,16.8 19.5,20 17,23.2 7,23.2' };
+  const MAP = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+  const digits = [];
+  if (lcd) {
+    for (let k = 0; k < 8; k++) {
+      if (k && k % 2 === 0) { const c = document.createElementNS(NS, 'svg'); c.setAttribute('viewBox', '0 0 8 40'); c.setAttribute('class', 'col'); c.innerHTML = '<circle cx="4" cy="12" r="2.1"/><circle cx="4" cy="28" r="2.1"/>'; lcd.appendChild(c); }
+      const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 24 40'); const segs = {};
+      Object.keys(SEG).forEach((n) => { const pg = document.createElementNS(NS, 'polygon'); pg.setAttribute('points', SEG[n]); sv.appendChild(pg); segs[n] = pg; });
+      lcd.appendChild(sv); digits.push({ segs, v: -1 });
+    }
+  }
+  const show = (n) => { const s = String(n).padStart(8, '0'); digits.forEach((d, k) => { const v = +s[k]; if (v === d.v) return; d.v = v; Object.keys(d.segs).forEach((g) => d.segs[g].classList.toggle('on', MAP[v].indexOf(g) >= 0)); }); };
+  let frozen = false, visible = false; const t0 = performance.now() - 3 * 1000;
+  const tick = () => { if (frozen || !visible || style !== 'clap') return; const f = Math.floor((performance.now() - t0) / 41.667); show(String(Math.floor(f / 86400) % 100).padStart(2, '0') + String(Math.floor(f / 1440) % 60).padStart(2, '0') + String(Math.floor(f / 24) % 60).padStart(2, '0') + String(f % 24).padStart(2, '0')); };
+  show('00000000');
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(stage); else visible = true;
+  if (style === 'clap') setInterval(tick, 42);
+
+  btn.addEventListener('click', () => {
+    if (style === 'clap') {
+      frozen = true; reel.classList.add('clapping');
+      const screen = stage.querySelector('.slate-screen'), body = btn.querySelector('.slate-body'), arm = btn.querySelector('.slate-arm');
+      setTimeout(() => reel.classList.add('dark'), quick ? 0 : 400);          // the whole slate fades to dark
+      setTimeout(() => {                                                       // then the dark slate opens up to the size of the video
+        const sr = stage.getBoundingClientRect(), b = body.getBoundingClientRect(), a = arm.getBoundingClientRect();
+        screen.style.transition = 'none';
+        screen.style.clipPath = 'inset(' + (a.top - sr.top) + 'px ' + (sr.right - b.right) + 'px ' + (sr.bottom - b.bottom) + 'px ' + (b.left - sr.left) + 'px round 6px)';
+        screen.classList.add('on'); void screen.offsetWidth; screen.style.transition = '';
+        screen.style.clipPath = 'inset(0px round 22px)';
+        setTimeout(() => { screen.appendChild(frame()); screen.classList.add('rolled'); btn.style.visibility = 'hidden'; btn.tabIndex = -1; }, quick ? 0 : 1150);
+      }, quick ? 0 : 950);
+    } else { btn.replaceWith(frame()); }
+  });
 })();

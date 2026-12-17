@@ -1,6 +1,6 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CONTACT = 'hello@example.com'; // replace with your email
+  const CONTACT = 'someshdas39@gmail.com';
 
   /* ============ CATALOGUE ============
      To sell for real: paste a payment link (Gumroad, Lemon Squeezy, Stripe Payment Link...)

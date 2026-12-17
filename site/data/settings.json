@@ -1,10 +1,14 @@
 {
   "ai": {
     "background": "dot-morph",
-    "switcher": true
+    "switcher": false
   },
   "tools": {
     "background": "node-network",
+    "switcher": false
+  },
+  "home": {
+    "background": "home-ink",
     "switcher": true
   }
 }
