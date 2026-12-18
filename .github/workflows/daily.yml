@@ -28,7 +28,8 @@ jobs:
       - name: Tell me if the agent failed
         if: ${{ failure() }}
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh issue create --title "Daily news run failed" --body "See the run log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. The site keeps yesterday's page." || true
+        run: |
+          gh issue create --title "Daily news run failed" --body "See the run log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. The site keeps yesterday's page." || true
   deploy:
     needs: run
     if: ${{ needs.run.result == 'success' }}
