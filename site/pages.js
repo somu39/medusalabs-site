@@ -7,9 +7,11 @@
    Missing key = on. The home page itself can never be switched off. */
 (function () {
   var root = document.documentElement, CK = 'medusa-pages-off', st;
+  // tidy address bar: show medusalabs.dev/ instead of medusalabs.dev/index.html
+  try { if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash); } catch (e) {}
   function apply(off) {
     var self = root.getAttribute('data-page-self');
-    if (self && off.indexOf(self) > -1) { location.replace('index.html'); return; }
+    if (self && off.indexOf(self) > -1) { location.replace('./'); return; }
     root.setAttribute('data-off', off.join(' '));
     if (!st) { st = document.createElement('style'); (document.head || root).appendChild(st); }
     st.textContent = off.map(function (k) { return '[data-page="' + k.replace(/[^\w-]/g, '') + '"]{display:none!important}'; }).join('');
