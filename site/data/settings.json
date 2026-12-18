@@ -10,5 +10,8 @@
   "home": {
     "background": "home-ink",
     "switcher": true
+  },
+  "pages": {
+    "tools": false
   }
 }
