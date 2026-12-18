@@ -259,7 +259,7 @@
         ${p.note ? `<p>${esc(p.note)}</p>` : ''}
         <div class="who"><span>${esc(p.from || 'A reader')}${p.ts ? ' · ' + ago(p.ts) : ''}</span></div>
       </article>`;
-    }).join('') : '<p class="empty">No letters in print yet. Be the first to write to the editor.</p>';
+    }).join('') : `<div class="nolet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-11 3-13 9l-2 7 7-2c6-2 9-7 8-14z"/><path d="M9 15l6-6"/></svg><b>Page 2 · open column</b><h4>This column is waiting for its first letter</h4><p>Share a link, a project, a question or an idea. The best ones get printed right here.</p></div>`;
     $$('.letter').forEach((el) => bindCursor(el));
   }
   fetch('data/letters.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
