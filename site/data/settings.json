@@ -12,6 +12,8 @@
     "switcher": true
   },
   "pages": {
-    "tools": false
+    "tools": false,
+    "ai": false,
+    "work": false
   }
 }
