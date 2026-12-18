@@ -32,12 +32,6 @@
   let dataUpdated = '';
 
   const POST_KINDS = ['Link', 'Project', 'Question', 'Idea'];
-  const SEED_POSTS = [
-    { id: 's1', kind: 'Project', title: 'A small MCP bridge that lets an LLM place and wire nodes', url: '', note: 'Every action is validated and wrapped in one undo block. Happy to share the structure.', votes: 14, ts: Date.now() - 3 * 3600e3 },
-    { id: 's2', kind: 'Question', title: 'How do you test prompts that generate VEX?', url: '', note: 'I run the output on a tiny grid and compare attribute ranges. Curious what others do.', votes: 9, ts: Date.now() - 9 * 3600e3 },
-    { id: 's3', kind: 'Idea', title: 'A shared set of 20 evals for DCC assistants', url: '', note: 'Same tasks, same scoring, so tools can be compared fairly.', votes: 7, ts: Date.now() - 26 * 3600e3 },
-    { id: 's4', kind: 'Link', title: 'A tidy checklist for running models locally', url: '', note: 'GPU memory, quantisation, and what to measure first.', votes: 5, ts: Date.now() - 50 * 3600e3 }
-  ];
 
   /* Marketplace. Put a real payment link in buy:'' to sell for real (Gumroad, Lemon Squeezy, Stripe Payment Link...). */
   const MARKET_CATS = ['All', 'Prompts', 'Workflows', 'Datasets', 'Templates', 'Guides', 'Services'];
@@ -276,43 +270,53 @@
   }
   $('#nq').addEventListener('input', (e) => { nQuery = e.target.value; renderNews(); });
 
-  /* ===================== SHARE BOARD ===================== */
-  let kind = 'Link', fSort = 'top';
-  let mine = store.get('medusa-ai-board', []);
-  let voted = new Set(store.get('medusa-ai-votes', []));
+  /* ===================== LETTERS (real) =====================
+     Sending: each letter is emailed to the owner through Web3Forms. The access key is a PUBLIC client key (it is meant to sit in the page);
+       the owner sets it in the manager's Letters tab -> data/settings.json "letters": {"key": "..."}.
+     Showing: only letters the owner approved are printed here (data/letters.json, edited in the manager). No demo data. */
+  let kind = 'Link', LETTERS = [], LKEY = '', sending = false;
   $('#kinds').innerHTML = POST_KINDS.map((k) => `<button type="button" class="${k === kind ? 'on' : ''}" data-k="${k}" role="radio" aria-checked="${k === kind}">${k}</button>`).join('');
   $$('#kinds button').forEach((b) => { bindCursor(b); b.addEventListener('click', () => { kind = b.dataset.k; $$('#kinds button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); }); });
-  $$('#fsort button').forEach((b) => b.addEventListener('click', () => { fSort = b.dataset.s; $$('#fsort button').forEach((x) => x.classList.toggle('on', x === b)); renderPosts(); }));
   function renderPosts() {
-    const all = [...mine.map((p) => ({ ...p, mine: true })), ...SEED_POSTS];
-    const vc = (p) => p.votes + (voted.has(p.id) ? 1 : 0);
-    all.sort((a, b) => fSort === 'top' ? vc(b) - vc(a) || b.ts - a.ts : b.ts - a.ts);
-    $('#fcount').textContent = `${all.length} letters`;
+    const all = [...LETTERS].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    $('#fcount').textContent = `${all.length} letter${all.length === 1 ? '' : 's'}`;
     updateNumbers();
-    $('#posts').innerHTML = all.map((p, i) => {
+    $('#posts').innerHTML = all.length ? all.map((p, i) => {
       const url = safeUrl(p.url);
-      return `<article class="letter" style="--i:${i}" data-id="${p.id}">
+      return `<article class="letter" style="--i:${i}">
         <span class="kicker kc kind-${esc(p.kind)}">${esc(p.kind)}</span>
         <h4>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ↗</a>` : esc(p.title)}</h4>
         ${p.note ? `<p>${esc(p.note)}</p>` : ''}
-        <div class="who"><button type="button" class="vote${voted.has(p.id) ? ' on' : ''}" aria-label="Endorse" aria-pressed="${voted.has(p.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>${vc(p)}</button>
-          <span>${p.mine ? 'You' : 'Sample letter'} · ${ago(p.ts)}</span>${p.mine ? '<button type="button" class="del" aria-label="Delete your letter">×</button>' : ''}</div>
+        <div class="who"><span>${esc(p.from || 'A reader')}${p.ts ? ' · ' + ago(p.ts) : ''}</span></div>
       </article>`;
-    }).join('');
-    $$('.letter').forEach((el) => {
-      const id = el.dataset.id; bindCursor(el);
-      $('.vote', el).addEventListener('click', () => { voted.has(id) ? voted.delete(id) : voted.add(id); store.set('medusa-ai-votes', [...voted]); renderPosts(); });
-      const d = $('.del', el); if (d) d.addEventListener('click', () => { mine = mine.filter((p) => p.id !== id); store.set('medusa-ai-board', mine); renderPosts(); toast('Letter withdrawn.'); });
-    });
+    }).join('') : '<p class="empty">No letters in print yet. Be the first to write to the editor.</p>';
+    $$('.letter').forEach((el) => bindCursor(el));
   }
-  $('#composer').addEventListener('submit', (e) => {
+  fetch('data/letters.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then((d) => { LETTERS = ((d && d.items) || []).filter((x) => x && x.title && !x.hidden).map((x) => ({ ...x, ts: Date.parse(x.date) || 0 })); renderPosts(); });
+  fetch('data/settings.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then((c) => { LKEY = String((c && c.letters && c.letters.key) || '').trim(); });
+  $('#composer').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     const title = $('#ptitle').value.trim(); if (!title) return;
     const raw = $('#purl').value.trim(), url = raw ? safeUrl(raw) : '';
     if (raw && !url) { toast('That link needs to start with http:// or https://'); return; }
-    mine.unshift({ id: 'u' + Date.now(), kind, title, url, note: $('#pnote').value.trim(), votes: 0, ts: Date.now() });
-    store.set('medusa-ai-board', mine); e.target.reset(); fSort = 'new';
-    $$('#fsort button').forEach((x) => x.classList.toggle('on', x.dataset.s === 'new')); renderPosts(); toast('Sent to the editor. It lives in this browser for now.');
+    if (!LKEY) { toast('Letters are not open yet. Please try again soon.'); return; }
+    const last = store.get('medusa-ai-lastsend', 0);
+    if (Date.now() - last < 30000) { toast('One letter at a time, please. Try again in a moment.'); return; }
+    const btn = $('button[type=submit]', e.target); sending = true; btn.disabled = true;
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: LKEY, subject: `MedusaLabs letter (${kind}): ${title}`, from_name: 'MedusaLabs letters',
+          kind, headline: title, link: url, note: $('#pnote').value.trim(), botcheck: $('#pbot').checked })
+      });
+      const j = await r.json();
+      if (!(r.ok && j.success)) throw new Error(j.message || 'failed');
+      store.set('medusa-ai-lastsend', Date.now()); e.target.reset(); toast('Sent to the editor. Thank you! Good letters get printed here.');
+    } catch (err) { toast('Could not send just now. Please try again later.'); }
+    sending = false; btn.disabled = false;
   });
 
   /* ===================== MARKET ===================== */
@@ -401,7 +405,7 @@
   edBtn.addEventListener('click', () => { const b = $('.themebtn'); if (b) b.click(); });
   bindCursor(edBtn);
   function updateNumbers() {
-    const letters = mine.length + SEED_POSTS.length, ads = MARKET.length + listings.length, stories = NEWS.filter((n) => n.kind !== 'brief').length;
+    const letters = LETTERS.length, ads = MARKET.length + listings.length, stories = NEWS.filter((n) => n.kind !== 'brief').length;
     $('#nStories').textContent = stories; $('#nLetters').textContent = letters; $('#nAds').textContent = ads; $('#nTotal').textContent = stories + letters + ads;
   }
 

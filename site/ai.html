@@ -91,7 +91,7 @@
     <!-- ===== PAGE 2: LETTERS ===== -->
     <section id="share" class="page tinted">
       <div class="pagehead"><span class="pgtab t2">Page 2</span><h2>Letters to the editor</h2></div>
-      <p class="pagedeck">Drop a link, a project, a question or an idea. Endorse the letters that help.</p>
+      <p class="pagedeck">Drop a link, a project, a question or an idea. The best letters are printed below.</p>
       <div class="board">
         <form class="composer" id="composer" autocomplete="off">
           <div class="deskhead">The desk · write to the editor</div>
@@ -101,12 +101,12 @@
             <label class="fld"><span>Link <i>(optional)</i></span><input id="purl" type="url" placeholder="https://"></label>
             <label class="fld"><span>A few words <i>(optional)</i></span><textarea id="pnote" rows="3" maxlength="280" placeholder="Why is it interesting?"></textarea></label>
             <button class="btn primary" type="submit">Send to the editor <span>→</span></button>
-            <p class="fine">Demo: letters are saved only in this browser. A shared page for everyone needs a small backend later.</p>
+            <input type="checkbox" id="pbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <p class="fine">Your letter is emailed to me (Somesh) through the Web3Forms service. I print the good ones here. Please do not include private details.</p>
           </div>
         </form>
         <div class="feed">
           <div class="feedbar"><b id="fcount"></b>
-            <div class="seg2" id="fsort" role="group" aria-label="Sort letters"><button class="on" data-s="top">Most endorsed</button><button data-s="new">Newest</button></div>
           </div>
           <div class="letters" id="posts"></div>
         </div>
