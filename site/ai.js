@@ -33,36 +33,6 @@
 
   const POST_KINDS = ['Link', 'Project', 'Question', 'Idea'];
 
-  /* Marketplace. Put a real payment link in buy:'' to sell for real (Gumroad, Lemon Squeezy, Stripe Payment Link...). */
-  const MARKET_CATS = ['All', 'Prompts', 'Workflows', 'Datasets', 'Templates', 'Guides', 'Services'];
-  const CAT_ART = { Prompts: 'text', Workflows: 'graph', Datasets: 'matrix', Templates: 'stack', Guides: 'wave', Services: 'wave' };
-  const MARKET = [
-    { id: 'm1', cat: 'Workflows', name: 'Houdini × MCP Starter Kit', price: 29, hue: 330, featured: true, badge: 'Popular', seller: 'MedusaLabs', buy: '',
-      blurb: 'Safe, undoable tool definitions and example prompts for driving Houdini from an AI assistant.',
-      features: ['Validated tool set with undo blocks', 'Example prompts that build real networks', 'Read-only inspection tools', 'Setup guide'] },
-    { id: 'm2', cat: 'Prompts', name: 'Procedural Prompt Pack', price: 12, hue: 24, seller: 'MedusaLabs', buy: '',
-      blurb: '120 tested prompts for wrangles, SOP networks, naming and documentation.',
-      features: ['120 prompts in plain text', 'Grouped by task', 'Notes on what each one is good at'] },
-    { id: 'm3', cat: 'Templates', name: 'Agent Starter Template', price: 19, hue: 262, badge: 'New', seller: 'MedusaLabs', buy: '',
-      blurb: 'A clean project skeleton for tool-calling agents, with logging, retries and a tiny eval harness.',
-      features: ['Tool registry and validation', 'Structured logs', 'Retry and timeout helpers', 'Starter eval set'] },
-    { id: 'm4', cat: 'Datasets', name: 'Cloth Reference Notes (sample)', price: 24, hue: 200, seller: 'MedusaLabs', buy: '',
-      blurb: 'A small, well-labelled set of fabric behaviour notes for training or evaluating your own helpers.',
-      features: ['Labelled fabric types', 'Clear licence terms', 'CSV and JSON'] },
-    { id: 'm5', cat: 'Guides', name: 'Local LLM Setup Checklist', price: 0, hue: 150, seller: 'MedusaLabs', buy: '',
-      blurb: 'What to check, in order, before running a model on your own machine.',
-      features: ['Hardware checklist', 'What to measure first', 'Common pitfalls'] },
-    { id: 'm6', cat: 'Workflows', name: 'Texture Diffusion Workflow', price: 15, hue: 18, seller: 'MedusaLabs', buy: '',
-      blurb: 'From prompt to tileable base map: a repeatable path with the finishing steps in your usual tools.',
-      features: ['Step-by-step workflow', 'Tiling and cleanup tips', 'Naming conventions'] },
-    { id: 'm7', cat: 'Prompts', name: 'Lookdev Prompt Library', price: 9, hue: 44, seller: 'MedusaLabs', buy: '',
-      blurb: 'Prompts for describing materials, lighting moods and camera notes consistently.',
-      features: ['80 prompts', 'Consistent vocabulary', 'Material and light sections'] },
-    { id: 'm8', cat: 'Services', name: 'AI Pipeline Review (1 hour)', price: 75, hue: 290, seller: 'MedusaLabs', buy: '',
-      blurb: 'One focused hour on where AI could safely save your studio time, with a short written summary.',
-      features: ['60-minute video call', 'Written summary', 'No tools to install'] }
-  ];
-
   /* ===================== generative art (shared by cards + modal) ===================== */
   const rng = (seed) => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
   const hsl = (h, l = 56, a = 1) => `hsla(${((h % 360) + 360) % 360},88%,${l}%,${a})`;
@@ -159,7 +129,7 @@
     if (afterOpen) afterOpen(modal);
   }
   modal.addEventListener('close', () => cancelAnimationFrame(modalRaf));
-  [modal, $('#sellmodal')].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  [modal].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
 
   /* ===================== NEWS ===================== */
   let saved = new Set(store.get('medusa-ai-saved', []));
@@ -319,83 +289,6 @@
     sending = false; btn.disabled = false;
   });
 
-  /* ===================== MARKET ===================== */
-  let mCat = 'All', mQuery = '', mSortBy = 'featured';
-  let listings = store.get('medusa-ai-listings', []);
-  const allItems = () => [...listings.map((l) => ({ ...l, mine: true })), ...MARKET];
-  const priceText = (p) => p === 0 ? 'Free' : '$' + p;
-  const mchips = $('#mchips');
-  function renderMChips() {
-    mchips.innerHTML = MARKET_CATS.map((c) => `<button class="chip${c === mCat ? ' on' : ''}" data-c="${c}" role="tab" aria-selected="${c === mCat}">${c}</button>`).join('');
-    $$('.chip', mchips).forEach((b) => { bindCursor(b); b.addEventListener('click', () => { mCat = b.dataset.c; renderMChips(); renderMarket(); }); });
-  }
-  function renderMarket() {
-    const q = mQuery.trim().toLowerCase();
-    let list = allItems().filter((m) => (mCat === 'All' || m.cat === mCat) && (!q || (m.name + m.blurb + m.cat).toLowerCase().includes(q)));
-    if (mSortBy === 'low') list.sort((a, b) => a.price - b.price);
-    else if (mSortBy === 'high') list.sort((a, b) => b.price - a.price);
-    else if (mSortBy === 'new') list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    else list.sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-    $('#mcount').textContent = `${list.length} ad${list.length === 1 ? '' : 's'}`;
-    const grid = $('#mgrid');
-    if (!list.length) { grid.innerHTML = '<p class="empty">Nothing here yet. Be the first to place an ad.</p>'; return; }
-    grid.innerHTML = list.map((m, i) => {
-      const disp = m.featured || m.mine || m.badge === 'New';
-      const head = `<span class="adcat"><span>${esc(m.cat)}</span>${m.badge ? `<u>${esc(m.badge)}</u>` : m.mine ? '<u>Yours</u>' : ''}</span><b class="adname">${esc(m.name)}</b><p>${esc(m.blurb)}</p><div class="adfoot"><b class="adprice${m.price === 0 ? ' free' : ''}">${priceText(m.price)}</b><span>${m.price === 0 ? 'Get it' : 'Read the ad'} →</span></div>`;
-      return `<button type="button" class="ad${disp ? ' display' : ''}" style="--i:${i}" data-id="${m.id}">${disp ? `<div class="halfwrap"><canvas aria-hidden="true"></canvas></div><div class="adbody">${head}</div>` : head}</button>`;
-    }).join('');
-    $$('.ad', grid).forEach((el) => {
-      const m = list.find((x) => x.id === el.dataset.id); bindCursor(el);
-      const cv = $('canvas', el); if (cv) bindArt(cv, { art: CAT_ART[m.cat] || 'graph', hue: m.hue, seed: hashStr(m.id) });
-      el.addEventListener('click', () => openItem(m));
-    });
-    updateNumbers();
-  }
-  function openItem(m) {
-    const spec = { art: CAT_ART[m.cat] || 'graph', hue: m.hue, seed: hashStr(m.id) };
-    openModal(`<div class="mpanel nmodal"><button class="mclose" data-close aria-label="Close">×</button>
-      <div class="mart"><canvas aria-hidden="true"></canvas></div>
-      <div class="minfo"><div class="tags"><span>${esc(m.cat)}</span>${m.mine ? '<span class="mine">Your ad</span>' : ''}</div>
-      <h2>${esc(m.name)}</h2><p class="desc">${esc(m.blurb)}</p>
-      <div class="mprice">${priceText(m.price)}${m.price ? '<small>one-time</small>' : ''}</div>
-      <p class="sellers">Sold by ${esc(m.seller || 'You')}</p>
-      ${(m.features && m.features.length) ? `<ul class="feat">${m.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-      <div class="mbuy"><button class="btn primary" id="buy" type="button">${m.price === 0 ? 'Get it free' : 'Buy now'} <span>→</span></button>
-      ${m.mine ? '<button class="btn ghost" id="rm" type="button">Withdraw ad</button>' : '<button class="btn ghost" data-close type="button">Close</button>'}</div></div></div>`,
-      spec, (d) => {
-        $('#buy', d).addEventListener('click', () => {
-          const url = safeUrl(m.buy || '');
-          if (url) window.open(url, '_blank', 'noopener,noreferrer');
-          else toast(m.mine ? 'Your ad is live in this demo. Add a payment link to let people buy.' : 'Demo checkout: add a payment link to this listing in ai.js to sell it for real.');
-        });
-        const rm = $('#rm', d); if (rm) rm.addEventListener('click', () => { listings = listings.filter((l) => l.id !== m.id); store.set('medusa-ai-listings', listings); d.close(); renderMarket(); toast('Ad withdrawn.'); });
-      });
-  }
-  $('#mq').addEventListener('input', (e) => { mQuery = e.target.value; renderMarket(); });
-  $('#msort').addEventListener('change', (e) => { mSortBy = e.target.value; renderMarket(); });
-
-  const sell = $('#sellmodal');
-  $('#scat').innerHTML = MARKET_CATS.filter((c) => c !== 'All').map((c) => `<option>${c}</option>`).join('');
-  $('#sellbtn').addEventListener('click', () => sell.showModal());
-  bindCursor($('#sellbtn'));
-  $$('[data-close]', sell).forEach((b) => b.addEventListener('click', () => sell.close()));
-  $('#sellform').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const raw = $('#surl').value.trim(), url = raw ? safeUrl(raw) : '';
-    if (raw && !url) { toast('The buy link needs to start with http:// or https://'); return; }
-    const price = Math.max(0, Math.min(9999, Math.round(+$('#sprice').value || 0)));
-    const name = $('#stitle').value.trim(), cat = $('#scat').value;
-    listings.unshift({ id: 'l' + Date.now(), cat, name, price, hue: Math.floor(Math.random() * 360), badge: 'New', seller: 'You', buy: url,
-      blurb: $('#sdesc').value.trim(), features: [], ts: Date.now() });
-    store.set('medusa-ai-listings', listings); sell.close(); e.target.reset(); $('#sprice').value = 15;
-    mCat = 'All'; mQuery = ''; $('#mq').value = ''; renderMChips(); renderMarket();
-    toast('Ad published. It leads page 3 (saved in this browser).');
-    $('#market').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  });
-
-  /* ===================== newsletter (demo) ===================== */
-  $('#join').addEventListener('submit', (e) => { e.preventDefault(); e.target.reset(); toast('Demo only: nothing was sent. Connect a mailing service (Buttondown, Substack, Mailchimp) to collect emails.'); });
-
   /* ===================== masthead + numbers ===================== */
   const now0 = new Date();
   $('#today').textContent = now0.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -405,12 +298,12 @@
   edBtn.addEventListener('click', () => { const b = $('.themebtn'); if (b) b.click(); });
   bindCursor(edBtn);
   function updateNumbers() {
-    const letters = LETTERS.length, ads = MARKET.length + listings.length, stories = NEWS.filter((n) => n.kind !== 'brief').length;
-    $('#nStories').textContent = stories; $('#nLetters').textContent = letters; $('#nAds').textContent = ads; $('#nTotal').textContent = stories + letters + ads;
+    const letters = LETTERS.length, stories = NEWS.filter((n) => n.kind !== 'brief').length;
+    $('#nStories').textContent = stories; $('#nLetters').textContent = letters; $('#nTotal').textContent = stories + letters;
   }
 
   /* ===================== boot ===================== */
-  renderNChips(); renderPosts(); renderMChips(); renderMarket();
+  renderNChips(); renderPosts();
   loadNews().then(() => { renderNews(); });
   /* ===================== hero background (swappable) =====================
      Backgrounds live in /backgrounds. Pick one with ?bg=dot-matrix, dot-tide, dot-galaxy, dot-morph, ai-layers or neuron-bloom, or use the

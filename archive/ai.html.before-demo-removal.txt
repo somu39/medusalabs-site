@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-page-self="ai" data-page-label="AI Dev page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Dev Dispatch — MedusaLabs (demo)</title>
+<meta name="description" content="The AI Dev Dispatch: AI development news, letters from builders and classifieds for prompts, workflows and templates. Demo page by MedusaLabs.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("medusa-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script src="pages.js"></script>
+<meta name="theme-color" content="#e8e4db">
+<link rel="icon" type="image/svg+xml" href="assets/logo_mark_perfect.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="./"><span class="mk" data-mark></span>MedusaLabs</a>
+  <nav>
+    <a href="./#work" data-page="work">Work</a>
+    <a href="tools.html" class="keep" data-page="tools">Tools</a>
+    <a href="ai.html" class="keep active">AI Dev</a>
+    <a href="./#contact" class="pill">Let's talk</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero small">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">MedusaLabs · AI Dev</p>
+      <h1 class="reveal">
+        <span class="line"><span>AI, built</span></span>
+        <span class="line"><span>in the <em>open.</em></span></span>
+      </h1>
+      <p class="lead reveal">Today's paper for people building with AI: news worth reading, letters from builders, and classifieds for things worth buying. Touch the background and watch it think.</p>
+      <div class="cta reveal">
+        <a href="#paper" class="btn primary">Read today's paper <span>↓</span></a>
+        <a href="#share" class="btn ghost">Write a letter</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Move over the background · click to fire a signal</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Models</span><span>Agents</span><span>MCP</span><span>Local LLMs</span><span>Diffusion</span><span>Evals</span><span>Prompts</span><span>Datasets</span><span>Houdini + AI</span>
+      <span>Models</span><span>Agents</span><span>MCP</span><span>Local LLMs</span><span>Diffusion</span><span>Evals</span><span>Prompts</span><span>Datasets</span><span>Houdini + AI</span>
+    </div>
+  </div>
+
+  <div class="paper">
+    <!-- ===== MASTHEAD ===== -->
+    <header class="masthead" id="paper">
+      <div class="mh-top"><span>Vol. I · No. <b id="issue">1</b></span><span id="today"></span><button type="button" id="edition" class="edition" aria-label="Switch between day and night edition">Day edition</button></div>
+      <h2 class="mh-title"><span class="mk" data-mark></span><span>The AI Dev <em>Dispatch</em></span></h2>
+      <p class="mh-tag">Written by people. Assisted by machines.</p>
+      <nav class="mh-pages" aria-label="Pages">
+        <a href="#news"><b class="t1">Page 1</b>The news</a>
+        <a href="#share"><b class="t2">Page 2</b>Letters</a>
+        <a href="#market"><b class="t3">Page 3</b>Classifieds</a>
+      </nav>
+    </header>
+
+    <section class="numbers" aria-label="This issue in numbers">
+      <div><b id="nStories">0</b><span>Stories · page 1</span></div>
+      <div><b><i>+</i><span id="nLetters">0</span></b><span>Letters · page 2</span></div>
+      <div><b><i>+</i><span id="nAds">0</span></b><span>Classifieds · page 3</span></div>
+      <div class="sum"><b><i>=</i><span id="nTotal">0</span></b><span>Things to read, share or buy</span></div>
+    </section>
+
+    <!-- ===== PAGE 1: NEWS ===== -->
+    <section id="news" class="page">
+      <div class="pagehead"><span class="pgtab t1">Page 1</span><h2>The news</h2></div>
+      <div class="bar">
+        <div class="chips" id="nchips" role="tablist" aria-label="Sections"></div>
+        <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="nq" type="search" placeholder="Search the paper" autocomplete="off" aria-label="Search news"></label>
+      </div>
+      <div id="front"></div>
+      <p class="count" id="ncount" aria-live="polite"></p>
+      <div class="stories" id="ngrid"></div>
+      <p class="note">Sample stories to show the layout. They live in <code>data/community.json</code> (AI Community, auto-curated later) and <code>data/mywork.json</code> (your own posts).</p>
+    </section>
+
+    <!-- ===== PAGE 2: LETTERS ===== -->
+    <section id="share" class="page tinted">
+      <div class="pagehead"><span class="pgtab t2">Page 2</span><h2>Letters to the editor</h2></div>
+      <p class="pagedeck">Drop a link, a project, a question or an idea. The best letters are printed below.</p>
+      <div class="board">
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="deskhead">The desk · write to the editor</div>
+          <div class="cbody">
+            <div class="kinds" id="kinds" role="radiogroup" aria-label="Subject"></div>
+            <label class="fld"><span>Headline</span><input id="ptitle" maxlength="90" placeholder="What are you sharing?" required></label>
+            <label class="fld"><span>Link <i>(optional)</i></span><input id="purl" type="url" placeholder="https://"></label>
+            <label class="fld"><span>A few words <i>(optional)</i></span><textarea id="pnote" rows="3" maxlength="280" placeholder="Why is it interesting?"></textarea></label>
+            <button class="btn primary" type="submit">Send to the editor <span>→</span></button>
+            <input type="checkbox" id="pbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <p class="fine">Your letter is emailed to me (Somesh) through the Web3Forms service. I print the good ones here. Please do not include private details.</p>
+          </div>
+        </form>
+        <div class="feed">
+          <div class="feedbar"><b id="fcount"></b>
+          </div>
+          <div class="letters" id="posts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 3: CLASSIFIEDS ===== -->
+    <section id="market" class="page">
+      <div class="pagehead"><span class="pgtab t3">Page 3</span><h2>Classifieds</h2></div>
+      <p class="pagedeck">Prompts, workflows, datasets, templates, guides and hours for hire. Placed by people, read by people.</p>
+      <div class="bar">
+        <div class="chips" id="mchips" role="tablist" aria-label="Classified sections"></div>
+        <div class="tools-right">
+          <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" type="search" placeholder="Search ads" autocomplete="off" aria-label="Search classifieds"></label>
+          <select class="sel" id="msort" aria-label="Sort classifieds">
+            <option value="featured">Featured first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="new">Newest</option>
+          </select>
+          <button class="btn primary sm" id="sellbtn" type="button">+ Place an ad</button>
+        </div>
+      </div>
+      <p class="count" id="mcount" aria-live="polite"></p>
+      <div class="ads" id="mgrid"></div>
+      <p class="note">Sample ads. Payments are not wired up in this demo: your own ads stay in this browser, and "Buy" opens the link you provide.</p>
+    </section>
+
+    <section class="subscribe">
+      <div class="subbox">
+        <div>
+          <p class="kick">Print edition</p>
+          <h2>One short email <em>a week</em></h2>
+          <p>The best AI-for-artists links, tools and listings. No spam, unsubscribe any time.</p>
+        </div>
+        <form id="join" class="joinform" autocomplete="off">
+          <input id="jemail" type="email" placeholder="you@studio.com" required aria-label="Email address">
+          <button class="btn primary" type="submit">Subscribe <span>→</span></button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span class="fmark"><i data-mark></i>© <span id="yr"></span> MedusaLabs — demo site</span>
+  <a href="#top" onclick="window.scrollTo({top:0})">Back to top ↑</a>
+</footer>
+
+<dialog id="modal" aria-label="Details"></dialog>
+<dialog id="sellmodal" aria-label="Place an ad">
+  <form class="mpanel sellpanel" id="sellform" method="dialog" autocomplete="off">
+    <button class="mclose" type="button" data-close aria-label="Close">×</button>
+    <div class="minfo">
+      <h2>Place a <em>classified</em></h2>
+      <p class="desc">Prompt packs, workflows, datasets, templates, guides or your time. It appears on page 3 instantly (in this browser).</p>
+      <label class="fld"><span>Headline</span><input id="stitle" maxlength="60" required placeholder="e.g. Lookdev prompt library"></label>
+      <div class="two">
+        <label class="fld"><span>Section</span><select id="scat" class="sel wide"></select></label>
+        <label class="fld"><span>Price (USD, 0 = free)</span><input id="sprice" type="number" min="0" max="9999" step="1" value="15" required></label>
+      </div>
+      <label class="fld"><span>The ad</span><textarea id="sdesc" rows="3" maxlength="400" required placeholder="What does the buyer get?"></textarea></label>
+      <label class="fld"><span>Where to buy <i>(optional https link: Gumroad, Lemon Squeezy, Stripe…)</i></span><input id="surl" type="url" placeholder="https://"></label>
+      <div class="mbuy"><button class="btn primary" type="submit">Publish ad <span>→</span></button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+<script src="backgrounds/ai-layers.js"></script>
+<script src="backgrounds/neuron-bloom.js"></script>
+<script src="backgrounds/halftone.js"></script>
+<script src="backgrounds/dot-tide.js"></script>
+<script src="backgrounds/dot-galaxy.js"></script>
+<script src="backgrounds/dot-morph.js"></script>
+<script src="backgrounds/dot-matrix.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>
