@@ -12,7 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
     steps:
+      # ref: main so a call from daily.yml deploys the news commit it just pushed, not the older commit that started the run
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
