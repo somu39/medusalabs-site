@@ -7,7 +7,8 @@
      To add pictures, GIFs or videos to a tool, put the files in assets/tools/<id>/ and list them in `media`:
        media: [ { type: 'image', src: 'assets/tools/krm/queue.png', caption: 'The queue' },
                 { type: 'gif',   src: 'assets/tools/krm/demo.gif' },
-                { type: 'video', src: 'assets/tools/krm/demo.mp4', caption: 'Short demo' } ]
+                { type: 'video', src: 'assets/tools/krm/demo.mp4', caption: 'Short demo' },
+                { type: 'drive', src: '<Google Drive file ID>', caption: 'Demo' }   <- file shared as "Anyone with the link" ]
      Empty media = no gallery shown.                                                          */
   const products = [
     { id: 'krm', name: 'Karma Render Manager', cats: ['Houdini', 'Rendering'], art: 'queue', hue: [24, -30],
@@ -64,7 +65,7 @@
           'For cloth layers, turn on <b>Sub-surfaces</b>, then raise <b>Sub-surface Falloff</b> if the far layers move too much.',
           'If the falloff crosses a fold you do not want it to, switch the controller to <b>Mesh Flow</b>.'] },
         { h: 'Notes', list: ['Requires Houdini 21.x or 22.x.', 'Some keys (such as <b>P</b> and <b>Shift+A</b>) work only while the tool is running in the viewport.'] }
-      ], media: [] },
+      ], media: [{ type: 'drive', src: '1lhj7xx__dU-cKjDMiPMKm-ZETOGl8Ejj', caption: 'Shot Sculpt Cluster in action' }] },
     { id: 'mix', name: 'Mixamo Sequencer', cats: ['Houdini', 'Animation'], art: 'timeline', hue: [205, 280],
       blurb: 'Chain several Mixamo animations into one continuous sequence inside a single SOP.',
       features: ['Play ANIM clips back to back', 'Single SOP, driven by frame ranges', 'Handy for dance and motion-library shots'],
@@ -284,10 +285,12 @@
   const mediaHTML = (m) => {
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
     const src = esc(m.src || '');
+    if (m.type === 'drive') return `<figure><div class="mframe"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(m.src)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="${esc(m.caption || 'Video')}"></iframe></div><div class="mtools"><button type="button" data-fs>Full screen</button><a href="https://drive.google.com/file/d/${encodeURIComponent(m.src)}/view" target="_blank" rel="noopener">Open in Drive</a></div>${cap}</figure>`;
     if (m.type === 'video') return `<figure><video src="${src}" controls playsinline preload="metadata"></video>${cap}</figure>`;
     return `<figure><img src="${src}" alt="${esc(m.caption || '')}" loading="lazy">${cap}</figure>`;
   };
   const docHTML = (d) => `<section class="mdoc"><h4 class="mh">${d.h}</h4>${d.p ? `<p>${d.p}</p>` : ''}${d.steps ? `<ol>${d.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}${d.table ? `<table>${d.table.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>` : ''}${d.list ? `<ul class="feat">${d.list.map(s => `<li><span>${s}</span></li>`).join('')}</ul>` : ''}</section>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-fs]'); if (!b) return; const w = b.closest('figure').querySelector('.mframe'); const r = w.requestFullscreen || w.webkitRequestFullscreen; if (r) r.call(w); else { const i = w.querySelector('iframe'); window.open(i.src, '_blank', 'noopener'); } });
   function openModal(id) {
     const p = products.find(x => x.id === id); if (!p) return;
     const media = (p.media || []).filter(m => m && m.src);
