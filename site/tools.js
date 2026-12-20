@@ -12,7 +12,7 @@
      Empty media = no gallery shown.                                                          */
   const products = [
     { id: 'krm', name: 'Karma Render Manager', cats: ['Houdini', 'Rendering'], art: 'queue', hue: [24, -30],
-      featured: true,
+      featured: true, badge: 'In development',
       blurb: 'A background render farm for Karma. Queue, prioritise and resume renders even after Houdini is closed.',
       features: ['Background agent keeps rendering with Houdini closed', 'Priorities, parallel slots and resume', 'Job database saved next to your .hip', 'Standalone Render Manager window', 'Installs itself from the HDA'],
       specs: { Host: 'Houdini 21.0+', Type: 'HDA', Renderer: 'Karma' }, media: [] },
@@ -66,7 +66,7 @@
           'If the falloff crosses a fold you do not want it to, switch the controller to <b>Mesh Flow</b>.'] },
         { h: 'Notes', list: ['Requires Houdini 21.x or 22.x.', 'Some keys (such as <b>P</b> and <b>Shift+A</b>) work only while the tool is running in the viewport.'] }
       ], media: [{ type: 'drive', src: '1lhj7xx__dU-cKjDMiPMKm-ZETOGl8Ejj', caption: 'Shot Sculpt Cluster in action' }] },
-    { id: 'mix', name: 'Mixamo Sequencer', cats: ['Houdini', 'Animation'], art: 'timeline', hue: [205, 280],
+    { id: 'mix', name: 'Mixamo Sequencer', cats: ['Houdini', 'Animation'], badge: 'In development', art: 'timeline', hue: [205, 280],
       blurb: 'Chain several Mixamo animations into one continuous sequence inside a single SOP.',
       features: ['Play ANIM clips back to back', 'Single SOP, driven by frame ranges', 'Handy for dance and motion-library shots'],
       specs: { Host: 'Houdini 21.0+', Type: 'SOP', Input: 'Mixamo FBX clips' }, media: [] }
@@ -256,7 +256,7 @@
     grid.innerHTML = list.map((p, i) => `
       <article class="prod" data-id="${p.id}" style="--i:${i};--glow:${hsl(p.hue[0], 90, 55, .45)}" tabindex="0" aria-label="${p.name}">
         <canvas></canvas>
-        ${p.badge ? `<span class="badge hot">${p.badge}</span>` : ''}
+        ${p.badge ? `<span class="badge ${p.badge === 'New' ? 'hot' : 'dev'}">${p.badge}</span>` : ''}
         <div class="body">
           <div class="tags">${p.cats.map(c => `<span>${c}</span>`).join('')}</div>
           <h3>${p.name}</h3><p>${p.blurb}</p>
@@ -298,7 +298,7 @@
       <div class="mpanel info">
         <button class="mclose" aria-label="Close">×</button>
         <div class="minfo">
-          <div class="tags">${p.cats.map(c => `<span>${c}</span>`).join('')}</div>
+          <div class="tags">${p.cats.map(c => `<span>${c}</span>`).join('')}${p.badge === 'In development' ? '<span class="devtag">In development</span>' : ''}</div>
           <h2>${p.name}</h2><p class="desc">${p.blurb}</p>
           <div class="mdetails">${Object.entries(p.specs).map(([k, v]) => `<span><i>${k}</i><b>${v}</b></span>`).join('')}</div>
           <a class="mask" href="mailto:${CONTACT}?subject=${encodeURIComponent('Question about ' + p.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>Ask a question about this tool</a>
