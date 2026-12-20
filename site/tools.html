@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools — MedusaLabs (demo)</title>
-<meta name="description" content="Houdini tools for CFX, rendering and animation by MedusaLabs. Demo shop page.">
+<title>Tools — MedusaLabs</title>
+<meta name="description" content="Houdini tools for CFX, rendering and animation by MedusaLabs.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("medusa-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <script src="pages.js?v=6df51df5"></script>
 <meta name="theme-color" content="#e8e4db">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=67f4dc44">
-<link rel="stylesheet" href="tools.css?v=74463355">
+<link rel="stylesheet" href="tools.css?v=fd9197fc">
 </head>
 <body>
 <div class="cursor" aria-hidden="true"></div>
@@ -38,10 +38,10 @@
         <span class="line"><span>Handy tools</span></span>
         <span class="line"><span>for tricky <em>shots.</em></span></span>
       </h1>
-      <p class="lead reveal">Houdini digital assets made on real production problems. Pick one, try the preview, and grab it. No subscriptions.</p>
+      <p class="lead reveal">Houdini digital assets made on real production problems. Tools I built for my own CFX work. Open one to see what it does.</p>
       <div class="cta reveal">
         <a href="#shop" class="btn primary">Browse tools <span>↓</span></a>
-        <a href="#faq" class="btn ghost">License &amp; FAQ</a>
+        <a href="#faq" class="btn ghost">FAQ</a>
       </div>
     </div>
   </section>
@@ -53,40 +53,35 @@
         <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools"></label>
         <select id="sort" aria-label="Sort tools">
           <option value="featured">Featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
           <option value="name">Name A–Z</option>
         </select>
       </div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="shop-grid" id="grid"></div>
-    <p class="note">Demo catalogue — prices and the "coming soon" tools are placeholders. Add real checkout links in <code>tools.js</code>.</p>
   </section>
 
   <section class="section perks">
-    <div class="perk reveal"><i>⚡</i><h3>Instant download</h3><p>A download link arrives right after payment.</p></div>
-    <div class="perk reveal"><i>∞</i><h3>Lifetime use</h3><p>Pay once, keep it. No subscription, no lock-in.</p></div>
     <div class="perk reveal"><i>◎</i><h3>Made in production</h3><p>Built while working on real CFX shots.</p></div>
-    <div class="perk reveal"><i>✉</i><h3>Direct support</h3><p>Questions go straight to the person who built it.</p></div>
+    <div class="perk reveal"><i>✦</i><h3>Built with AI help</h3><p>I design and test every tool. AI helps with roughly half of the code.</p></div>
+    <div class="perk reveal"><i>✉</i><h3>Direct contact</h3><p>Questions go straight to the person who built it.</p></div>
   </section>
 
   <section id="faq" class="section faq">
     <div class="section-head reveal">
       <p class="eyebrow">Questions</p>
-      <h2>Before you <em>buy</em></h2>
+      <h2>Quick <em>answers</em></h2>
     </div>
     <div class="acc reveal">
-      <details><summary>What do I get after paying?</summary><p>A download link for the asset file and a short install guide. Delivery is handled by the payment provider.</p></details>
+      <details><summary>Are these tools for sale?</summary><p>Not at the moment. They are tools I made for my own work. If you would like to try one, send me a message from the tool page.</p></details>
       <details><summary>Which Houdini versions work?</summary><p>Each tool lists its supported Houdini version on its page. Current tools target Houdini 21.0.</p></details>
-      <details><summary>What is the difference between Personal and Studio?</summary><p>Personal is for one artist on their own machines. Studio covers a small team working on shared projects.</p></details>
-      <details><summary>Can I get a refund?</summary><p>Demo copy: add your own refund policy here before selling for real.</p></details>
+      <details><summary>Were these made with AI?</summary><p>Yes. I design how each tool works and test it in real shots, and AI helps write the code, roughly half and half.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <span class="fmark"><i data-mark></i>© <span id="yr"></span> MedusaLabs — demo site</span>
+  <span class="fmark"><i data-mark></i>© <span id="yr"></span> MedusaLabs</span>
   <a href="#top" onclick="window.scrollTo({top:0})">Back to top ↑</a>
 </footer>
 
@@ -96,6 +91,6 @@
 <script src="script.js?v=c8223a8f"></script>
 <script src="backgrounds/node-network.js?v=03213f9e"></script>
 <script src="backgrounds/tool-graph.js?v=a1f6a643"></script>
-<script src="tools.js?v=b0148db0"></script>
+<script src="tools.js?v=8a6de542"></script>
 </body>
 </html>

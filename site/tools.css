@@ -99,3 +99,47 @@ dialog[open]::backdrop{animation:fade .4s}
 /* let the hero background (Tool Graph) receive drags; only real controls stay clickable */
 .hero.small .hero-inner{pointer-events:none}
 .hero.small .hero-inner a,.hero.small .hero-inner button{pointer-events:auto}
+
+/* tool info page: media gallery + small heading */
+.mmedia{display:grid;gap:14px;margin:4px 0 22px}
+.mmedia figure{margin:0}
+.mmedia img,.mmedia video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:var(--card-bg)}
+.mmedia figcaption{font:italic 400 14px/1.4 var(--serif,inherit);color:var(--mute);margin-top:6px}
+.mh{font:800 11px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:6px 0 8px}
+
+/* info-only tool page: text left, details right */
+.mpanel.info{grid-template-columns:1.6fr 1fr}
+.mpanel.info .mside{padding:clamp(24px,4vw,44px) clamp(20px,3vw,34px);background:var(--glass);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.mpanel.info .specs{grid-template-columns:1fr}
+.mpanel.info .mbuy{margin-top:auto;padding-top:8px}
+@media (max-width:760px){.mpanel.info{grid-template-columns:1fr}.mpanel.info .mside{border-left:0;border-top:1px solid var(--line)}}
+
+/* documentation sections inside a tool page */
+.mdoc{margin-top:24px}
+.mdoc p{color:var(--mute);margin:0 0 10px;line-height:1.55}
+.mdoc ol{margin:0 0 10px;padding-left:22px}
+.mdoc ol li{padding:5px 0;line-height:1.5}
+.mdoc code{font:600 13px ui-monospace,Consolas,monospace;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.mdoc table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14.5px}
+.mdoc th{text-align:left;white-space:nowrap;font:700 13px var(--display);padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mdoc td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.mpanel.info .minfo{min-width:0}
+.mpanel.info .mside{position:sticky;top:0;align-self:start;min-height:min(420px,90vh);max-height:90vh;overflow:auto}
+.mdoc .feat li span{min-width:0}
+
+/* single-column info page, details as a compact row under the heading */
+.mpanel.info{grid-template-columns:1fr;width:min(780px,94vw)}
+.mdetails{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.mdetails span{display:inline-flex;gap:7px;align-items:baseline;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--glass);font-size:13.5px}
+.mdetails i{font:600 11px var(--display);font-style:normal;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.mdetails b{font:600 13.5px var(--body)}
+.mask{display:inline-flex;align-items:center;gap:9px;margin:10px 0 4px;padding:11px 20px;border-radius:99px;background:var(--btn-bg);color:var(--btn-fg);font:600 14.5px var(--display);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.mask:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0003}
+.mask svg{flex:none}
+/* slim, rounded scrollbar inside the tool page (scrolls the text, not the whole card) */
+.mpanel.info{overflow:hidden;display:block}
+.mpanel.info .minfo{max-height:90vh;overflow-y:auto;padding-right:clamp(24px,4vw,44px);scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable}
+.mpanel.info .minfo::-webkit-scrollbar{width:14px}
+.mpanel.info .minfo::-webkit-scrollbar-track{background:transparent;margin:26px 0}
+.mpanel.info .minfo::-webkit-scrollbar-thumb{background:var(--mute);opacity:.5;border-radius:99px;border:5px solid transparent;background-clip:padding-box;min-height:48px}
+.mpanel.info .minfo::-webkit-scrollbar-thumb:hover{background:var(--ink);background-clip:padding-box}

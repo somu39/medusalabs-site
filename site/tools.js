@@ -3,50 +3,79 @@
   const CONTACT = 'someshdas39@gmail.com';
 
   /* ============ CATALOGUE ============
-     To sell for real: paste a payment link (Gumroad, Lemon Squeezy, Stripe Payment Link...)
-     into buy.personal / buy.studio. Empty = demo toast.                                  */
+     Nothing is for sale. Each tool opens a small info page (like a story on the AI Dev page).
+     To add pictures, GIFs or videos to a tool, put the files in assets/tools/<id>/ and list them in `media`:
+       media: [ { type: 'image', src: 'assets/tools/krm/queue.png', caption: 'The queue' },
+                { type: 'gif',   src: 'assets/tools/krm/demo.gif' },
+                { type: 'video', src: 'assets/tools/krm/demo.mp4', caption: 'Short demo' } ]
+     Empty media = no gallery shown.                                                          */
   const products = [
-    { id: 'bundle', name: 'Pipeline Bundle', cats: ['Houdini', 'CFX', 'Rendering'], art: 'nodes', hue: [330, 20],
-      price: { personal: 89, studio: 229 }, status: 'live', featured: true, badge: 'Best value',
-      blurb: 'All three live tools in one pack, plus every future update to them.',
-      features: ['Karma Render Manager', 'Shot Sculpt Cluster', 'Mixamo Sequencer', 'Free updates to these tools'],
-      specs: { Host: 'Houdini 21.0+', Type: 'HDA bundle', Delivery: 'Instant download', Updates: 'Included' },
-      buy: { personal: '', studio: '' } },
     { id: 'krm', name: 'Karma Render Manager', cats: ['Houdini', 'Rendering'], art: 'queue', hue: [24, -30],
-      price: { personal: 49, studio: 129 }, status: 'live', featured: true, badge: 'Popular',
+      featured: true,
       blurb: 'A background render farm for Karma. Queue, prioritise and resume renders even after Houdini is closed.',
       features: ['Background agent keeps rendering with Houdini closed', 'Priorities, parallel slots and resume', 'Job database saved next to your .hip', 'Standalone Render Manager window', 'Installs itself from the HDA'],
-      specs: { Host: 'Houdini 21.0+', Type: 'HDA', Renderer: 'Karma', Delivery: 'Instant download' },
-      buy: { personal: '', studio: '' } },
+      specs: { Host: 'Houdini 21.0+', Type: 'HDA', Renderer: 'Karma' }, media: [] },
     { id: 'ssc', name: 'Shot Sculpt Cluster', cats: ['Houdini', 'CFX'], art: 'cluster', hue: [24, -35],
-      price: { personal: 39, studio: 99 }, status: 'live', featured: true, badge: 'New',
-      blurb: 'Pick points on an animated body, drop a 3D handle and sculpt shot fixes with soft falloff, like a Maya cluster.',
+      featured: true, badge: 'New',
+      blurb: 'A viewport sculpting tool for animated bodies and cloth. Pick points, drop a controller on them, and push, rotate or scale the surface with soft falloff. The sculpt follows the animation, so one fix holds on every frame.',
       features: ['Point selection with a 3D handle', 'Soft falloff with live heat-map', 'Several controllers per node', 'Move, rotate and scale gizmos', 'Corrections sit on top of cached animation'],
-      specs: { Host: 'Houdini 21.0+', Type: 'SOP HDA', Use: 'Shot fixes', Delivery: 'Instant download' },
-      buy: { personal: '', studio: '' } },
+      specs: { Host: 'Houdini 21 and 22', Type: 'SOP HDA', Use: 'Shot fixes', Author: 'Somesh Das' },
+      doc: [
+        { h: 'Overview', p: 'Shot Sculpt Cluster sits after your animated geometry. You select points on the body, create a controller from them, and shape the surface with on-screen gizmos. Each controller moves, rotates and scales its points with a smooth weight that fades out around them. You can keep as many controllers as you need on one node, and each one has its own radius, strength and settings.' },
+        { h: 'Quick start', steps: [
+          'Connect your animated geometry to the node\'s input.',
+          'Hover over the viewport and press <b>Enter</b> to start the tool (point selection turns on).',
+          'Select points on the body. Right-click and choose <b>Create Controller</b>.',
+          'Drag the gizmo. Use the <b>mouse wheel</b> to change the falloff radius.',
+          'Press <b>Enter</b> again to leave the tool. Your previous selection mode comes back.'],
+          p: 'The tool never starts by itself when you create or connect the node.' },
+        { h: 'Controllers', list: [
+          '<b>Several controllers on one node</b>, each with its own name, points, radius and strength.',
+          'Menu: Create, Next, Previous, Reset, Key, Remove Keys, Delete and Exit.',
+          '<b>Edit</b> button on every controller in the parameter pane.',
+          '<b>Enable</b> toggle and <b>Strength</b> per controller. Key either one to fade a fix in or out.',
+          'Controllers <b>follow the animation</b>: the offsets ride on the surface of the body (or stay in world space if you prefer).'] },
+        { h: 'Gizmos', table: [['0 or Q', 'Free locator: drag to move in any direction'], ['1', 'Move arrows (surface X, normal, surface Z)'], ['2', 'Rotate rings'], ['3', 'Scale lines, plus a centre box for uniform scale (drag left and right)'], ['P', 'Pivot mode']],
+          list: ['The gizmos float just above the surface, stay on top of the geometry and keep a constant size on screen.', '<b>Gizmo Size</b> and <b>Gizmo Height</b> are set on the Output tab.'] },
+        { h: 'Pivot editing', list: [
+          'Press <b>P</b>, or right-click and choose <b>Edit Pivot</b>, then drag the yellow gizmo to move the point that Rotate and Scale turn around.',
+          'Press <b>P</b> again, or untick the menu item, to go back to normal.',
+          'Right-click and choose <b>Reset Pivot</b> to put it back at the centre of the points.',
+          'The pivot has its own <b>Pivot Offset</b> parameter and can be keyed.'] },
+        { h: 'Selecting', list: [
+          'Select points with the normal viewport tools.',
+          '<b>Edge loops:</b> select two neighbouring points and press <b>Shift+A</b> to select the whole loop. Shift-click two more neighbouring points and press Shift+A again to add more loops. Several loops can be selected at once, and Create Controller then uses all of them.'] },
+        { h: 'Falloff and weights', list: [
+          '<b>Falloff radius</b> per controller, set with the mouse wheel (Shift + wheel still zooms the camera).',
+          '<b>Falloff Curve</b>: smooth, linear, cubic, or your own ramp.',
+          '<b>Weight Mode</b> per controller. <b>Normal:</b> nearby points of the same piece, even over folds. <b>Mesh Flow:</b> follows the mesh surface only, not across folds, and the falloff stays round.',
+          '<b>Stay on Connected Piece</b> keeps the effect on one piece of geometry.',
+          '<b>Show Weights</b> colours the surface with the active controller\'s weight while you work.'] },
+        { h: 'Layered cloth (Sub-surfaces)', list: [
+          'Turn on <b>Sub-surfaces</b> on a controller and the layers beneath or beside it come along, as if attached.',
+          '<b>Sub-surface Distance</b> sets how close another layer must be to be affected.',
+          '<b>Sub-surface Falloff</b> makes nearby layers follow more than distant ones.',
+          'Works with both Weight Modes.'] },
+        { h: 'Transform folder', p: 'Each controller has a collapsible <b>Transform</b> folder with <b>Translate</b>, <b>Rotate</b>, <b>Scale</b> and <b>Pivot Offset</b>. Everything is keyframeable.' },
+        { h: 'Output', list: ['Optional weight attribute for use further down the network.', 'Optional normal recompute.', 'Controller helper data is cleaned from the output.'] },
+        { h: 'Two versions', list: ['<b>Shot Sculpt Cluster:</b> the full, editable asset.', '<b>Shot Sculpt Cluster (beta):</b> a locked copy with the network hidden. It behaves the same.'] },
+        { h: 'Installation', steps: [
+          'Copy the <code>.hda</code> file into <code>Documents\\houdini21.0\\otls</code> (or <code>houdini22.0\\otls</code>). Create the <code>otls</code> folder if it is missing.',
+          'Restart Houdini.',
+          'In a SOP network press <b>Tab</b> and type <i>Shot Sculpt Cluster</i>.'],
+          p: 'You can also use <b>Assets &gt; Install Asset Library</b> and pick the file. It must stay where it is.' },
+        { h: 'Tips', list: [
+          'Set the <b>pivot before</b> you rotate or scale. Moving it afterwards changes the result.',
+          'For cloth layers, turn on <b>Sub-surfaces</b>, then raise <b>Sub-surface Falloff</b> if the far layers move too much.',
+          'If the falloff crosses a fold you do not want it to, switch the controller to <b>Mesh Flow</b>.'] },
+        { h: 'Notes', list: ['Requires Houdini 21.x or 22.x.', 'Some keys (such as <b>P</b> and <b>Shift+A</b>) work only while the tool is running in the viewport.'] }
+      ], media: [] },
     { id: 'mix', name: 'Mixamo Sequencer', cats: ['Houdini', 'Animation'], art: 'timeline', hue: [205, 280],
-      price: { personal: 19, studio: 49 }, status: 'live',
       blurb: 'Chain several Mixamo animations into one continuous sequence inside a single SOP.',
       features: ['Play ANIM clips back to back', 'Single SOP, driven by frame ranges', 'Handy for dance and motion-library shots'],
-      specs: { Host: 'Houdini 21.0+', Type: 'SOP', Input: 'Mixamo FBX clips', Delivery: 'Instant download' },
-      buy: { personal: '', studio: '' } },
-    { id: 'vellum', name: 'Vellum Cloth Starter Kit', cats: ['Houdini', 'CFX'], art: 'wave', hue: [170, 215],
-      price: { personal: 29, studio: 79 }, status: 'soon',
-      blurb: 'Ready-made cloth setups for garments, flags and drapes, with sensible defaults.',
-      features: ['Garment, flag and drape presets', 'Wind and collision controls', 'Cache-friendly setup'],
-      specs: { Host: 'Houdini 21.0+', Type: 'HDA kit', Status: 'In development' }, buy: {} },
-    { id: 'groom', name: 'Groom Toolkit', cats: ['Houdini', 'CFX'], art: 'hair', hue: [38, 12],
-      price: { personal: 34, studio: 89 }, status: 'soon',
-      blurb: 'Guides, clumping and wind-driven hair dynamics that stay easy to art-direct.',
-      features: ['Guide painting helpers', 'Clump and frizz controls', 'Wind-driven dynamics'],
-      specs: { Host: 'Houdini 21.0+', Type: 'HDA kit', Status: 'In development' }, buy: {} },
-    { id: 'lookdev', name: 'Karma Look-Dev Pack', cats: ['Houdini', 'Lighting'], art: 'nodes', hue: [265, 320],
-      price: { personal: 24, studio: 59 }, status: 'soon',
-      blurb: 'MaterialX shaders and lighting rigs tuned for Karma, ready to drop into Solaris.',
-      features: ['MaterialX shader library', 'Studio and HDRI light rigs', 'Karma render settings presets'],
-      specs: { Host: 'Houdini 21.0+', Type: 'Pack', Status: 'In development' }, buy: {} }
+      specs: { Host: 'Houdini 21.0+', Type: 'SOP', Input: 'Mixamo FBX clips' }, media: [] }
   ];
-  const CATS = ['All', 'Houdini', 'CFX', 'Rendering', 'Animation', 'Lighting'];
+  const CATS = ['All', 'Houdini', 'CFX', 'Rendering', 'Animation'];
 
   /* ============ helpers ============ */
   const $ = (s, r = document) => r.querySelector(s);
@@ -224,22 +253,18 @@
     arts = arts.filter(a => !gridArts.includes(a)); gridArts = [];
     let list = products.filter(p => (state.cat === 'All' || p.cats.includes(state.cat)) &&
       (!state.q || (p.name + ' ' + p.blurb + ' ' + p.cats.join(' ')).toLowerCase().includes(state.q)));
-    const by = { featured: (a, b) => (b.featured | 0) - (a.featured | 0), low: (a, b) => a.price.personal - b.price.personal,
-      high: (a, b) => b.price.personal - a.price.personal, name: (a, b) => a.name.localeCompare(b.name) }[state.sort];
+    const by = { featured: (a, b) => (b.featured | 0) - (a.featured | 0), name: (a, b) => a.name.localeCompare(b.name) }[state.sort];
     list = list.slice().sort(by);
     $('#count').textContent = list.length + (list.length === 1 ? ' tool' : ' tools');
     if (!list.length) { grid.innerHTML = '<p class="empty">No tools match that search.</p>'; return; }
     grid.innerHTML = list.map((p, i) => `
       <article class="prod" data-id="${p.id}" style="--i:${i};--glow:${hsl(p.hue[0], 90, 55, .45)}" tabindex="0" aria-label="${p.name}">
         <canvas></canvas>
-        ${p.status === 'soon' ? '<span class="badge">Coming soon</span>' : p.badge ? `<span class="badge hot">${p.badge}</span>` : ''}
+        ${p.badge ? `<span class="badge hot">${p.badge}</span>` : ''}
         <div class="body">
           <div class="tags">${p.cats.map(c => `<span>${c}</span>`).join('')}</div>
           <h3>${p.name}</h3><p>${p.blurb}</p>
-          <div class="row">
-            <div class="price">${p.status === 'soon' ? '<small>Notify me</small>' : '$' + p.price.personal + '<small>from</small>'}</div>
-            <button class="btn primary sm" data-view>${p.status === 'soon' ? 'Preview' : 'View &amp; buy'}</button>
-          </div>
+          <div class="row"><button class="btn primary sm" data-view>Read more <span>→</span></button></div>
         </div>
       </article>`).join('');
     grid.querySelectorAll('.prod').forEach((card, i) => {
@@ -259,52 +284,35 @@
   grid.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const c = e.target.closest('.prod'); if (c) openModal(c.dataset.id); } });
 
   /* ============ modal ============ */
-  const dlg = $('#modal'); let modalArt = null, priceTween = 0;
+  const dlg = $('#modal');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mediaHTML = (m) => {
+    const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
+    const src = esc(m.src || '');
+    if (m.type === 'video') return `<figure><video src="${src}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+    return `<figure><img src="${src}" alt="${esc(m.caption || '')}" loading="lazy">${cap}</figure>`;
+  };
+  const docHTML = (d) => `<section class="mdoc"><h4 class="mh">${d.h}</h4>${d.p ? `<p>${d.p}</p>` : ''}${d.steps ? `<ol>${d.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}${d.table ? `<table>${d.table.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>` : ''}${d.list ? `<ul class="feat">${d.list.map(s => `<li><span>${s}</span></li>`).join('')}</ul>` : ''}</section>`;
   function openModal(id) {
-    const p = products.find(x => x.id === id); let lic = 'personal', shown = p.price.personal;
-    const soon = p.status === 'soon';
+    const p = products.find(x => x.id === id); if (!p) return;
+    const media = (p.media || []).filter(m => m && m.src);
     dlg.innerHTML = `
-      <div class="mpanel">
+      <div class="mpanel info">
         <button class="mclose" aria-label="Close">×</button>
-        <div class="mart"><canvas></canvas></div>
         <div class="minfo">
           <div class="tags">${p.cats.map(c => `<span>${c}</span>`).join('')}</div>
           <h2>${p.name}</h2><p class="desc">${p.blurb}</p>
-          ${soon ? '' : `<div class="seg" data-lic="personal"><span class="pillbg"></span><button class="on" data-lic="personal">Personal</button><button data-lic="studio">Studio</button></div>
-          <div class="mprice"><span id="mp">$${shown}</span><small>one-time</small></div>
-          <p class="lic-note" id="ln">One artist, any number of personal and client projects.</p>`}
-          <ul class="feat">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
-          <div class="specs">${Object.entries(p.specs).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-          <div class="mbuy">${soon
-            ? `<button class="btn primary" data-notify>Notify me when it's ready</button>`
-            : `<button class="btn primary" data-buy>Buy now <span>→</span></button>`}
-            <a class="btn ghost" href="mailto:${CONTACT}?subject=${encodeURIComponent('Question about ' + p.name)}">Ask a question</a></div>
+          <div class="mdetails">${Object.entries(p.specs).map(([k, v]) => `<span><i>${k}</i><b>${v}</b></span>`).join('')}</div>
+          <a class="mask" href="mailto:${CONTACT}?subject=${encodeURIComponent('Question about ' + p.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>Ask a question about this tool</a>
+          ${media.length ? `<div class="mmedia">${media.map(mediaHTML).join('')}</div>` : ''}
+          ${p.doc ? p.doc.map(docHTML).join('') : `<h4 class="mh">What it does</h4><ul class="feat">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>`}
         </div>
       </div>`;
     if (!dlg.open) dlg.showModal();
-    if (modalArt) arts = arts.filter(a => a !== modalArt);
-    modalArt = makeArt($('.mart canvas', dlg), p.art, p.hue, $('.mart', dlg));
     bindCursor($('.mclose', dlg));
-    const notes = { personal: 'One artist, any number of personal and client projects.', studio: 'Up to 10 artists in one studio, shared projects included.' };
-    dlg.onclick = (e) => {
-      if (e.target === dlg || e.target.closest('.mclose')) return dlg.close();
-      const lb = e.target.closest('button[data-lic]');
-      if (lb) {
-        lic = lb.dataset.lic; $('.seg', dlg).dataset.lic = lic;
-        dlg.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b === lb));
-        $('#ln', dlg).textContent = notes[lic];
-        const from = shown, to = p.price[lic], t0 = performance.now(); cancelAnimationFrame(priceTween);
-        const step = (t) => { const k = Math.min((t - t0) / 450, 1); shown = Math.round(lerp(from, to, 1 - (1 - k) ** 3)); $('#mp', dlg).textContent = '$' + shown; if (k < 1) priceTween = requestAnimationFrame(step); };
-        priceTween = requestAnimationFrame(step);
-      }
-      if (e.target.closest('[data-buy]')) {
-        const url = p.buy && p.buy[lic];
-        if (url) window.open(url, '_blank', 'noopener'); else toast('Demo checkout: paste your payment link into tools.js to sell this for real.');
-      }
-      if (e.target.closest('[data-notify]')) location.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Notify me: ' + p.name)}`;
-    };
+    dlg.onclick = (e) => { if (e.target === dlg || e.target.closest('.mclose') || e.target.closest('[data-close]')) dlg.close(); };
   }
-  dlg.addEventListener('close', () => { if (modalArt) arts = arts.filter(a => a !== modalArt); modalArt = null; cancelAnimationFrame(priceTween); });
+  dlg.addEventListener('close', () => { dlg.querySelectorAll('video').forEach(v => v.pause()); });
 
   render();
 
