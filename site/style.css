@@ -496,3 +496,7 @@ body:has(.bgswitch) footer{padding-bottom:86px}
 .mood-opt small{display:block;margin-top:1px;font:500 11.5px var(--body,inherit);color:var(--mute)}
 body:has(.mood) footer{padding-bottom:86px}
 @media (prefers-reduced-motion:reduce){.mood *,.mood{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* showreel clock caption */
+.reel-note{text-align:center;margin:16px auto 0;max-width:46ch;font:italic 400 13px/1.5 var(--serif,var(--body));color:var(--mute);opacity:.85;transition:color .3s}
+.reel-note.done{color:var(--ink)}

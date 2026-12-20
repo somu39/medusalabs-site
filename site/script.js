@@ -565,15 +565,24 @@
     }
   }
   const show = (n) => { const s = String(n).padStart(8, '0'); digits.forEach((d, k) => { const v = +s[k]; if (v === d.v) return; d.v = v; Object.keys(d.segs).forEach((g) => d.segs[g].classList.toggle('on', MAP[v].indexOf(g) >= 0)); }); };
-  let frozen = false, visible = false; const t0 = performance.now() - 3 * 1000;
-  const tick = () => { if (frozen || !visible || style !== 'clap') return; const f = Math.floor((performance.now() - t0) / 41.667); show(String(Math.floor(f / 86400) % 100).padStart(2, '0') + String(Math.floor(f / 1440) % 60).padStart(2, '0') + String(Math.floor(f / 24) % 60).padStart(2, '0') + String(f % 24).padStart(2, '0')); };
+  let frozen = false, visible = false, t0 = 0;   // the clock starts the first time the board is seen
+  const tick = () => { if (frozen || !visible || !t0 || style !== 'clap') return; const f = Math.floor((performance.now() - t0) / 41.667); show(String(Math.floor(f / 86400) % 100).padStart(2, '0') + String(Math.floor(f / 1440) % 60).padStart(2, '0') + String(Math.floor(f / 24) % 60).padStart(2, '0') + String(f % 24).padStart(2, '0')); };
   show('00000000');
-  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(stage); else visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible && !t0) t0 = performance.now(); }, { threshold: 0.35 }).observe(stage); else { visible = true; t0 = performance.now(); }
+  const note = reel.querySelector('.reel-note');
+  const jokes = [[0, 'The clock is ticking. The showreel is not watching itself.'], [20, 'Still not pressed? The slate is starting to sweat.'], [60, 'A full minute. The sims are getting nervous.'], [150, 'At this point the slate has filed a complaint.']];
+  setInterval(() => { if (frozen || !t0 || !note) return; const sec = (performance.now() - t0) / 1000; let m = jokes[0][1]; jokes.forEach(([from, txt]) => { if (sec >= from) m = txt; }); if (note.textContent !== m) note.textContent = m; }, 1000);
+  const spent = () => { const sec = t0 ? Math.round((performance.now() - t0) / 1000) : 0; return sec < 60 ? sec + (sec === 1 ? ' second' : ' seconds') : Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s'; };
   if (style === 'clap') setInterval(tick, 42);
 
   btn.addEventListener('click', () => {
     if (style === 'clap') {
       frozen = true; reel.classList.add('clapping');
+      if (note) {
+        const sec = t0 ? (performance.now() - t0) / 1000 : 0;
+        note.textContent = 'Clap! Clock stopped at ' + spent() + '. ' + (sec < 10 ? 'Quick. Someone has taste.' : sec < 60 ? 'Better late than never.' : 'Took you a while, but the sims forgive you.');
+        note.classList.add('done');
+      }
       const screen = stage.querySelector('.slate-screen'), body = btn.querySelector('.slate-body'), arm = btn.querySelector('.slate-arm');
       setTimeout(() => reel.classList.add('dark'), quick ? 0 : 400);          // the whole slate fades to dark
       setTimeout(() => {                                                       // then the dark slate opens up to the size of the video

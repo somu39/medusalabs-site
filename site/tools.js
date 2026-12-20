@@ -59,11 +59,6 @@
         { h: 'Transform folder', p: 'Each controller has a collapsible <b>Transform</b> folder with <b>Translate</b>, <b>Rotate</b>, <b>Scale</b> and <b>Pivot Offset</b>. Everything is keyframeable.' },
         { h: 'Output', list: ['Optional weight attribute for use further down the network.', 'Optional normal recompute.', 'Controller helper data is cleaned from the output.'] },
         { h: 'Two versions', list: ['<b>Shot Sculpt Cluster:</b> the full, editable asset.', '<b>Shot Sculpt Cluster (beta):</b> a locked copy with the network hidden. It behaves the same.'] },
-        { h: 'Installation', steps: [
-          'Copy the <code>.hda</code> file into <code>Documents\\houdini21.0\\otls</code> (or <code>houdini22.0\\otls</code>). Create the <code>otls</code> folder if it is missing.',
-          'Restart Houdini.',
-          'In a SOP network press <b>Tab</b> and type <i>Shot Sculpt Cluster</i>.'],
-          p: 'You can also use <b>Assets &gt; Install Asset Library</b> and pick the file. It must stay where it is.' },
         { h: 'Tips', list: [
           'Set the <b>pivot before</b> you rotate or scale. Moving it afterwards changes the result.',
           'For cloth layers, turn on <b>Sub-surfaces</b>, then raise <b>Sub-surface Falloff</b> if the far layers move too much.',
