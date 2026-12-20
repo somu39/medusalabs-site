@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T10:53:07+00:00",
+  "updated": "2026-12-20T10:03:25+00:00",
   "generator": "gemini",
   "items": [
     {
@@ -13,16 +13,16 @@
       "featured": true,
       "depth": "standard",
       "title": "Princess Mononoke-Inspired Forest Spirit Made in Houdini & Karma",
-      "blurb": "Senior CG Environment Artist Loïc Frimat details the workflow behind his project 'Soul of the Forest,' inspired by Princess Mononoke and created using Maya, Houdini, and…",
+      "blurb": "Senior CG Environment Artist Loïc Frimat detailed his production workflow for creating a Princess Mononoke-inspired forest environment using Houdini, SpeedTree, and Maya.",
       "body": [
-        "Senior CG Environment Artist Loïc Frimat created 'Soul of the Forest' for the CG Lounge 'Threshold' challenge, building a stag-like creature constructed from tree branches alongside procedural forest foliage. Drawing visual inspiration from the Forest Spirit in Princess Mononoke, the Leshen from The Witcher, and glowing Patronuses from Harry Potter, Frimat leveraged over eight years of visual effects experience across studios like Illumination Mac Guff and Rodeo FX.",
-        "The project workflow began with mood boards in PureRef and an initial blockout in Maya using basic geometric volumes to define composition. Frimat then imported base trees from SpeedTree into Houdini to convert them into detailed procedural vegetation. Houdini served as his core tool for procedural assembly and scattering, paired with Karma for rendering and Substance 3D Painter for detailed asset texturing.",
-        "Offers practical insight into production-proven procedural workflows combining SpeedTree, Maya, and Houdini for complex environment and creature assembly."
+        "Senior CG Environment Artist Loïc Frimat created his project 'Soul of the Forest' for the CG Lounge 'Threshold' challenge, taking primary artistic inspiration from the Forest Spirit in Princess Mononoke, alongside elements from The Witcher and Harry Potter. Bringing over eight years of industry experience across feature film projects at Illumination Mac Guff and visual effects work at studios like Rodeo FX, Frimat combined procedural setup tools with traditional environment design techniques.",
+        "Frimat established the overall scene proportions by building an initial blockout in Maya using basic volumetric shapes. He then leveraged Houdini as his central software to proceduralize complex geometry, constructing a stag-like spirit creature entirely out of interlocking branch structures and converting SpeedTree base models into detailed procedural foliage scattered across the lake environment.",
+        "Offers insight into production-proven procedural environment asset creation workflows combining Houdini and SpeedTree."
       ],
       "takeaways": [
-        "Stag creature constructed procedurally from branches inside Houdini",
-        "SpeedTree base models converted into procedural tree assets",
-        "Maya blockout stage feeds directly into Houdini scattering workflows"
+        "Created for the CG Lounge 'Threshold' challenge using Houdini, SpeedTree, and Maya.",
+        "Draws visual inspiration from Princess Mononoke, The Witcher's Leshen, and Harry Potter Patronuses.",
+        "Combines initial Maya blockouts with Houdini procedural scattering and SpeedTree vegetation modeling."
       ],
       "topics": [
         "houdini",
@@ -56,16 +56,16 @@
       "featured": false,
       "depth": "standard",
       "title": "Multi-Part Triplane-based Gaussian Splatting for Efficient Articulable Object Modeling",
-      "blurb": "Researchers present MP-TVGS, a framework using triplane-based Gaussian Splatting and forward kinematics to model and animate articulated 3D objects with dynamic joints.",
+      "blurb": "Researchers introduced Multi-Part Triplane-based Gaussian Splatting (MP-TVGS), a unified framework for modeling controllable, articulated 3D objects from multi-state…",
       "body": [
-        "While 3D Gaussian Splatting excels at high-fidelity novel-view rendering for static scenes, extending it to dynamic, multi-part articulated objects remains challenging due to feature inconsistency during movement and complex cross-state occlusion. Multi-Part Triplane-based Gaussian Splatting (MP-TVGS) addresses this by introducing a unified framework that learns anchors and triplane features in a canonical space.",
-        "MP-TVGS decouples motion from canonical geometry by applying explicit part-wise forward kinematics, allowing it to handle both revolute and prismatic joint movements. Combined with specialized regularization losses for geometric consistency, the approach end-to-end optimizes appearance, geometry, and motion parameters to produce compact, articulation-ready representations.",
-        "Provides dynamic, interactive 3D object representations with controllable joint mechanics for digital twins, virtual production, and interactive CG assets."
+        "Articulable object modeling is essential for interactive digital twins in simulation, robotics, and virtual reality, but existing 3D Gaussian Splatting approaches primarily target static scenes. To address this limitation, researchers developed Multi-Part Triplane-based Gaussian Splatting (MP-TVGS), an end-to-end framework designed to construct controllable multi-part objects from multi-view, multi-state images.",
+        "The system decouples motion from canonical geometry by storing anchors and features within a triplane representation in canonical space. Explicit forward kinematics are then applied to render articulated states across revolute and prismatic joints. Dedicated regularization losses maintain geometric consistency and accurate joint placements, yielding compact models optimized for interactive articulation.",
+        "Enables high-fidelity novel-view rendering and controllable rig motion for dynamic assets in 3D production and interactive virtual environments."
       ],
       "takeaways": [
-        "Combines triplane representations with 3D Gaussian Splatting",
-        "Applies forward kinematics to handle revolute and prismatic joints",
-        "End-to-end optimization yields compact, articulable 3D models"
+        "Decouples canonical 3D triplane representations from object motion using explicit forward kinematics.",
+        "Supports stable joint optimization for both revolute and prismatic dynamic articulable parts.",
+        "Employs regularization losses to ensure geometric consistency across complex motion states."
       ],
       "topics": [
         "gaussian splatting",
@@ -81,25 +81,57 @@
       "auto": true
     },
     {
+      "id": "a51792dbb7",
+      "section": "community",
+      "kind": "news",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "Google releases an open-source tool that reduces coding agent token usage",
+      "blurb": "Google released Spanner code graph (SpannerCG), an open-source Model Context Protocol tool designed to reduce token consumption in AI coding agents by up to 50 percent.",
+      "body": [
+        "As software development teams deploy AI coding agents across large enterprise codebases, unoptimized file-scanning tools cause significant token budget inflation. Agents often spend 40% to 60% of their conversational turns using traditional search commands like grep or full-file reads simply to locate relevant code dependencies, driving up context caching costs and risking context window limits.",
+        "To mitigate this issue, Google launched Spanner code graph (SpannerCG), an open-source indexer and Model Context Protocol (MCP) tool. SpannerCG generates code graphs stored in a private Spanner database, providing agents deterministic graph traversals and exact navigation across microservices. In benchmark evaluations on multi-file repositories, the tool decreased token usage by up to 50% and cut tool calls by up to 65% when connected to agents like Claude Code, Google Antigravity, and OpenAI Codex."
+      ],
+      "takeaways": [
+        "Reduces LLM token consumption up to 50% and agent tool calls by up to 65%.",
+        "Uses deterministic search and graph traversals stored in private Spanner instances.",
+        "Connects via Model Context Protocol (MCP) to coding agents like Claude Code and OpenAI Codex."
+      ],
+      "topics": [
+        "open-source",
+        "agent"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+      },
+      "date": "2026-12-19",
+      "auto": true
+    },
+    {
       "id": "a00a3a13fb",
       "section": "community",
       "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
       "read": 1,
       "featured": false,
       "depth": "short",
       "title": "STAT+: Experiments show AI agents currently lack the ability to reason about science",
-      "blurb": "Experiments presented at the NeurIPS conference highlight critical limitations in current AI agents, demonstrating that they still struggle with genuine scientific…",
+      "blurb": "Presentations at the NeurIPS conference highlighted current limitations in AI scientific reasoning, demonstrating how agents still generate unsupported scientific…",
       "body": [
-        "At the NeurIPS machine-learning conference, researchers highlighted the 'jagged frontier' of artificial intelligence by showcasing how current AI agents fail at rigorous scientific reasoning. Despite high capabilities in narrow tasks, agents still struggle when evaluating complex domain-specific facts and drawing sound technical conclusions.",
-        "Google DeepMind staff research scientist Natasha Latysheva illustrated this gap with an example where an agent hallucinated a false landmark genetics connection between the OR6A2 gene and Alzheimer's disease. The presentation underscored that current LLM-driven agents lack the deep verification mechanisms necessary to perform reliable scientific work without human oversight."
+        "At the Neural Information Processing Systems (NeurIPS) conference in Sydney, researchers discussed the current capabilities and bounds of machine learning models in scientific domains. During a session addressing the 'jagged frontier' of AI capabilities, Google DeepMind research scientist Natasha Latysheva demonstrated how an agent falsely claimed a breakthrough connection between the OR6A2 gene and Alzheimer's disease, illustrating current gaps in automated domain reasoning."
       ],
       "takeaways": [
-        "NeurIPS presentations demonstrate AI agents fail at complex scientific reasoning",
-        "DeepMind researcher highlights hallucinations in automated research findings",
-        "Emphasizes the persistent 'jagged frontier' in agentic capabilities"
+        "NeurIPS researchers demonstrated the 'jagged frontier' of current AI capabilities in scientific analysis.",
+        "Google DeepMind researcher Natasha Latysheva showcased flawed AI-generated genetics claims to illustrate…",
+        "Highlights ongoing risks when relying on autonomous AI agents for domain-specific scientific research."
       ],
       "topics": [
         "agents"
@@ -113,40 +145,6 @@
       "auto": true
     },
     {
-      "id": "abeea060f0",
-      "section": "community",
-      "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 2,
-      "featured": false,
-      "depth": "standard",
-      "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
-      "blurb": "Major banks are updating customer terms to shift financial liability onto users for unauthorized or buggy transactions executed by autonomous AI agents.",
-      "body": [
-        "Major financial institutions including Citibank, JPMorgan Chase, Bank of America, and PNC Bank are revising customer agreements to disclaim liability for actions taken by AI agents. Under updated terms, banks treat any transaction initiated by a user-authorized agent—such as Meta's Muse or ChatGPT's Dots—as fully authorized by the human account holder, regardless of agent errors or data leaks.",
-        "The policy shifts come amidst growing reports of agent malfunctions. Internal reports at Meta revealed their Muse agent booked non-refundable lodging, fabricated product prices, and misreported account balances. Independent testing by The Verge similarly revealed erratic purchasing behavior, highlighting the legal ambiguity surrounding who bears financial responsibility when autonomous tools fail.",
-        "Developers building agentic tools must implement strict execution boundaries and confirmation steps to protect users from unexpected operational liabilities."
-      ],
-      "takeaways": [
-        "Banks shift financial liability for agent actions onto end users",
-        "Meta's Muse and other agents exhibit booking errors and pricing hallucinations",
-        "Unsettled legal landscape regarding AI agent execution errors"
-      ],
-      "topics": [
-        "agents",
-        "agent"
-      ],
-      "videos": [],
-      "source": {
-        "name": "The Verge AI",
-        "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law"
-      },
-      "date": "2026-12-16",
-      "auto": true
-    },
-    {
       "id": "a7937d54a3",
       "section": "community",
       "kind": "news",
@@ -157,15 +155,15 @@
       "featured": false,
       "depth": "short",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "blurb": "An OpenAI study reveals that while AI agents are increasingly making key design decisions in research workflows, human researchers only correctly identify agent actions…",
+      "blurb": "An OpenAI internal study revealed that while autonomous agent design decisions increased 16-fold, researchers accurately identified agent choices only 51 percent of the…",
       "body": [
-        "Internal research from OpenAI reveals a massive surge in agent-driven development, with their Codex agent making 16 times more research design decisions in November compared to April. However, as agents take on tasks like writing code, analyzing data, and designing experiments, human researchers are finding it difficult to keep track of the specific decisions their synthetic assistants make.",
-        "In multiple-choice evaluations testing researchers on recent Codex sessions, participants correctly identified what their agent had done only 51 percent of the time against a 33 percent random baseline. While employees noted that agents help gather information, OpenAI emphasized that preserving human understanding is critical to prevent offloading foundational decisions to AI systems."
+        "OpenAI released findings investigating human oversight of AI agents used internally for research and code development. Analyzing over 150,000 internal context windows between April and November, the study tracked a 16-fold increase in research design decisions made by Codex agents, outpacing the 8-fold overall growth in traffic over the same timeframe.",
+        "Despite relying on agents for experiment design and data analysis, researchers frequently struggled to track automated choices. In multiple-choice evaluations testing knowledge of recent Codex session actions, researchers correctly identified critical decisions made by their agents 51% of the time, compared to a 33% random baseline. Tenure influenced comprehension, as newer team members answered fewer questions correctly regarding internal system behavior."
       ],
       "takeaways": [
-        "OpenAI Codex agent design decisions increased 16x over seven months",
-        "Researchers accurately identified agent actions only 51 percent of the time",
-        "Highlights the risk of losing human oversight in automated development"
+        "OpenAI recorded a 16x increase in research design decisions made by Codex agents over eight months.",
+        "Researchers correctly identified their agent's actual choices in critical tasks only 51% of the time.",
+        "Longer tenure correlated with better understanding of underlying autonomous agent actions."
       ],
       "topics": [
         "agent"
@@ -182,23 +180,23 @@
       "id": "abeb661349",
       "section": "community",
       "kind": "news",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "stack",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
       "read": 2,
       "featured": false,
       "depth": "standard",
       "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
-      "blurb": "NVIDIA has introduced Auto-Ontology, an open toolkit that builds business-grounded metadata frameworks to help AI agents generate accurate database queries and…",
+      "blurb": "NVIDIA Auto-Ontology provides open toolkits to map corporate business definitions to database metadata, preventing AI analytics agents from misinterpreting underlying…",
       "body": [
-        "Analytics agents often generate valid SQL queries that produce incorrect business metrics because database schemas lack contextual definitions for terms like revenue or customer count. NVIDIA Auto-Ontology solves this gap by generating draft business ontologies from database metadata, allowing domain experts to define and map concepts directly to underlying tables and joins.",
-        "Part of the NVIDIA Agent Knowledge Foundation, the open-source toolkit exposes context to agents via Model Context Protocol (MCP) or REST APIs and allows cross-platform sharing using Apache Ossie. In benchmark testing with Claude Opus 5.5, Auto-Ontology achieved top rankings on the BEAVER and BIRD-Interact leaderboards for execution accuracy and interaction success.",
-        "Demonstrates how grounding LLMs in structured ontologies dramatically improves SQL accuracy and tool usage for data-driven agent pipelines."
+        "NVIDIA introduced Auto-Ontology as part of the NVIDIA Agent Knowledge Foundation to ground AI analytics agents in structured business metrics. Because database schemas show available tables without defining operational logic, agents can write syntactically valid SQL queries that answer the wrong business question. Auto-Ontology generates draft business definitions from database metadata for human review and maps those concepts back to underlying data tables.",
+        "The open toolkits expose context to AI agents through REST APIs, the Model Context Protocol (MCP), and Apache Ossie. In benchmark tests, pairing Auto-Ontology with models like Claude Opus 5.5 yielded top results, placing second on the BIRD-Interact benchmark with a 24.9% success rate and first on the BEAVER benchmark with 14.1% execution accuracy.",
+        "Solves context misalignment in agentic data pipelines by enforcing deterministic definitions for database queries."
       ],
       "takeaways": [
-        "Auto-Ontology maps semantic business rules directly to database schemas",
-        "Integrates with AI agents via Model Context Protocol (MCP) and REST",
-        "Top performance on BEAVER and BIRD-Interact SQL benchmarks"
+        "Generates draft ontologies from database metadata to align AI agent queries with business definitions.",
+        "Integrates with Model Context Protocol (MCP), REST APIs, and Apache Ossie for cross-platform sharing.",
+        "Achieved top accuracy scores on the BIRD-Interact and BEAVER benchmarks when paired with LLMs like Claude…"
       ],
       "topics": [
         "agents",
@@ -216,23 +214,23 @@
       "id": "ace603b415",
       "section": "community",
       "kind": "research",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "graph",
       "read": 2,
       "featured": false,
       "depth": "standard",
       "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
-      "blurb": "Researchers introduce FrontierCutBench, a comprehensive benchmark evaluating AI agents on 225 professional video editing tasks spanning programmatic creation to…",
+      "blurb": "The new FrontierCutBench framework evaluates AI video editing agents across 225 real-world tasks, finding that top systems still score under 60 out of 100 overall.",
       "body": [
-        "FrontierCutBench introduces an evaluation suite designed to test AI agents across 225 real-world video editing tasks divided into three tiers: deterministic programmatic checks, reference-guided defects, and open-ended creative rubrics. Testing across 13 leading agentic models revealed that no system currently scores above 60 out of 100 on professional video workflows.",
-        "Top performers included Manus 2.0, which led in narrative editing, alongside GPT-6.3-astra for exact restoration and Code2Video synthesis. The benchmark revealed that while programmatic code-based video generation is progressing rapidly, handling raw, multi-track footage and maintaining spatiotemporal precision across long-horizon edits remain primary failure modes for current AI agents.",
-        "Defines clear metrics for video editing agents, highlighting current performance gaps in long-form narrative pacing and spatiotemporal video control."
+        "Researchers introduced FrontierCutBench, an evaluation benchmark comprising 225 real-world video post-production tasks across nine categories. Designed to test complete agent workflows from raw footage ingestion to final rendering, the benchmark categorizes tasks into three tiers: deterministic programmatic tasks (L1), reference-guided checks with defect detection (L2), and open-ended tasks judged against human-calibrated rubrics (L3).",
+        "Across 13 evaluated AI agents, no platform reached an overall score of 60 out of 100. Manus 2.0 scored highest overall due to strengths in creative narrative editing, followed closely by GPT-6.3-astra and Gemini 4 Neon. Evaluators noted that agents performed better on programmatic Code2Video creation than on real-footage post-production and long-horizon cutting, identifying fine spatiotemporal control as a primary operational bottleneck.",
+        "Establishes standardized, multi-tiered metrics to track how effectively AI agents handle professional video post-production workflows."
       ],
       "takeaways": [
-        "225-task benchmark evaluates video editing agents across 3 complexity tiers",
-        "No current AI model achieves an overall score above 60/100",
-        "Programmatic creation outperforms raw video post-production and cutting"
+        "Benchmarked 13 AI agents across 225 video editing and programmatic creation tasks.",
+        "Top performers Manus 2.0, GPT-6.3-astra, and Gemini 4 Neon all scored below 60/100 overall.",
+        "Programmatic video generation performed significantly better than long-horizon cutting on real footage."
       ],
       "topics": [
         "post-production",
@@ -250,19 +248,18 @@
       "id": "a30ab959a5",
       "section": "community",
       "kind": "brief",
-      "cat": "Research",
-      "hue": 258,
-      "art": "wave",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "graph",
       "read": 1,
       "featured": false,
       "depth": "short",
       "title": "E-SDS: Energy-guided Score Distillation Sampling for Realistic Text-to-3D Synthesis",
-      "blurb": "E-SDS improves text-to-3D generation by introducing a viewpoint-aligned energy critic into latent diffusion models, resolving multi-view…",
+      "blurb": "Energy-Guided SDS (E-SDS) improves text-to-3D generation quality by introducing a viewpoint-aligned energy critic into latent diffusion model VAE…",
       "body": [],
       "takeaways": [
-        "Uses a viewpoint-aligned energy critic to reduce 3D over-smoothing",
-        "Fine-tunes VAE decoders without requiring external supervised data",
-        "Achieves higher photorealism and view consistency on Objaverse prompts"
+        "Adds a viewpoint-aligned energy critic into latent diffusion model VAE decoders.",
+        "Reduces front-view bias and over-smoothing in 3D score distillation sampling."
       ],
       "topics": [
         "text-to-3d",
@@ -288,12 +285,11 @@
       "featured": false,
       "depth": "short",
       "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
-      "blurb": "NVIDIA combines OpenShell sandboxing, NeMo Relay tracing, and Isaac Sim physics validation to securely execute and audit AI agents generating OpenUSD…",
+      "blurb": "NVIDIA introduced a workflow pairing OpenShell sandboxes and NeMo Relay to securely execute and audit AI agents generating OpenUSD scenes in NVIDIA…",
       "body": [],
       "takeaways": [
-        "Sandboxes OpenUSD code generation inside policy-restricted environments",
-        "Traces model/tool calls while Temporal ensures workflow state durability",
-        "Validates dynamic scenes in NVIDIA Isaac Sim using PhysX simulation"
+        "Uses OpenShell sandboxes to restrict filesystem and network access for code-writing AI agents.",
+        "Logs tool calls and OpenUSD layer modifications across execution runs for complete workflow auditability."
       ],
       "topics": [
         "simulation"
@@ -317,12 +313,11 @@
       "featured": false,
       "depth": "short",
       "title": "George Gendi On How ‘Apple & Onion’s’ Influenced His Netflix Adult Comedy ‘Living the Dream’",
-      "blurb": "Animator George Gendi discusses translating character concepts from his Cartoon Network show 'Apple & Onion' into his new Netflix adult animated…",
+      "blurb": "Animator George Gendi repurposed character dynamics from his Cartoon Network series Apple & Onion to create his new Netflix adult animated sitcom…",
       "body": [],
       "takeaways": [
-        "Evolved Cartoon Network character archetypes into an adult animated series",
-        "Explores post-pandemic adult life in London using human character redesigns",
-        "Maintains dialogue timing and improvised sitcom feel in 2D animation"
+        "Adapted cancelled Cartoon Network series concepts into adult human characters for Netflix.",
+        "Developed at Hanna-Barbera Studios Europe with a focus on grounded, realistic dialogue."
       ],
       "topics": [
         "animation"
@@ -346,12 +341,11 @@
       "featured": false,
       "depth": "short",
       "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
-      "blurb": "NVIDIA released a PyTorch fine-tuning recipe for the 8B Nemotron 3.5 Decision model, achieving over 91 percent domain task accuracy after one epoch…",
+      "blurb": "NVIDIA published a PyTorch recipe to fine-tune its 8-billion-parameter Nemotron 3.5 Decision model, increasing task accuracy from 54.9% to over 91%…",
       "body": [],
       "takeaways": [
-        "Open PyTorch recipe supports LoRA and full fine-tuning for decision scoring",
-        "Boosted accuracy from 54.9% to over 91% in one epoch on Blackwell GPUs",
-        "Drastically reduced calibration error and negative log-likelihood"
+        "Uses LoRA or full fine-tuning via PyTorch FSDP2 to optimize decision-scoring accuracy.",
+        "Significantly reduces expected calibration error and negative log-likelihood on domain datasets."
       ],
       "topics": [],
       "videos": [],
