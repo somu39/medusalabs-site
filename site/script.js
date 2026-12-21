@@ -452,7 +452,8 @@
         'home-hair':  { tag: 'Comb the grass', c: ['#4ade80', '#14532d'] },
         'home-silk':  { tag: 'Float and flow', c: ['#f0abfc', '#f472b6'] },
         'home-pond':  { tag: 'Feed the koi', c: ['#fb923c', '#0f766e'] },
-        'home-meadow': { tag: 'Say hi to the cats', c: ['#a3c43a', '#f59e42'] }
+        'home-meadow': { tag: 'Say hi to the cats', c: ['#a3c43a', '#f59e42'] },
+        'home-axon':  { tag: 'Stir the stardust', c: ['#aa88ff', '#1c1c1c'] }
       };
       const sw = document.createElement('div'); sw.className = 'mood';
       sw.innerHTML = '<button class="mood-fab" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change the background mood">' +
