@@ -65,7 +65,7 @@
           'For cloth layers, turn on <b>Sub-surfaces</b>, then raise <b>Sub-surface Falloff</b> if the far layers move too much.',
           'If the falloff crosses a fold you do not want it to, switch the controller to <b>Mesh Flow</b>.'] },
         { h: 'Notes', list: ['Requires Houdini 21.x or 22.x.', 'Some keys (such as <b>P</b> and <b>Shift+A</b>) work only while the tool is running in the viewport.'] }
-      ], media: [{ type: 'drive', src: '1lhj7xx__dU-cKjDMiPMKm-ZETOGl8Ejj', caption: 'Shot Sculpt Cluster in action' }] },
+      ], media: [{ type: 'drive', src: '12TgomYFyVFMtrxlJG87hB-S3Z5-Z5F1p', caption: 'Shot Sculpt Cluster in action' }] },
     { id: 'mix', name: 'Mixamo Sequencer', cats: ['Houdini', 'Animation'], badge: 'In development', art: 'timeline', hue: [205, 280],
       blurb: 'Chain several Mixamo animations into one continuous sequence inside a single SOP.',
       features: ['Play ANIM clips back to back', 'Single SOP, driven by frame ranges', 'Handy for dance and motion-library shots'],
