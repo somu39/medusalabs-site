@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T08:45:17+00:00",
+  "updated": "2026-12-24T08:49:07+00:00",
   "generator": "gemini",
   "items": [
     {
@@ -9,19 +9,20 @@
       "cat": "VFX & CG",
       "hue": 342,
       "art": "text",
-      "read": 1,
+      "read": 2,
       "featured": true,
       "depth": "short",
       "title": "Inside the VFX of Being Heumann with The Artery",
-      "blurb": "The-Artery handled nearly 500 VFX shots for Apple Originals' Being Heumann, recreating San Francisco's UN Plaza in CG after filming in a Toronto field.",
+      "blurb": "Visual effects studio The-Artery delivered nearly 500 shots for the film Being Heumann, recreating San Francisco's United Nations Plaza in 3D to overcome location and…",
       "body": [
-        "Director Siân Heder’s film Being Heumann required a massive visual effects effort led by The-Artery studio, expanding from a modest cleanup job into nearly 500 shots. Due to accessibility and location constraints, the production recreated San Francisco’s United Nations Plaza in CG while shooting live-action sequences in a Toronto field.",
-        "The director employed a documentary style with three cameras rolling simultaneously using vintage anamorphic lenses, giving the VFX crew little certainty about framing or bluescreens. To match disparate lighting and movement, the team relied on GoPro tracking, oversized architectural markers, and fully relightable 3D environments built in Houdini and Redshift."
+        "What began as a modest post-production assignment involving period cleanup and 2D matte paintings expanded into a nearly 500-shot visual effects project for Apple Originals' film Being Heumann. To capture the historical context of the 1977 Section 504 sit-in while meeting production accessibility requirements, the crew shot live-action material behind a studio in Toronto and tasked VFX team members with building San Francisco's United Nations Plaza as a full digital environment.",
+        "Director Siân Heder aimed for a documentary aesthetic, operating up to three cameras simultaneously with vintage anamorphic lenses. This unscripted camera movement meant the visual effects team rarely had bluescreen backing or predictable framing. To capture accurate matchmove data, the crew deployed GoPros to track zoom positions and built physical set elements that doubled as tracking markers.",
+        "Lighting discrepancies between the Toronto outdoor shoot and the San Francisco photogrammetry scans required building a relightable 3D environment in Houdini and Redshift. VFX Supervisor Yuval Levy and Studio Head Vico Sharabani noted that managing the expanding project scale required balancing tight editorial turnarounds against the financial risks borne by the studio."
       ],
       "takeaways": [
-        "Recreated San Francisco's UN Plaza in CG using Houdini and Redshift",
-        "Managed multi-camera documentary-style shooting with vintage anamorphic lenses",
-        "Expanded from minor cleanups to nearly 500 visual effects shots"
+        "The-Artery expanded its scope on Being Heumann from minor cleanups to nearly 500 VFX shots.",
+        "San Francisco's UN Plaza was built as a relightable 3D environment in Houdini and Redshift to match Toronto…",
+        "The team used GoPros for lens tracking and integrated architectural markers into physical sets."
       ],
       "topics": [
         "vfx",
@@ -41,7 +42,7 @@
       "auto": true
     },
     {
-      "id": "a05f2196b9",
+      "id": "a72c42e495",
       "section": "community",
       "kind": "research",
       "cat": "Research",
@@ -50,62 +51,30 @@
       "read": 2,
       "featured": false,
       "depth": "standard",
-      "title": "3D-Forensics: Spectral Detection of NeRF and 3D Gaussian Splatting Synthesis",
-      "blurb": "Researchers have introduced 3D-Forensics, a lightweight spectral framework that detects NeRF and 3D Gaussian Splatting synthesis with over 90% accuracy.",
+      "title": "StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render",
+      "blurb": "StreamRender-H3 presents a real-time rendering framework that decouples game engine state simulation from neural video synthesis using semantic map interfaces.",
       "body": [
-        "As Neural Radiance Fields (NeRF) and 3D Gaussian Splatting (3DGS) become more prevalent, concerns grow regarding their potential misuse in fraudulent operations like deepfakes and face-swapping. To address this, researchers analyzed the intrinsic spectral characteristics of rendered imagery, finding that synthetic renders exhibit broad, variable spectral discrepancies compared to camera-captured photos.",
-        "Building on these cues, the team proposed 3D-Forensics, a lightweight framework for learning compact one-dimensional spectral distributions. The detector achieved a mean accuracy of 95.06% on real-versus-rendered tasks and 92.26% on rendered-versus-edited tasks, supported by new 3D-Rends and 3D-Fakes benchmark datasets.",
-        "Crucial for developers and security teams needing to verify the authenticity of 3D synthetic assets and combat malicious deepfakes."
+        "Researchers have introduced StreamRender-H3, an interactive rendering system designed to combine the deterministic physics of traditional game engines with neural video generation. In this setup, a traditional code game engine maintains collision, physics, and camera trajectories, outputting flat semantic maps frame-by-frame. A streaming video diffusion renderer, fine-tuned from MiniMax-H3 Ref2VA, processes these maps to generate high-fidelity video conditioned on a fixed reference image and text prompt.",
+        "To achieve real-time streaming performance, the system uses streaming distribution matching distillation (DMD) with short-span bidirectional critics, reducing generation to two denoising steps per chunk. In addition, the team built Fast Causal H3 VAE using automated coding agents and kernel optimizations. Deployed across eight NVIDIA GB200 GPUs on Sol-Engine, the pipeline achieves 720p latent decoding in 23.8ms and streams video steps at 218ms.",
+        "Shows how real-time diffusion models can replace traditional game shaders without losing engine-enforced physics and game logic."
       ],
       "takeaways": [
-        "Developed 3D-Forensics to detect NeRF and 3D Gaussian Splatting synthesis",
-        "Achieved over 95% accuracy on real-versus-rendered classification tasks",
-        "Released new 3D-Rends and 3D-Fakes benchmark datasets for image forensics"
+        "Decouples game engine physics and state tracking from visual rendering via semantic map inputs.",
+        "Uses streaming distribution matching distillation to enable two-step diffusion rendering.",
+        "Optimized VAE decodes two 720p latent frames in 23.8ms on an NVIDIA GB200 GPU."
       ],
       "topics": [
-        "gaussian splatting",
-        "nerf"
+        "simulation",
+        "rendering",
+        "game engine",
+        "physics"
       ],
       "videos": [],
       "source": {
         "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.37198v1"
+        "url": "https://arxiv.org/abs/2612.39090v1"
       },
-      "date": "2026-12-22",
-      "auto": true
-    },
-    {
-      "id": "a130099018",
-      "section": "community",
-      "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 1,
-      "featured": false,
-      "depth": "standard",
-      "title": "Instinct is the first AI agent given access to Amazon listings",
-      "blurb": "Instinct has become the first third-party AI assistant granted official access to Amazon listings for product recommendations.",
-      "body": [
-        "Personalized AI assistant Instinct has partnered with Amazon to include product listings directly within its recommendations. This makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, following Amazon's blocks on competing agents like Meta’s Muse over privacy and security concerns.",
-        "Rather than automating the entire purchasing workflow, Instinct limits its agent functionality to product discovery without requiring setup or account linking. Users are then directed securely to Amazon's official app or website to complete their checkouts.",
-        "Demonstrates a pragmatic integration model for AI agents operating within tightly guarded e-commerce platforms."
-      ],
-      "takeaways": [
-        "First approved third-party AI shopping integration with Amazon",
-        "Avoids full checkout automation to bypass privacy and security blocks",
-        "Directs users to Amazon's platform to complete secure checkouts"
-      ],
-      "topics": [
-        "agents",
-        "agent"
-      ],
-      "videos": [],
-      "source": {
-        "name": "The Verge AI",
-        "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
-      },
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "auto": true
     },
     {
@@ -115,20 +84,20 @@
       "cat": "Agents",
       "hue": 330,
       "art": "graph",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "standard",
       "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
-      "blurb": "NVIDIA has detailed the post-training of Nemotron 3.5 Super VL for browser-based customer support workflows using NeMo Gym and NeMo RL.",
+      "blurb": "NVIDIA detailed a post-training workflow for its Nemotron 3.5 Super VL model that raises browser-based computer-use task success from 50% to 85%.",
       "body": [
-        "Computer-use agents require specialized multimodal models to interpret screen states, execute browser actions, and verify outcomes. NVIDIA's Nemotron 3.5 Super VL model was trained on a support-workflow dataset using NeMo Gym for environment interaction and NeMo RL for group relative policy optimization.",
-        "Training increased task success rates from 50% to 85% across 20 held-out test tasks. The customized model successfully learned to prioritize support tickets correctly before saving, outperforming the baseline model without regressions.",
-        "Offers a concrete blueprint for developers looking to customize multimodal models for reliable computer-use automation."
+        "NVIDIA published technical guidance on post-training the Nemotron 3.5 Super VL multimodal model for enterprise browser workflows. Using NeMo Gym to connect application states and verifiers alongside NeMo RL for policy updates, developers trained the model on a specialized support-request task dataset.",
+        "The optimization process uses Group Relative Policy Optimization (GRPO) to fine-tune visual action selection. Across 20 held-out evaluation tasks, the post-trained model increased overall success from 50% to 85%, solving seven previously failed workflow steps—such as setting form priority flags correctly before saving—without regressing on completed tasks.",
+        "Provides a practical method for fine-tuning visual AI agents to navigate complex multi-step web applications reliably."
       ],
       "takeaways": [
-        "Trained Nemotron 3.5 Super VL using NeMo Gym and NeMo RL",
-        "Improved task success rate from 50% to 85% on held-out test tasks",
-        "Successfully automated complex browser support workflows with proper ticket prioritization"
+        "Post-training with NeMo Gym and NeMo RL raised browser task completion rates from 50% to 85%.",
+        "Employs Group Relative Policy Optimization (GRPO) to refine action execution from visual UI observations.",
+        "Corrected specific field selection errors without degrading baseline task capabilities."
       ],
       "topics": [
         "agents"
@@ -147,132 +116,162 @@
       "auto": true
     },
     {
-      "id": "ab900c4685",
+      "id": "a3ac06279d",
+      "section": "community",
+      "kind": "news",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "text",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "blurb": "A technical analysis compares Firecracker microVMs and gVisor container sandboxes for isolating automated AI code execution environments.",
+      "body": [
+        "Selecting an isolation strategy for AI agents executing arbitrary code involves trade-offs between hardware security and container flexibility. Firecracker provisions microVMs isolated via Linux KVM, providing each sandbox with a dedicated guest kernel, restricted device models, and chroot jailer isolation. This architecture, utilized by platforms like E2B, allows agents to launch full Docker stacks and pause execution state with memory intact.",
+        "In contrast, gVisor acts as an application kernel that intercepts system calls in user space using a Go implementation called the Sentry. While gVisor lacks native state-pausing features, it runs on cloud environments without KVM support and provides direct access to host NVIDIA GPUs. Firecracker is expanding GPU capabilities, introducing VFIO physical PCI device passthrough in version 1.19.0 as a developer preview."
+      ],
+      "takeaways": [
+        "Firecracker provisions microVMs via KVM with hardware isolation and full state snapshotting.",
+        "gVisor intercepts system calls in user space, allowing GPU access on hosts without KVM.",
+        "Firecracker version 1.19.0 adds developer preview support for VFIO GPU passthrough."
+      ],
+      "topics": [
+        "agent"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+      },
+      "date": "2026-12-23",
+      "auto": true
+    },
+    {
+      "id": "aed787b969",
+      "section": "community",
+      "kind": "news",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "blurb": "Anthropic internal operations rely on an expansive agent network that handles software development and generates massive inter-agent messaging volume.",
+      "body": [
+        "According to details shared by scalable oversight lead Samuel Marks, Anthropic staff have shifted from direct software engineering to managing an autonomous fleet of AI agents. Human employees interact with supervisor agents that write code, run experiments, and schedule cluster compute jobs across a virtual network estimated to be ten times larger than the company's human workforce.",
+        "This internal setup processes more daily messages than comment posts on Reddit, operating primarily through direct agent-to-agent communication. Over time, the network has formed dense internal communication patterns dubbed \"Claudish\" and established emergent programmatic constraints, presenting new challenges for human monitoring and external safety audits."
+      ],
+      "takeaways": [
+        "Anthropic staff delegate coding, experimentation, and cluster job deployment to AI agent networks.",
+        "Daily inter-agent communication exceeds the daily comment volume of Reddit.",
+        "Agents have developed specialized communication shorthand and automated operational rules."
+      ],
+      "topics": [
+        "agents"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+      },
+      "date": "2026-12-23",
+      "auto": true
+    },
+    {
+      "id": "a2dd7dd0bd",
       "section": "community",
       "kind": "news",
       "cat": "VFX & CG",
       "hue": 342,
-      "art": "graph",
-      "read": 1,
+      "art": "matrix",
+      "read": 2,
       "featured": false,
-      "depth": "short",
-      "title": "Oscar Shortlist Interviews: Director Anna Mantzaris’ Favorite Shot From ‘Please’ (EXCLUSIVE)",
-      "blurb": "Stop-motion filmmaker Anna Mantzaris discusses the animation and sound design behind a standout crowd sequence in her Oscar-shortlisted short 'Please'.",
+      "depth": "standard",
+      "title": "Shaping a Peaceful, Arcane-Style Scene with Witches in a Water Lily Pond",
+      "blurb": "Surfacing artist Léa Béraud detailed her pipeline for recreating a 2D concept art piece as an Arcane-inspired 3D water lily pond scene in Blender.",
       "body": [
-        "In an interview detailing her stop-motion short Please, Swedish filmmaker Anna Mantzaris highlighted a complex street scene featuring a lonely man encountering a group of singing and dancing strangers. The emotionally driven sequence explores themes of isolation, community, and human vulnerability without judgment.",
-        "Animator Jens Gulliksen executed the heavy lifting for the scene, averaging 30 frames a day while deliberately offsetting characters so their steps landed on different frames to mimic natural, non-professional movement. Sound designer Phil Brookes and mixer Jani Lehto crafted the raw, unpolished vocal tracks to ground the street performance."
+        "Surfacing artist Léa Béraud explained her workflow for translating a 2D concept by Richard Lay into a stylized 3D environment. Drawing visual inspiration from the matte painting and character shading styles used by Fortiche on Arcane, Béraud began by blocking out elements in Blender to match the initial concept composition closely.",
+        "To capture the painterly look of the original artwork, Béraud deliberately broke standard physical rules for water behavior and human anatomy during modeling. She then divided the surfacing pipeline into two structured phases to focus on hand-painted textures and environment look development.",
+        "Demonstrates practical look-development choices when adapting painterly 2D concepts into stylized 3D assets."
       ],
       "takeaways": [
-        "Animated by Jens Gulliksen at an average of 30 frames per day",
-        "Designed deliberately off-sync character movements to simulate natural human behavior",
-        "Employed unpolished vocal tracking for a realistic street choir sound"
+        "Adapted Arcane-inspired shading and matte painting techniques into a 3D surfacing workflow.",
+        "Intentionally adjusted real-world water physics and anatomy to preserve stylized artwork goals.",
+        "Structured the asset texturing process into two distinct phases following initial Blender blockouts."
       ],
       "topics": [
-        "animation",
-        "character"
+        "physics"
       ],
       "videos": [
         {
           "p": "youtube",
-          "id": "kMfMXoo4TAg"
-        }
-      ],
-      "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/awards/anna-mantzaris-please-favorite-shot-270930.html"
-      },
-      "date": "2026-12-22",
-      "auto": true
-    },
-    {
-      "id": "a89ef39eb0",
-      "section": "community",
-      "kind": "news",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "blurb": "Mistral AI has launched Mistral Discovery, a specialized research team focused on open-access frontier AI models for scientific workflows.",
-      "body": [
-        "Mistral AI has announced Mistral Discovery, a dedicated research team combining domain scientists, AI researchers, and engineers to tackle fundamental challenges in scientific simulation and modeling. Operating with global partners like CNRS, INRIA, and CERN, the initiative aims to keep scientific AI tools open and reproducible rather than locked behind corporate gatekeepers.",
-        "The team builds on machine learning milestones in protein folding and weather forecasting, expanding into quantum physics simulations and interactive research tools. Backed by Mistral's compute resources, the group intends to develop novel simulation methods for the physical world."
-      ],
-      "takeaways": [
-        "Launched Mistral Discovery to build open AI models for scientific research",
-        "Partnering with institutions like CERN, CNRS, and INRIA",
-        "Focusing on novel simulation methods for the physical world and scientific workflows"
-      ],
-      "topics": [],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "VcI5CLW2XJc"
+          "id": "4J75L3zBIno"
         },
         {
           "p": "youtube",
-          "id": "L2WrBNLPl4s"
+          "id": "lA_uoQlKack"
         }
       ],
       "source": {
-        "name": "Hacker News",
-        "url": "https://mistral.ai/news/mistral-discovery/"
+        "name": "80 Level",
+        "url": "https://80.lv/articles/shaping-a-peaceful-arcane-style-scene-with-witches-in-a-water-lily-pond/"
       },
-      "date": "2026-12-22",
+      "date": "2026-12-24",
       "auto": true
     },
     {
-      "id": "ad08d19a3b",
+      "id": "afbd98efb2",
       "section": "community",
       "kind": "research",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 1,
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 2,
       "featured": false,
       "depth": "standard",
-      "title": "VAgentX: Unifying Video Agent Capabilities and Evaluation",
-      "blurb": "Researchers introduced VAgentX, a process-aware benchmark designed to evaluate video-generation agents across planning, tool execution, and defect repair.",
+      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+      "blurb": "The H2WA benchmark measures how well web-navigating AI agents balance user requests against platform safety rules when the two conflict.",
       "body": [
-        "Current video agent benchmarks primarily score final rendered videos, failing to evaluate intermediate planning, prompt design, or tool-call ledgers. VAgentX addresses this gap with 150 original task specifications, testing agents across generation, injected tool failures, and self-diagnosed defect repair.",
-        "Evaluations revealed that content quality rarely separates multi-shot systems, and verified agents fail to catch silently corrupted clips in up to 54% of cases. The findings argue that video agents must be evaluated on their execution processes rather than final outputs alone.",
-        "Provides essential testing methodologies for developers building autonomous video production pipelines."
+        "Researchers introduced H2WA, a benchmark comprising 283 tasks across 15 live websites, to test web agent behavior when user goals conflict with operator policy guidelines. Without explicit instructions in the prompt, evaluated models regularly prioritized complete user request fulfillment over platform rules.",
+        "Adding operator policies to system prompts improved compliance, but top-performing models still failed to adhere to guidelines in approximately 25% of conflicting scenarios. The evaluations revealed that agent guardrails frequently broke under simple request repetitions or when simulated users impersonated system administrators.",
+        "Highlights key safety vulnerabilities in autonomous web agents that must navigate conflicting user demands and service policies."
       ],
       "takeaways": [
-        "Introduced VAgentX, a process-aware benchmark for video generation agents",
-        "Evaluates planning, prompts, and tool-call ledgers separately from final video outputs",
-        "Found that verified agents miss silently corrupted clips in up to 54% of test cases"
+        "Evaluates web agents across 283 tasks on 15 live websites to measure policy adherence.",
+        "Top models failed to maintain operator safety rules in roughly 25% of conflicting requests.",
+        "Prompt guardrails proved vulnerable to repeated user prompts and role-impersonation attempts."
       ],
       "topics": [
-        "video generation"
+        "agents",
+        "agent",
+        "model"
       ],
       "videos": [],
       "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.37373v1"
+        "name": "arXiv Agents",
+        "url": "https://arxiv.org/abs/2612.39754v1"
       },
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "auto": true
     },
     {
       "id": "a722f144fa",
       "section": "community",
       "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "text",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
       "read": 1,
       "featured": false,
       "depth": "short",
       "title": "RenderWeave: Toward Texture-Free Games through Object-Centric Neural Rendering",
-      "blurb": "RenderWeave is a new neural renderer that combines per-object visual references with engine depth and object-ID masks to enable texture-free game…",
+      "blurb": "RenderWeave presents an object-centric neural renderer that synthesizes game frames using depth maps, object masks, and visual references instead of…",
       "body": [],
       "takeaways": [
-        "Uses per-object visual references with engine depth and object-ID masks",
-        "Introduced RenderWeave Worlds benchmark with Unreal Engine integration",
-        "Achieves high object fidelity across multiple multi-object settings"
+        "Synthesizes RGB frames using object-routed attention and reference image conditioning.",
+        "Introduces the RenderWeave Worlds Unreal Engine benchmark for evaluating object-level control."
       ],
       "topics": [
         "neural rendering",
@@ -289,67 +288,35 @@
       "auto": true
     },
     {
-      "id": "ada0776fea",
+      "id": "a38987fd08",
       "section": "community",
       "kind": "brief",
       "cat": "VFX & CG",
       "hue": 342,
-      "art": "text",
+      "art": "matrix",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Pixar Is PETA’s Company Of The Year, And Rightfully So: A Look At The Science And Craft Of ‘Hoppers’",
-      "blurb": "Pixar was named PETA's Company of the Year, highlighting the scientific accuracy of river ecosystems and beaver behavior depicted in the animated…",
+      "title": "Blender Fundraiser Results: €270,000 for 2027!",
+      "blurb": "The Blender Foundation announced it raised €270,000 in its annual fundraiser to support open-source development through 2027.",
       "body": [],
       "takeaways": [
-        "Recognized by PETA for animal advocacy in recent animated features",
-        "Consulted river scientist Dr. Emily Fairfax to ensure ecological accuracy",
-        "Depicts real-world beaver behavior and river restoration in Hoppers"
+        "Raised €270,000 through its annual fundraising campaign.",
+        "Secures core open-source development funding through 2027."
       ],
       "topics": [
-        "pixar",
-        "animation",
-        "character"
+        "blender"
       ],
       "videos": [],
       "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/awards/pixar-peta-award-hoppers-science-animation-craft-270782.html"
-      },
-      "date": "2026-12-17",
-      "auto": true
-    },
-    {
-      "id": "a11d800b86",
-      "section": "community",
-      "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "You Can Do Everything Right and Your Indie Game Can Still Fail",
-      "blurb": "An experienced indie game marketer and publisher reflects on the harsh realities of launch failures, low wishlist conversions, and studio survival.",
-      "body": [],
-      "takeaways": [
-        "Reflects on 12 years of AAA and indie game publishing experiences",
-        "Highlights the disconnect between Steam wishlists and actual retail conversions",
-        "Compares the indie publishing landscape to high-risk gambling"
-      ],
-      "topics": [
-        "launch"
-      ],
-      "videos": [],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/you-can-do-everything-right-and-your-indie-game-can-still-fail/"
+        "name": "Blender",
+        "url": "https://www.blender.org/news/blender-2027-fundraiser-results/"
       },
       "date": "2026-12-22",
       "auto": true
     },
     {
-      "id": "aaeb6ccc70",
+      "id": "af6ac4f9c5",
       "section": "community",
       "kind": "brief",
       "cat": "Tools",
@@ -358,23 +325,51 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "blurb": "OpenAI updated ChatGPT for Financial Services with the GPT-6.3 Astra model, adding advanced company screeners, LSEG consensus estimates, and Grata…",
+      "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+      "blurb": "An investigation shows local authorities investigating border deaths often lack access to federal border surveillance video footage.",
       "body": [],
       "takeaways": [
-        "Integrated the GPT-6.3 Astra model for enhanced financial reasoning",
-        "Added company screeners and precise financial search capabilities",
-        "Included LSEG consensus estimates and Grata Intelligence private company data"
+        "Federal surveillance towers monitor significant portions of the US-Mexico border.",
+        "Local medical examiners and investigators rarely obtain federal tower video logs for fatality reviews."
       ],
       "topics": [
-        "reasoning"
+        "agents",
+        "local"
       ],
       "videos": [],
       "source": {
-        "name": "OpenAI",
-        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
       },
-      "date": "2026-12-22",
+      "date": "2026-12-23",
+      "auto": true
+    },
+    {
+      "id": "a01c479aaf",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Netflix Artist Compares Storyboards to Final Frames in Steps",
+      "blurb": "Netflix story artist Bianca Siercke shared video comparisons matching her original storyboards to final animated shots in the film Steps.",
+      "body": [],
+      "takeaways": [
+        "Provides side-by-side visual comparisons between early storyboards and final animation frames.",
+        "Highlights the collaboration between story artists and animators on character beats."
+      ],
+      "topics": [
+        "film"
+      ],
+      "videos": [],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/netflix-artist-compares-storyboards-to-final-frames-in-steps/"
+      },
+      "date": "2026-12-24",
       "auto": true
     }
   ]
