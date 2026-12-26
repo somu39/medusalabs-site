@@ -34,6 +34,13 @@ def main() -> int:
     link = f.get("link", "").strip()
     link = link if re.match(r"^https?://", link) else ""
     pub = f.get("publish on (optional, yyyy-mm-dd)", "").strip()
+    if pub:
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub):
+                raise ValueError
+            dt.date.fromisoformat(pub)
+        except ValueError:
+            print(f"'publish on' must be a real date like 2026-05-31, got {pub[:20]!r}; nothing added"); return 1
     now = dt.datetime.now(dt.timezone.utc)
     item = {"id": "w" + now.strftime("%y%m%d%H%M%S"), "section": "mywork", "kind": kind, "cat": cat, "hue": 24, "art": art,
             "read": max(1, round(sum(len(p.split()) for p in paras) / 200) + 1), "featured": f.get("pin as lead story?", "").lower().startswith("yes"),
@@ -42,7 +49,7 @@ def main() -> int:
     v = yt_id(f.get("video (youtube link, optional)", ""))
     if v:
         item["videos"] = [{"p": "youtube", "id": v}]
-    if re.match(r"^\d{4}-\d{2}-\d{2}$", pub):
+    if pub:
         item["publishAt"] = pub + "T06:00:00Z"
     data = json.loads(TARGET.read_text(encoding="utf-8-sig")) if TARGET.exists() else {"items": []}
     items = [i for i in data.get("items", []) if not i.get("sample")]  # first real post retires the placeholders

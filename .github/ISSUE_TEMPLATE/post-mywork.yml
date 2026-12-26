@@ -27,4 +27,4 @@ body:
     attributes: {label: "Publish on (optional, YYYY-MM-DD)", description: Leave empty to publish now.}
   - type: dropdown
     id: lead
-    attributes: {label: Pin as lead story?, options: ["No", "Yes"]}
+    attributes: {label: "Pin as lead story?", options: ["No", "Yes"]}

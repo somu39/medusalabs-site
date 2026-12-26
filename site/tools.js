@@ -325,7 +325,7 @@
   let stopBG = null, current = null;
   const sw = SHOW_SWITCHER ? document.createElement('div') : null;
   function setBG(name, remember = true) {
-    if (!window.MedusaBG[name]) name = BG_DEFAULT;
+    if (!Object.prototype.hasOwnProperty.call(window.MedusaBG, name)) name = BG_DEFAULT;
     if (name === current) return;
     if (stopBG) stopBG();
     bgCv.width = bgCv.width; // clear

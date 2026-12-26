@@ -14,8 +14,8 @@ Keys are read from the environment (ANTHROPIC_API_KEY, GEMINI_API_KEY) or from
 %LOCALAPPDATA%/MedusaManager/secrets.json (outside the Drive-synced folder). They are never printed or saved here.
 """
 from __future__ import annotations
-import argparse, datetime as dt, hashlib, html, json, os, re, sys, time
-import urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import argparse, datetime as dt, hashlib, html, ipaddress, json, os, re, socket, sys, time
+import urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -30,13 +30,49 @@ NOW = dt.datetime.now(dt.timezone.utc)
 def log(msg: str) -> None:
     print(msg, flush=True)
 
-def http_get(url: str, headers: dict | None = None, data: bytes | None = None, timeout: int = 25) -> bytes:
+# ---- network safety: feed items are untrusted, so only public web addresses are ever fetched
+MAX_FEED_BYTES = 25 * 1024 * 1024
+MAX_PAGE_BYTES = 2 * 1024 * 1024
+SECRET_HEADERS = ("authorization", "x-api-key", "x-goog-api-key")
+
+def public_url(url: str) -> bool:
+    """True for http(s) on the normal ports whose host resolves only to public internet addresses
+    (never localhost, the home network or a cloud machine's metadata service)."""
+    try:
+        p = urllib.parse.urlsplit(url)
+        if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password or p.port not in (None, 80, 443):
+            return False
+        infos = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        ips = [ipaddress.ip_address(i[4][0].split("%")[0]) for i in infos]
+        return bool(ips) and all((getattr(ip, "ipv4_mapped", None) or ip).is_global for ip in ips)
+    except (ValueError, OSError):
+        return False
+
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if any(k.lower() in SECRET_HEADERS for k in req.headers):
+            return None  # never carry an API key to wherever a redirect points (urllib would copy the header)
+        if not public_url(newurl):
+            raise urllib.error.HTTPError(req.full_url, code, "redirect to a blocked address", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+OPENER = urllib.request.build_opener(SafeRedirect)
+
+def http_get(url: str, headers: dict | None = None, data: bytes | None = None, timeout: int = 25,
+             max_bytes: int = MAX_FEED_BYTES) -> bytes:
+    if not public_url(url):
+        raise ValueError("blocked address (not a public web URL)")
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
     last = None
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+            with OPENER.open(req, timeout=timeout) as r:
+                body = r.read(max_bytes + 1)
+            if len(body) > max_bytes:
+                if max_bytes == MAX_PAGE_BYTES:
+                    return body[:max_bytes]  # a huge article page: its start is enough
+                raise ValueError("response too large")
+            return body
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(1.2)
@@ -95,15 +131,23 @@ def save_json(p: Path, obj) -> None:
     tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(p)
 
+def _usable_key(name: str, v: str | None) -> str | None:
+    """A key with spaces or line breaks inside would be echoed back by the HTTP library's error text, so refuse it here."""
+    v = (v or "").strip()
+    if v and not re.fullmatch(r"[\x21-\x7e]{8,500}", v):
+        log(f"  {name} looks malformed (spaces or unusual characters): ignored")
+        return None
+    return v or None
+
 def secret(name: str) -> str | None:
     v = os.environ.get(name)
     if v:
-        return v.strip()
+        return _usable_key(name, v)
     base = os.environ.get("LOCALAPPDATA") or str(Path.home() / ".config")
     f = Path(base) / "MedusaManager" / "secrets.json"
     if f.exists():
         try:
-            return (json.loads(f.read_text(encoding="utf-8-sig")).get(name) or "").strip() or None
+            return _usable_key(name, json.loads(f.read_text(encoding="utf-8-sig")).get(name))
         except Exception:  # noqa: BLE001
             return None
     return None
@@ -271,7 +315,7 @@ def enrich(cands: list[dict], limit: int = 12) -> int:
         if c.get("arxiv") or len(c["text"]) > 900:
             continue
         try:
-            page = http_get(c["url"], {"Accept": "text/html"}, None, 12).decode("utf-8", "ignore")
+            page = http_get(c["url"], {"Accept": "text/html"}, None, 12, MAX_PAGE_BYTES).decode("utf-8", "ignore")
         except Exception:  # noqa: BLE001
             continue
         page = re.sub(r"<(script|style|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
@@ -304,7 +348,7 @@ def videos_for(c: dict) -> list[dict]:
     if c.get("arxiv"):
         return []
     try:
-        return find_videos(http_get(c["url"], {"Accept": "text/html"}, None, 12).decode("utf-8", "ignore"))
+        return find_videos(http_get(c["url"], {"Accept": "text/html"}, None, 12, MAX_PAGE_BYTES).decode("utf-8", "ignore"))
     except Exception:  # noqa: BLE001
         return []
 
@@ -528,8 +572,9 @@ def main() -> int:
     seen_urls, cands = set(), []
     by_src_req = {x["id"]: x.get("requires") for x in cfg["sources"]}
     for it in raw:
-        if not it["title"] or not it["url"].startswith("http"):
+        if not it["title"] or not re.match(r"https?://", it["url"]) or len(it["url"]) > 2000:
             continue
+        it["title"], it["text"] = it["title"][:200], it["text"][:20000]  # feeds are untrusted: cap what gets published
         key = norm_url(it["url"])
         if key in seen_urls or key in hidden:
             continue

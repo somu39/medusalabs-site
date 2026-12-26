@@ -163,7 +163,7 @@
     const lead = nCat !== 'saved' && !q ? list.find((n) => n.featured) : null;
     const rest = list.filter((n) => n !== lead);
     if (lead) {
-      front.innerHTML = `<div class="lead-grid"><article class="lead-story${leadOpen ? ' open' : ''}" data-id="${lead.id}">
+      front.innerHTML = `<div class="lead-grid"><article class="lead-story${leadOpen ? ' open' : ''}" data-id="${esc(lead.id)}">
         <span class="kicker">${kick(lead)} · Lead story</span><div class="hlbar"></div>
         <h3 tabindex="0">${esc(lead.title)}</h3><div class="hlbar"></div>
         <p class="deck">${withMark(lead.blurb, lead.mark)}</p>
@@ -175,7 +175,7 @@
         <aside class="lead-side">
           ${lead.brief ? `<div class="sidebox brief"><div class="b1"><small>${esc(lead.brief[0][0])}</small><p>${esc(lead.brief[0][1])}</p></div><div class="b2"><small>${esc(lead.brief[1][0])}</small><p>${esc(lead.brief[1][1])}</p></div></div>` : ''}
           <div class="sidebox"><div class="sh"><span>Index</span><span>Section</span></div><ul class="index">
-            ${list.map((n, i) => `<li data-id="${n.id}"><i>${String(i + 1).padStart(2, '0')}</i>${esc(n.title)}<em>${esc(n.section === 'mywork' ? 'My Work' : n.cat)}</em></li>`).join('')}</ul></div>
+            ${list.map((n, i) => `<li data-id="${esc(n.id)}"><i>${String(i + 1).padStart(2, '0')}</i>${esc(n.title)}<em>${esc(n.section === 'mywork' ? 'My Work' : n.cat)}</em></li>`).join('')}</ul></div>
         </aside></div>`;
       const art = $('.lead-story', front), contd = $('.contd', art);
       const toggle = () => { if (!$('#leadmore', art)) return; const o = !art.classList.contains('open'); leadOpen = o; art.classList.toggle('open', o); contd.setAttribute('aria-expanded', o); $('span', contd).textContent = o ? 'Show less' : 'Continue reading'; $('i', contd).textContent = o ? '↑' : '↓'; if (!o) art.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); };
@@ -189,11 +189,11 @@
     renderBriefs(briefs);
     if (!list.length) { grid.innerHTML = `<p class="empty">${nCat === 'Saved' ? 'Nothing clipped yet. Tap “Clip” on a story to keep it here.' : 'No stories match. Try another word or section.'}</p>`; updateNumbers(); return; }
     grid.innerHTML = rest.map((n, i) => `
-      <article class="story" style="--i:${i}" data-id="${n.id}" tabindex="0">
+      <article class="story" style="--i:${i}" data-id="${esc(n.id)}" tabindex="0">
         <span class="kicker">${kick(n)}</span>
         <div class="halfwrap"><canvas aria-hidden="true"></canvas></div>
         <h3>${esc(n.title)}</h3><p>${withMark(n.blurb, n.mark)}</p>
-        <div class="meta"><span>No. ${String(pageNo(n)).padStart(2, "0")} · ${n.read} min</span><button type="button" class="save${saved.has(n.id) ? ' on' : ''}">${saved.has(n.id) ? 'Clipped ✓' : 'Clip'}</button></div>
+        <div class="meta"><span>No. ${String(pageNo(n)).padStart(2, "0")} · ${esc(n.read)} min</span><button type="button" class="save${saved.has(n.id) ? ' on' : ''}">${saved.has(n.id) ? 'Clipped ✓' : 'Clip'}</button></div>
       </article>`).join('');
     $$('.story', grid).forEach((el) => {
       const n = NEWS.find((x) => x.id === el.dataset.id); bindCursor(el);
@@ -227,7 +227,7 @@
   function openNews(n) {
     openModal(`<div class="mpanel nmodal${n.body.join('').length > 650 ? ' long' : ''}"><button class="mclose" data-close aria-label="Close">×</button>
       <div class="mart"><canvas aria-hidden="true"></canvas></div>
-      <div class="minfo"><div class="tags"><span>${esc(n.cat)}</span><span>${n.read} min read</span><span>${n.sample ? 'Sample story' : esc((n.source && n.source.name) || 'Story')}</span></div>
+      <div class="minfo"><div class="tags"><span>${esc(n.cat)}</span><span>${esc(n.read)} min read</span><span>${n.sample ? 'Sample story' : esc((n.source && n.source.name) || 'Story')}</span></div>
       <h2>${esc(n.title)}</h2><p class="desc">${withMark(n.blurb, n.mark)}</p>
       ${glance(n)}
       ${vids(n)}
@@ -255,7 +255,7 @@
       const url = safeUrl(p.url);
       return `<article class="letter" style="--i:${i}">
         <span class="kicker kc kind-${esc(p.kind)}">${esc(p.kind)}</span>
-        <h4>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ↗</a>` : esc(p.title)}</h4>
+        <h4>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(p.title)} ↗</a>` : esc(p.title)}</h4>
         ${p.note ? `<p>${esc(p.note)}</p>` : ''}
         <div class="who"><span>${esc(p.from || 'A reader')}${p.ts ? ' · ' + ago(p.ts) : ''}</span></div>
       </article>`;
@@ -269,8 +269,9 @@
   $('#composer').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
-    const title = $('#ptitle').value.trim(); if (!title) return;
-    const raw = $('#purl').value.trim(), url = raw ? safeUrl(raw) : '';
+    const tidy = (v, max) => String(v).replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').trim().slice(0, max);
+    const title = tidy($('#ptitle').value.replace(/\s+/g, ' '), 90); if (!title) return;
+    const raw = tidy($('#purl').value, 500), url = raw ? safeUrl(raw) : '';
     if (raw && !url) { toast('That link needs to start with http:// or https://'); return; }
     if (!LKEY) { toast('Letters are not open yet. Please try again soon.'); return; }
     const last = store.get('medusa-ai-lastsend', 0);
@@ -280,7 +281,7 @@
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: LKEY, subject: `MedusaLabs letter (${kind}): ${title}`, from_name: 'MedusaLabs letters',
-          kind, headline: title, link: url, note: $('#pnote').value.trim(), botcheck: $('#pbot').checked })
+          kind, headline: title, link: url, note: tidy($('#pnote').value, 280), botcheck: $('#pbot').checked })
       });
       const j = await r.json();
       if (!(r.ok && j.success)) throw new Error(j.message || 'failed');
@@ -315,7 +316,7 @@
     let stopBG = null, current = null;
     const sw = SHOW_SWITCHER ? document.createElement('div') : null;
     const setBG = (name, remember = true) => {
-      if (!window.MedusaBG[name]) name = BG_DEFAULT;
+      if (!Object.prototype.hasOwnProperty.call(window.MedusaBG, name)) name = BG_DEFAULT;
       if (name === current) return;
       if (stopBG) stopBG();
       bgCv.width = bgCv.width;

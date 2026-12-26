@@ -9,3 +9,23 @@ agent/secrets*.json
 .env*
 secrets*.json
 archive/
+
+# security reports: kept on this PC / Drive only, never in the public repo
+SECURITY_AUDIT.md
+SECURITY_CHECKPOINT.md
+# things that often hold credentials
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+*credential*
+*.log
+.claude/
+# local clutter
+__pycache__/
+desktop.ini
+Thumbs.db
+*.bak

@@ -57,6 +57,7 @@
     setTimeout(function wait() { (loaded || performance.now() > 5000) ? finish() : setTimeout(wait, 100); }, 2300);
   }
   document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('a[data-top]').forEach((a) => a.addEventListener('click', () => window.scrollTo({ top: 0 })));
 
   // reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach(e => {
@@ -429,7 +430,7 @@
   fetch('data/settings.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((c) => {
     const o = (c && c.home) || {}, B = window.MedusaBG || {};
     let name = new URLSearchParams(location.search).get('bg') || (o.switcher ? store.get('medusa-home-bg') : null) || o.background || 'flow-field';
-    if (!B[name]) name = 'flow-field';
+    if (!Object.prototype.hasOwnProperty.call(B, name)) name = 'flow-field';
     document.documentElement.dataset.homebg = name;
     /* last sentence of the hero intro follows the active background (humour matched to its theme).
        NEW BACKGROUND? give it a line: either set `quip` on its MedusaBG entry or add it to QUIPS below. */

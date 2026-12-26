@@ -5,6 +5,8 @@
    - any link/button to a switchable page or section: add data-page="key"      -> hidden when off
    The Manager finds keys by scanning site/*.html for data-page-self / data-page-label, so a new page shows up in the Pages tab by itself.
    Missing key = on. The home page itself can never be switched off. */
+// a missing poster file is removed so the titled gradient behind it shows (registered in <head>, before any image can fail)
+document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest('.poster')) t.remove(); }, true);
 (function () {
   var root = document.documentElement, CK = 'medusa-pages-off', st;
   // tidy address bar: medusalabs.dev/ instead of /index.html, and /tools instead of /tools.html

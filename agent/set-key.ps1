@@ -13,6 +13,7 @@ $bstr   = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
 $key    = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
 [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
 if (-not $key -or -not $key.Trim()) { Write-Host 'Nothing entered, nothing saved.'; exit 1 }
+if ($key.Trim() -notmatch '^[\x21-\x7e]{8,500}$') { Write-Host 'That does not look like a key (spaces, line breaks or odd characters). Nothing saved.'; exit 1 }
 
 $data = @{}
 if (Test-Path $file) {

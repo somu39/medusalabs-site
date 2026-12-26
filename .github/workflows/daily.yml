@@ -2,16 +2,18 @@ name: Daily AI news
 on:
   schedule: [{cron: "15 2 * * *"}]   # set by the manager (UTC)
   workflow_dispatch:
-permissions: {contents: write, pages: write, id-token: write, issues: write}
+permissions: {}   # least privilege: every job asks only for what it needs
 concurrency: {group: agent, cancel-in-progress: false}
 jobs:
   run:
     # kill switch: set repository variable AGENT_ENABLED to false to pause everything
     if: ${{ vars.AGENT_ENABLED != 'false' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write, issues: write}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.11"}
       - name: Run the news agent
         env:
@@ -33,4 +35,5 @@ jobs:
   deploy:
     needs: run
     if: ${{ needs.run.result == 'success' }}
+    permissions: {contents: read, pages: write, id-token: write}
     uses: ./.github/workflows/deploy.yml
