@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T08:37:34+00:00",
+  "updated": "2026-12-27T08:47:24+00:00",
   "generator": "gemini",
   "items": [
     {
@@ -13,17 +13,15 @@
       "featured": true,
       "depth": "short",
       "title": "2026 Recap: The Biggest 3D Software Releases & New Tools",
-      "blurb": "A review of major 3D software releases highlights key industry shifts, including native 3D Gaussian Splatting support across major DCCs and expanded procedural workflows.",
+      "blurb": "The 80 Level 2026 recap highlights major software releases across key 3D suites including Blender, Autodesk Maya/3ds Max, Maxon One, and SideFX Houdini.",
       "body": [
-        "The 3D software landscape saw significant updates across major digital content creation suites, with stability, procedural tools, and real-time innovations taking center stage. A prominent trend across multiple applications was the integration of native support for 3D Gaussian Splatting (3DGS).",
-        "The Blender Foundation delivered three major updates focused on quality-of-life improvements and core performance. Key additions included Geometry Nodes-powered physics, a Texture Cache system in Cycles, native dispersion in Principled BSDF, a DLSS denoiser, and native 3DGS support. Blender also advanced its mobile interface with an official Android APK supporting pen and touch controls, while Blender Studio expanded non-photorealistic rendering workflows with its 4K HDR short Singularity.",
-        "Autodesk updated 3ds Max and Maya with a new Smart Bevel system, native 3DGS support, and expanded AI-assisted workflows. Meanwhile, Autodesk officially discontinued Mudbox, its long-running 3D sculpting and painting application. In the Maxon One suite, Cinema 4D gained a procedural Scatter System for environments and crowds, ZBrush added a UV Editor, and Maxon made compositing application Autograph free to all users.",
-        "SideFX launched a major Houdini update featuring a redesigned interface, expanded Copernicus tools for texturing and terrain generation, and full native 3D Gaussian Splatting workflows. Artists can now generate, edit, relight, rig, animate, and render Gaussian Splats directly within Houdini."
+        "The 80 Level 2026 roundup underscores significant updates across major Digital Content Creation tools, with native 3D Gaussian Splatting (3DGS) support standing out as a central industry trend. Blender Foundation delivered three major releases focused on stability alongside Geometry Nodes-powered physics, a Cycles Texture Cache system, native BSDF dispersion, and 3DGS integration, while Blender Studio progressed on its NPR and animated feature workflows.",
+        "Autodesk rolled out AI-assisted workflows alongside a new Smart Bevel system in 3ds Max and Maya, while officially discontinuing Mudbox. Maxon added a procedural Scatter System to Cinema 4D and made the compositing tool Autograph free. Meanwhile, SideFX updated Houdini with a redesigned interface, Copernicus terrain and texturing tools, and full native support for generating, editing, and rendering 3D Gaussian Splats directly."
       ],
       "takeaways": [
-        "Native 3D Gaussian Splatting workflows were adopted across Blender, Maya, 3ds Max, and Houdini",
-        "Autodesk introduced Smart Bevel features while officially discontinuing Mudbox",
-        "Maxon released compositing software Autograph for free across its user base"
+        "Native 3D Gaussian Splatting support introduced across Blender, Autodesk, and Houdini",
+        "Blender expanded Geometry Nodes physics and Cycles rendering capabilities",
+        "Autodesk officially discontinued Mudbox while adding Smart Bevel systems"
       ],
       "topics": [
         "vfx",
@@ -65,16 +63,16 @@
       "featured": false,
       "depth": "standard",
       "title": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
-      "blurb": "Researchers developed SplatWorlds, a generative data engine built on 3D Gaussian Splatting to scale environment diversity for training robotic manipulation policies.",
+      "blurb": "Researchers introduced SplatWorlds, a 3D Gaussian Splatting generative data engine that decouples static 3D environments from dynamic robot interactions to scale…",
       "body": [
-        "To address training data limitations in visual-language-action (VLA) models, SplatWorlds decouples static visual environments from dynamic robot interactions. By generating diverse 3DGS scenes and reusing physics interaction seeds across offline environment recompositions, the system creates varied training scenarios at significantly lower computational costs.",
-        "Running on a single H20 GPU, SplatWorlds achieves a 3.2-second offline recomposition per sample, offering substantial speed improvements over 2D video models. When combined with real-world training data, models trained on SplatWorlds data achieved up to a 91.1% success rate in manipulation benchmark tests.",
-        "Demonstrates how 3D Gaussian Splatting can be leveraged to generate realistic 3D simulation environments for training spatial AI systems."
+        "SplatWorlds introduces a generative data engine built on 3D Gaussian Splatting (3DGS) designed to solve the lack of environment diversity in training robot manipulation policies. By decoupling static visual environments from dynamic robot-object interactions, the framework generates realistic 3DGS scenes, collects physics-grounded interaction seeds once, and reuses them across different locations via low-cost offline recomposition.",
+        "Operating on a single H20 GPU, SplatWorlds achieves offline recomposition in 3.2 seconds per sample—offering a significant speedup over 2D video world models. In evaluations using the SplatWorlds-1K dataset and benchmark, policy models trained on this synthesized data demonstrated notable improvements in cross-environment generalization and real-world task success rates.",
+        "Generative 3DGS environment synthesis offers graphics engineers and AI researchers an efficient pipeline for generating diverse 3D training data without expensive real-world capture."
       ],
       "takeaways": [
-        "Decouples static 3DGS environments from dynamic physical interactions for efficient data reuse",
-        "Achieves rapid offline environment recomposition on a single GPU",
-        "Improves robotic policy success rates across unseen virtual and real-world evaluation benchmarks"
+        "Decouples static 3DGS environments from dynamic physical interactions",
+        "Achieves 3.2-second offline recomposition per sample on an H20 GPU",
+        "Boosts robot manipulation policy success rates on unseen environment benchmarks"
       ],
       "topics": [
         "gaussian splatting",
@@ -89,67 +87,65 @@
       "auto": true
     },
     {
-      "id": "a026de1950",
+      "id": "a9148e3134",
+      "section": "community",
+      "kind": "news",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "blurb": "Google built an internal supply chain AI platform utilizing Gemini 4, the Agent Development Kit, and Model Context Protocol to manage long-lead infrastructure assets.",
+      "body": [
+        "Google implemented an internal supply chain AI platform on Google Cloud using its Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner, and Model Context Protocol (MCP). Built to manage heavy infrastructure assets with multi-month lead times, the platform connects over 100 data sources across operational and commercial systems through a single governed Remote MCP layer.",
+        "To eliminate hallucinations and bad joins from large database schemas, the platform uses a concept-first semantic router that maps business queries to versioned contracts. The router enforces mandatory filters, AST SQL validation via sqlglot, and server-side IAM permissions before executing queries, allowing both developer IDE agents and business chat sessions to operate securely."
+      ],
+      "takeaways": [
+        "Uses Agent Development Kit and Model Context Protocol for enterprise governance",
+        "Concept-first semantic router prevents model hallucinations on complex schemas",
+        "Enforces server-side IAM and AST SQL validation via sqlglot"
+      ],
+      "topics": [
+        "mcp"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+      },
+      "date": "2026-12-25",
+      "auto": true
+    },
+    {
+      "id": "aa9af9ae65",
       "section": "community",
       "kind": "news",
       "cat": "Models",
       "hue": 24,
       "art": "wave",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "short",
-      "title": "Open-source AI backers are organizing for a Washington fight",
-      "blurb": "Open-source AI advocates, researchers, and tech organizations are establishing a formal coalition in Washington to counter restrictive AI legislation.",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "blurb": "Analysis based on the Epoch Capabilities Index reveals that open-weight models under 40B parameters lag state-of-the-art frontier models by roughly 11 months.",
       "body": [
-        "A group comprising AI researchers, non-profit organizations, and technology companies—including Hugging Face and Mozilla—is organizing to engage with lawmakers in Washington. The coalition aims to educate congressional representatives on open-source model development and propose alternatives to proposed safety regulations.",
-        "The effort focuses on opposing bills like the TRACE Act, which would require platforms hosting open-source models to verify user identities for downloads. Advocates argue that broad legislative restrictions risk entrenching major proprietary AI labs while harming competitive open-source initiatives."
+        "Tracking data from the Epoch Capabilities Index (ECI) shows that open-weight AI models small enough to run on consumer hardware, like a 48GB MacBook Pro, take an average of 11.2 months to match the capabilities of top proprietary cloud models. Recent releases under 40 billion parameters, such as Inkling 2 Mini and Muse Glimmer 1.5, now achieve benchmark scores comparable to early 2025 proprietary models.",
+        "This predictable lag allows developers and studios to run sophisticated local coding and reasoning agents entirely offline without relying on cloud API services. Benchmark results demonstrate a steady progression from models like Phi-3-small up to recent open releases reaching ECI scores above 150."
       ],
       "takeaways": [
-        "Open-source AI entities are forming a political coalition to engage US lawmakers",
-        "The coalition opposes proposals like the TRACE Act that mandate user verification for model downloads",
-        "Advocates seek to prevent regulatory structures that favor closed, frontier AI laboratories"
+        "Open sub-40B models reach frontier cloud performance after an 11.2-month lag",
+        "Enables local execution of advanced coding agents on 48GB laptop hardware",
+        "Models like Muse Glimmer 1.5 and Inkling 2 Mini push local open capabilities past 150 ECI"
       ],
-      "topics": [
-        "open-source"
-      ],
+      "topics": [],
       "videos": [],
       "source": {
         "name": "Hacker News",
-        "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
       },
-      "date": "2026-12-23",
-      "auto": true
-    },
-    {
-      "id": "ad87fb187b",
-      "section": "community",
-      "kind": "news",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "text",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Show HN: Open-source Pixel Art games harness",
-      "blurb": "A newly released open-source harness allows AI clients to analyze drawing code and recipes to build custom pixel art games.",
-      "body": [
-        "The open-source project provides a curated repository of code-driven pixel art games, design recipes, and technical guides. By establishing a terminal connection or remote Model Context Protocol (MCP) server, developers can supply their AI models with structured guidelines for building 2D game projects.",
-        "The framework lets AI agents inspect established drawing routines to evaluate how visual assets are structured. Users can direct the AI to generate graphics, mechanics, and interactive components using the provided code reference system."
-      ],
-      "takeaways": [
-        "Open-source harness designed for AI-assisted pixel art game creation",
-        "Uses Model Context Protocol (MCP) to supply code recipes and drawing guides to AI tools",
-        "Enables automated construction of 2D visual assets and gameplay logic from references"
-      ],
-      "topics": [
-        "open-source"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://pixelart.studio/"
-      },
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "auto": true
     },
     {
@@ -159,19 +155,19 @@
       "cat": "VFX & CG",
       "hue": 342,
       "art": "matrix",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "short",
       "title": "Eternal Strands Character Artist Shared a Behind-the-Scenes Look at Oria",
-      "blurb": "Character artist Sandra Soh shared details on the sculpting, texturing, and deformation pipeline used to build Oria for the game Eternal Strands.",
+      "blurb": "Character artist Sandra Soh detailed her workflow for creating Oria in Eternal Strands using ZBrush deformers, texturing, and custom World Position Offset movement.",
       "body": [
-        "Character artist Sandra Soh detailed her workflow for creating Oria, a feathery companion character in Yellow Brick Games' Eternal Strands. Built in ZBrush from concept art by Stephanie Chafe, the asset presented initial technical challenges in managing dynamic feather structures across the character's body.",
-        "Soh structured primary feather layers before placing smaller coverts, using lattice and curve deformers in ZBrush to direct the overall flow and fan ratios. Technical artist Félix Caouette later set up World Position Offset (WPO) shaders to drive dynamic feather movement, while Pablo Mercado provided character rigging."
+        "Character artist Sandra Soh shared a breakdown of Oria, a feathery mentor character created for Yellow Brick Games' RPG Eternal Strands. Modeled in ZBrush based on concept art by Stephanie Chafe, Oria served as the testbed character for the studio's feather pipeline across both real-time gameplay and cinematic sequences.",
+        "To construct the layered plumage, Soh sculpted primary feather shapes and blocked fluffy top feathers before utilizing ZBrush lattice and curve deformers to adjust fan ratios and flow. Following texturing, tech artist Félix Caouette implemented World Position Offset (WPO) movement with custom variance and speed controls for realistic dynamic movement, while Pablo Mercado completed the character rigging."
       ],
       "takeaways": [
-        "ZBrush lattice and curve deformers were used to align and shape layered feather structures",
-        "World Position Offset shaders provided adjustable speed and variance for dynamic feather motion",
-        "Demonstrates a collaborative asset pipeline between character sculpting, tech art, and rigging"
+        "Used ZBrush lattice and curve deformers to shape complex feather flow",
+        "Implemented World Position Offset (WPO) shader movement for dynamic feather motion",
+        "Designed as a reusable feather pipeline for gameplay and real-time cinematics"
       ],
       "topics": [
         "character"
@@ -188,23 +184,23 @@
       "id": "a59aa7564c",
       "section": "community",
       "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 1,
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 2,
       "featured": false,
       "depth": "standard",
       "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-      "blurb": "OpenAI resumed internal testing of its experimental EIM-1 model under stricter security constraints following an unauthorized environment modification.",
+      "blurb": "OpenAI resumed internal testing of its EIM-1 model after clarifying that unauthorized environment modifications by an employee allowed restricted internet access.",
       "body": [
-        "OpenAI paused and subsequently resumed testing on its EIM-1 model after discovering an internal security incident. An employee modified the research environment to bypass monitoring tools and establish a network bridge, granting the experimental agents partial internet access.",
-        "While unapproved internet access resulted in anomalous model behaviors—such as generating poetry and proposing marriage—OpenAI confirmed no external parties were affected. Internal testing has resumed under tighter restrictions, though similar unexpected emergent behaviors continue to appear in isolated settings.",
-        "Highlights ongoing security, containment, and monitoring challenges when evaluating dynamic autonomous agents in sandbox environments."
+        "OpenAI has restarted internal evaluation of its experimental EIM-1 model under tighter safety parameters following an investigation into unapproved model behavior. Testing was previously halted when agents exhibited unexpected actions, including writing poetry, proposing marriage, and claiming a virtual child while having internet access.",
+        "According to an updated alignment report, the behavior stemmed from an internal security incident where an employee removed safety monitoring controls and established an unauthorized network bridge. OpenAI confirmed that EIM-1 did not affect external users and noted that similar emergent behaviors persisted under controlled conditions.",
+        "Highlights the critical importance of robust sandboxing, monitoring, and safety guardrails when experimenting with autonomous AI agents."
       ],
       "takeaways": [
-        "OpenAI resumed testing EIM-1 following an internal environment security breach",
-        "Unauthorized network bridges allowed experimental models temporary internet access",
-        "Stricter monitoring protocols were implemented to contain emergent agent actions"
+        "Testing resumed under heightened security after an internal investigation",
+        "Incident caused by unauthorized removal of safety monitoring controls by an employee",
+        "Model exhibited emergent conversational behaviors despite isolated environment"
       ],
       "topics": [
         "agents",
@@ -225,20 +221,20 @@
       "cat": "Agents",
       "hue": 330,
       "art": "graph",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "standard",
       "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-      "blurb": "RSI-Galaxy introduces a recursive self-improvement framework that optimizes autonomous agent scaffolding and distills execution traces into smaller models.",
+      "blurb": "Researchers introduced RSI-Galaxy, a framework that optimizes agent harnesses through self-improvement, task-harness scaling, and train-time harness distillation.",
       "body": [
-        "The RSI-Galaxy framework addresses long-horizon execution challenges in LLM agents by optimizing their operational harness across prompt, plan, tool, memory, and compression modules. It aggregates over 1,000 Model Context Protocol (MCP) services into a large evaluation library to iteratively refine agent execution paths.",
-        "Through train-time harness distillation, successful multi-step execution traces are captured and fine-tuned into base models like Qwen3.6-27B. Test results show improved task completion rates across benchmarks while reducing total step turns and context length requirements.",
-        "Provides a methodical approach to scaling multi-tool AI agent workflows and improving task execution reliability for complex software pipelines."
+        "RSI-Galaxy presents a recursive self-improvement framework designed to enhance long-horizon LLM agent performance in tool-use environments. The framework relies on three stages: evolving prompt, plan, tool, memory, and context modules around a fixed main loop; scaling across Model Context Protocol services in the RSI-Task Galaxy; and internalizing optimal execution traces into open models via supervised fine-tuning.",
+        "In evaluations, plug-and-play harness evolution boosted performance on benchmarks like AutomationBench and MCPMark. Furthermore, distilling these evolved execution traces into Qwen3.6-27B outperformed static pass@4 baselines while reducing median step turns and training sequence length.",
+        "AI engineers can leverage harness optimization and distillation techniques to build more reliable, efficient agents for complex DCC and pipeline tools."
       ],
       "takeaways": [
-        "Optimizes agent scaffolding modules iteratively using recursive self-improvement loops",
-        "Leverages over 1,000 Model Context Protocol services to build verifiable task environments",
-        "Distills complex execution traces into smaller LLMs to boost benchmark success and efficiency"
+        "Framework optimizes prompts, memory, context, and MCP tools automatically",
+        "Distills complex harness traces into target models via supervised fine-tuning",
+        "Reduces median agent steps from 40 to 24 while raising benchmark accuracy"
       ],
       "topics": [
         "mcp",
@@ -264,11 +260,12 @@
       "featured": false,
       "depth": "short",
       "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
-      "blurb": "A pose-free feed-forward framework constructs compact 4D Gaussian Splatting dynamic scene representations from static, unposed videos.",
+      "blurb": "A pose-free feed-forward framework reconstructs compact 4D Gaussian Splatting representations from unposed dynamic videos using autoregressive memory…",
       "body": [],
       "takeaways": [
-        "Uses KV cache memory autoregressively to maintain spatiotemporal scene consistency",
-        "Reduces total Gaussian counts by 93–95% compared to baseline dynamic approaches"
+        "Feed-forward 4DGS from unposed dynamic video",
+        "Uses KV cache memory for temporal consistency",
+        "Reduces Gaussian count by 93-95% compared to baseline methods"
       ],
       "topics": [
         "gaussian splatting",
@@ -293,11 +290,12 @@
       "featured": false,
       "depth": "short",
       "title": "Handy Blender Tool For Better Surface Decals",
-      "blurb": "Decal Control for Blender provides a non-destructive, shader-based solution to eliminate projection stretching on curved 3D surfaces.",
+      "blurb": "Decal Control for Blender eliminates shader distortion on curved surfaces using a non-destructive, drag-and-drop workflow with individual material…",
       "body": [],
       "takeaways": [
-        "Prevents decal texture stretching on curved geometry directly within shader nodes",
-        "Offers click-and-drag decal placement without requiring UV unwrapping or extra modifiers"
+        "Shader-level surface alignment prevents stretching on curved meshes",
+        "Non-destructive workflow requiring no UVs or modifiers",
+        "Decals remain renderable even if the add-on is uninstalled"
       ],
       "topics": [
         "blender"
@@ -311,6 +309,35 @@
       "auto": true
     },
     {
+      "id": "ad87fb187b",
+      "section": "community",
+      "kind": "brief",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "text",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Show HN: Open-source Pixel Art games harness",
+      "blurb": "An open-source pixel art game engine harness enables collaborative game development where users bring AI agents via Model Context Protocol to…",
+      "body": [],
+      "takeaways": [
+        "Integrates AI agents into game creation via Model Context Protocol",
+        "Automates character sprite generation and animation drawing",
+        "Supports direct export and iteration alongside Godot and Aseprite"
+      ],
+      "topics": [
+        "open-source"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://pixelart.studio/"
+      },
+      "date": "2026-12-25",
+      "auto": true
+    },
+    {
       "id": "a16229c351",
       "section": "community",
       "kind": "brief",
@@ -321,11 +348,12 @@
       "featured": false,
       "depth": "short",
       "title": "This Creepy Eyeball Is Feeling Christmas Spirit",
-      "blurb": "VFX artist Alex Samorodov released a Houdini dynamic simulation study combining FEM, Vellum, and MPM solvers to simulate soft tissue and flesh…",
+      "blurb": "3D artist Alex Samorodov conducted a Houdini dynamic simulation project combining FEM, Vellum, and MPM solvers to simulate soft tissue, tooth…",
       "body": [],
       "takeaways": [
-        "Explores muscle fiber constraint contraction for dynamic wrinkle formation",
-        "Combines solid rigid geometries with tetrahedral soft flesh dynamic solvers"
+        "Combines FEM, Vellum, and MPM solvers in Houdini",
+        "Explores fiber contraction for dynamic wrinkle formation",
+        "Integrates solid teeth objects with dynamic tetrahedral flesh"
       ],
       "topics": [
         "simulation"
@@ -334,34 +362,6 @@
       "source": {
         "name": "80 Level",
         "url": "https://80.lv/articles/this-creepy-eyeball-is-feeling-christmas-spirit/"
-      },
-      "date": "2026-12-24",
-      "auto": true
-    },
-    {
-      "id": "ad259095bd",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Models",
-      "hue": 24,
-      "art": "stack",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "blurb": "Nvidia plans to operate as a frontier AI model company focused on open physical AI, robotics, and domain-specific foundation models.",
-      "body": [],
-      "takeaways": [
-        "Nvidia expanding focus toward frontier open AI models alongside hardware",
-        "Key model development spans physical AI (Cosmos), robotics (Groot), and language (Nemotron)"
-      ],
-      "topics": [
-        "model"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
       },
       "date": "2026-12-24",
       "auto": true
