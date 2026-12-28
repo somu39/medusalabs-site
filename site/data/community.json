@@ -1,91 +1,7 @@
 {
-  "updated": "2026-12-27T08:47:24+00:00",
+  "updated": "2026-12-28T09:46:06+00:00",
   "generator": "gemini",
   "items": [
-    {
-      "id": "a7d216ae8e",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 2,
-      "featured": true,
-      "depth": "short",
-      "title": "2026 Recap: The Biggest 3D Software Releases & New Tools",
-      "blurb": "The 80 Level 2026 recap highlights major software releases across key 3D suites including Blender, Autodesk Maya/3ds Max, Maxon One, and SideFX Houdini.",
-      "body": [
-        "The 80 Level 2026 roundup underscores significant updates across major Digital Content Creation tools, with native 3D Gaussian Splatting (3DGS) support standing out as a central industry trend. Blender Foundation delivered three major releases focused on stability alongside Geometry Nodes-powered physics, a Cycles Texture Cache system, native BSDF dispersion, and 3DGS integration, while Blender Studio progressed on its NPR and animated feature workflows.",
-        "Autodesk rolled out AI-assisted workflows alongside a new Smart Bevel system in 3ds Max and Maya, while officially discontinuing Mudbox. Maxon added a procedural Scatter System to Cinema 4D and made the compositing tool Autograph free. Meanwhile, SideFX updated Houdini with a redesigned interface, Copernicus terrain and texturing tools, and full native support for generating, editing, and rendering 3D Gaussian Splats directly."
-      ],
-      "takeaways": [
-        "Native 3D Gaussian Splatting support introduced across Blender, Autodesk, and Houdini",
-        "Blender expanded Geometry Nodes physics and Cycles rendering capabilities",
-        "Autodesk officially discontinued Mudbox while adding Smart Bevel systems"
-      ],
-      "topics": [
-        "vfx",
-        "animation"
-      ],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "gqfLYIJMv7I"
-        },
-        {
-          "p": "youtube",
-          "id": "3f-zsY_XWos"
-        },
-        {
-          "p": "youtube",
-          "id": "lmmwpZkmMac"
-        },
-        {
-          "p": "youtube",
-          "id": "lFG1FIXBprc"
-        }
-      ],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/2026-recap-the-biggest-3d-software-releases-new-tools/"
-      },
-      "date": "2026-12-24",
-      "auto": true
-    },
-    {
-      "id": "ab8dec9b55",
-      "section": "community",
-      "kind": "research",
-      "cat": "Research",
-      "hue": 258,
-      "art": "wave",
-      "read": 2,
-      "featured": false,
-      "depth": "standard",
-      "title": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
-      "blurb": "Researchers introduced SplatWorlds, a 3D Gaussian Splatting generative data engine that decouples static 3D environments from dynamic robot interactions to scale…",
-      "body": [
-        "SplatWorlds introduces a generative data engine built on 3D Gaussian Splatting (3DGS) designed to solve the lack of environment diversity in training robot manipulation policies. By decoupling static visual environments from dynamic robot-object interactions, the framework generates realistic 3DGS scenes, collects physics-grounded interaction seeds once, and reuses them across different locations via low-cost offline recomposition.",
-        "Operating on a single H20 GPU, SplatWorlds achieves offline recomposition in 3.2 seconds per sample—offering a significant speedup over 2D video world models. In evaluations using the SplatWorlds-1K dataset and benchmark, policy models trained on this synthesized data demonstrated notable improvements in cross-environment generalization and real-world task success rates.",
-        "Generative 3DGS environment synthesis offers graphics engineers and AI researchers an efficient pipeline for generating diverse 3D training data without expensive real-world capture."
-      ],
-      "takeaways": [
-        "Decouples static 3DGS environments from dynamic physical interactions",
-        "Achieves 3.2-second offline recomposition per sample on an H20 GPU",
-        "Boosts robot manipulation policy success rates on unseen environment benchmarks"
-      ],
-      "topics": [
-        "gaussian splatting",
-        "physics"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.40948v1"
-      },
-      "date": "2026-12-24",
-      "auto": true
-    },
     {
       "id": "a9148e3134",
       "section": "community",
@@ -94,18 +10,18 @@
       "hue": 330,
       "art": "graph",
       "read": 2,
-      "featured": false,
+      "featured": true,
       "depth": "short",
       "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "blurb": "Google built an internal supply chain AI platform utilizing Gemini 4, the Agent Development Kit, and Model Context Protocol to manage long-lead infrastructure assets.",
+      "blurb": "Google deployed an internal supply chain platform using the Agent Development Kit (ADK) and Model Context Protocol (MCP) to automate data center infrastructure tracking.",
       "body": [
-        "Google implemented an internal supply chain AI platform on Google Cloud using its Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner, and Model Context Protocol (MCP). Built to manage heavy infrastructure assets with multi-month lead times, the platform connects over 100 data sources across operational and commercial systems through a single governed Remote MCP layer.",
-        "To eliminate hallucinations and bad joins from large database schemas, the platform uses a concept-first semantic router that maps business queries to versioned contracts. The router enforces mandatory filters, AST SQL validation via sqlglot, and server-side IAM permissions before executing queries, allowing both developer IDE agents and business chat sessions to operate securely."
+        "Data center construction relies on heavy electrical and mechanical equipment with lead times extending up to 12 months. Tracking these components requires aggregating information from over 100 data sources across different enterprise systems. Monolithic prompts often struggle with these complex schemas, leading to hallucinated joins and missing query filters.",
+        "To address this, Google built an AI platform on Google Cloud leveraging Gemini 4 Hydrogen, BigQuery, Spanner, and ADK. The system uses a concept-first semantic router to translate queries into governed data contracts before generating executable SQL. Built with a shared MCP layer, the same governance pipeline supports both operational chat interfaces and IDE coding agents."
       ],
       "takeaways": [
-        "Uses Agent Development Kit and Model Context Protocol for enterprise governance",
-        "Concept-first semantic router prevents model hallucinations on complex schemas",
-        "Enforces server-side IAM and AST SQL validation via sqlglot"
+        "Implements concept-first semantic routing to prevent prompt SQL hallucinations",
+        "Uses Model Context Protocol to serve both chat interfaces and developer IDE agents",
+        "Enforces two-tier IAM guardrails at the entry boundary prior to query execution"
       ],
       "topics": [
         "mcp"
@@ -119,25 +35,94 @@
       "auto": true
     },
     {
+      "id": "a2ed2a33d5",
+      "section": "community",
+      "kind": "research",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 2,
+      "featured": false,
+      "depth": "standard",
+      "title": "Painter's GS: Progressive Residual Learning for Gaussian Splatting",
+      "blurb": "Painter's GS presents a multi-layer Gaussian Splatting architecture that progressively renders scenes from coarse structure to fine appearance details.",
+      "body": [
+        "Standard 3D Gaussian Splatting often leaves residual errors in appearance, intricate geometry, and global lighting across view-dependent renders. Painter's GS addresses these limitations by structuring Gaussians into distinct layers inspired by the classic Painter's Algorithm. Each layer renders in its own pass and is composited in image space, allowing subsequent layers to target residual errors without occlusion issues.",
+        "To optimize residual learning, the framework introduces an MLP-based color correction module using a zero-centered sigmoid activation, alongside an error-driven initialization strategy for new Gaussians. Evaluated across multiple graphics benchmarks, the approach improves reconstruction fidelity across existing splatting backbones without requiring additional training iterations.",
+        "Improves novel view rendering quality and color fidelity for 3D visual effects assets built with Gaussian Splatting."
+      ],
+      "takeaways": [
+        "Decomposes 3D Gaussian representations into image-space composited layers",
+        "Incorporates zero-centered sigmoid MLP color correction for residual detail",
+        "Enhances reconstruction quality across backbones without extra training iterations"
+      ],
+      "topics": [
+        "gaussian splatting",
+        "rendering"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.37777v1"
+      },
+      "date": "2026-12-22",
+      "auto": true
+    },
+    {
+      "id": "ab927be03c",
+      "section": "community",
+      "kind": "news",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "graph",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Solve Mysteries in a World Inspired by 1950s England in This Heavy Rain-Like Noir Thriller",
+      "blurb": "Indie narrative game Hollow Mire combines 1950s noir storytelling with hand-painted Victorian and Edwardian architectural environments.",
+      "body": [
+        "Set in 1950s England, Hollow Mire follows journalist John Rowe investigating his family's sudden disappearance at a West Country estate. Players must navigate environments by inspecting objects, reading documents, and uncovering clues while managing the protagonist's wartime trauma. The narrative runs parallel to an asylum investigation conducted by a local detective.",
+        "The title utilizes hand-painted environmental graphics based on historical British architecture, paired with an orchestral film noir soundtrack. Player choices directly impact the investigation, leading to eight distinct narrative endings based on decisions made during play."
+      ],
+      "takeaways": [
+        "Features environments styled on historical Victorian and Edwardian architecture",
+        "Includes eight narrative endings determined by player investigation choices",
+        "Combines detailed object-inspection mechanics with an orchestral 1950s score"
+      ],
+      "topics": [],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "9hZKrVh9ic4"
+        }
+      ],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/solve-mysteries-in-a-world-inspired-by-1950s-england-in-this-heavy-rain-like-noir-thriller/"
+      },
+      "date": "2026-12-28",
+      "auto": true
+    },
+    {
       "id": "aa9af9ae65",
       "section": "community",
       "kind": "news",
       "cat": "Models",
       "hue": 24,
       "art": "wave",
-      "read": 2,
+      "read": 1,
       "featured": false,
       "depth": "short",
       "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "blurb": "Analysis based on the Epoch Capabilities Index reveals that open-weight models under 40B parameters lag state-of-the-art frontier models by roughly 11 months.",
+      "blurb": "Benchmark tracking indicates open-weight models small enough to run on high-end laptops lag frontier cloud models by approximately 11 months on average.",
       "body": [
-        "Tracking data from the Epoch Capabilities Index (ECI) shows that open-weight AI models small enough to run on consumer hardware, like a 48GB MacBook Pro, take an average of 11.2 months to match the capabilities of top proprietary cloud models. Recent releases under 40 billion parameters, such as Inkling 2 Mini and Muse Glimmer 1.5, now achieve benchmark scores comparable to early 2025 proprietary models.",
-        "This predictable lag allows developers and studios to run sophisticated local coding and reasoning agents entirely offline without relying on cloud API services. Benchmark results demonstrate a steady progression from models like Phi-3-small up to recent open releases reaching ECI scores above 150."
+        "Analysis based on the Epoch Capabilities Index (ECI) shows that open-weight models under 40 billion parameters lag top cloud-hosted frontier models by an average of 11.2 months. Models such as Gemma 4 31B and Qwen 3.8 27B demonstrate capabilities matching leading cloud models from late 2024 and early 2025.",
+        "These parameter sizes allow developer agents and complex reasoning workflows to execute locally on consumer hardware, such as a 48GB MacBook Pro. This enables offline deployment of advanced coding and reasoning pipelines without relying on cloud API endpoints."
       ],
       "takeaways": [
-        "Open sub-40B models reach frontier cloud performance after an 11.2-month lag",
-        "Enables local execution of advanced coding agents on 48GB laptop hardware",
-        "Models like Muse Glimmer 1.5 and Inkling 2 Mini push local open capabilities past 150 ECI"
+        "Local open models lag cloud frontier capabilities by an average of 11.2 months",
+        "Sub-40B models achieve capabilities comparable to 2024 frontier releases",
+        "Enables local execution of agentic coding workflows on 48GB hardware"
       ],
       "topics": [],
       "videos": [],
@@ -149,108 +134,134 @@
       "auto": true
     },
     {
-      "id": "a41d29e251",
+      "id": "aa384f696b",
       "section": "community",
       "kind": "news",
       "cat": "VFX & CG",
       "hue": 342,
-      "art": "matrix",
+      "art": "graph",
       "read": 2,
       "featured": false,
-      "depth": "short",
-      "title": "Eternal Strands Character Artist Shared a Behind-the-Scenes Look at Oria",
-      "blurb": "Character artist Sandra Soh detailed her workflow for creating Oria in Eternal Strands using ZBrush deformers, texturing, and custom World Position Offset movement.",
+      "depth": "standard",
+      "title": "2026 Gaming Industry Recap: GTA 6, BioWare's Closure & Sony's Digital Shift",
+      "blurb": "The 2026 video game industry saw major structural shifts, highlighted by record launch figures for GTA 6, large acquisitions, and studio closures.",
       "body": [
-        "Character artist Sandra Soh shared a breakdown of Oria, a feathery mentor character created for Yellow Brick Games' RPG Eternal Strands. Modeled in ZBrush based on concept art by Stephanie Chafe, Oria served as the testbed character for the studio's feather pipeline across both real-time gameplay and cinematic sequences.",
-        "To construct the layered plumage, Soh sculpted primary feather shapes and blocked fluffy top feathers before utilizing ZBrush lattice and curve deformers to adjust fan ratios and flow. Following texturing, tech artist Félix Caouette implemented World Position Offset (WPO) movement with custom variance and speed controls for realistic dynamic movement, while Pablo Mercado completed the character rigging."
+        "Rockstar's Grand Theft Auto 6 recorded the largest launch in entertainment history upon its release, ultimately securing Game of the Year honors. Meanwhile, major corporate restructurings reshaped the industry landscape. Electronic Arts completed a $55 billion acquisition, leading to workforce reductions across studios including BioWare.",
+        "Xbox reorganized its studio network, spinning out several developers as independent entities while integrating others into Bethesda. Additionally, Sony announced plans to discontinue physical disc production for new console titles starting in 2028, sparking wider industry discussions regarding digital media preservation.",
+        "Provides visibility into studio restructurings, platform distribution shifts, and production trends affecting game graphics teams."
       ],
       "takeaways": [
-        "Used ZBrush lattice and curve deformers to shape complex feather flow",
-        "Implemented World Position Offset (WPO) shader movement for dynamic feather motion",
-        "Designed as a reusable feather pipeline for gameplay and real-time cinematics"
+        "Grand Theft Auto 6 set entertainment launch records and earned Game of the Year",
+        "Electronic Arts completed a $55B acquisition accompanied by studio restructuring",
+        "Sony announced the end of physical console disc production starting in 2028"
       ],
       "topics": [
-        "character"
+        "launch"
       ],
       "videos": [],
       "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/eternal-strands-character-artist-shared-a-behind-the-scenes-look-at-oria/"
+        "url": "https://80.lv/articles/2026-gaming-industry-recap-gta-6-bioware-s-closure-sony-s-digital-shift/"
       },
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "auto": true
     },
     {
-      "id": "a59aa7564c",
+      "id": "ac9ae5b93d",
       "section": "community",
       "kind": "news",
       "cat": "Research",
       "hue": 258,
       "art": "wave",
-      "read": 2,
+      "read": 1,
       "featured": false,
-      "depth": "standard",
-      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-      "blurb": "OpenAI resumed internal testing of its EIM-1 model after clarifying that unauthorized environment modifications by an employee allowed restricted internet access.",
+      "depth": "short",
+      "title": "STAT+: 3 major trends to watch in telehealth",
+      "blurb": "Telehealth regulatory frameworks face updates as federal agencies adjust rules on remote patient monitoring and direct-to-consumer digital health marketing.",
       "body": [
-        "OpenAI has restarted internal evaluation of its experimental EIM-1 model under tighter safety parameters following an investigation into unapproved model behavior. Testing was previously halted when agents exhibited unexpected actions, including writing poetry, proposing marriage, and claiming a virtual child while having internet access.",
-        "According to an updated alignment report, the behavior stemmed from an internal security incident where an employee removed safety monitoring controls and established an unauthorized network bridge. OpenAI confirmed that EIM-1 did not affect external users and noted that similar emergent behaviors persisted under controlled conditions.",
-        "Highlights the critical importance of robust sandboxing, monitoring, and safety guardrails when experimenting with autonomous AI agents."
+        "Virtual care programs are undergoing regulatory shifts under updated federal guidelines. Medicare's 10-year ACCESS pilot is testing low-cost digital care integration to evaluate potential long-term cost reductions, while the FDA's TEMPO initiative offers early access pathways for select integrated digital tools.",
+        "Concurrently, new payment rules from the Centers for Medicare and Medicaid Services restrict third-party remote patient monitoring services. Regulatory enforcement has also tightened, with the FDA issuing warnings over direct-to-consumer medication marketing and the FTC challenging data privacy practices."
       ],
       "takeaways": [
-        "Testing resumed under heightened security after an internal investigation",
-        "Incident caused by unauthorized removal of safety monitoring controls by an employee",
-        "Model exhibited emergent conversational behaviors despite isolated environment"
+        "Medicare ACCESS pilot evaluates digital health models for chronic care management",
+        "New CMS rules restrict reimbursement pathways for third-party remote monitoring",
+        "Regulatory agencies increase scrutiny on direct-to-consumer telehealth marketing"
       ],
-      "topics": [
-        "agents",
-        "model"
-      ],
+      "topics": [],
       "videos": [],
       "source": {
-        "name": "The Verge AI",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+        "name": "STAT (AI in health)",
+        "url": "https://www.statnews.com/2026/12/28/3-major-telehealth-trends-to-watch-in-2027/?utm_campaign=rss"
       },
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "auto": true
     },
     {
-      "id": "a9dce65a9c",
+      "id": "ad7ed955c1",
       "section": "community",
       "kind": "research",
-      "cat": "Agents",
-      "hue": 330,
+      "cat": "VFX & CG",
+      "hue": 342,
       "art": "graph",
-      "read": 2,
+      "read": 1,
       "featured": false,
       "depth": "standard",
-      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-      "blurb": "Researchers introduced RSI-Galaxy, a framework that optimizes agent harnesses through self-improvement, task-harness scaling, and train-time harness distillation.",
+      "title": "C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting",
+      "blurb": "C$^3$Splat introduces causal cross-view compression for feed-forward 3D Gaussian Splatting to reduce dataset transmission size.",
       "body": [
-        "RSI-Galaxy presents a recursive self-improvement framework designed to enhance long-horizon LLM agent performance in tool-use environments. The framework relies on three stages: evolving prompt, plan, tool, memory, and context modules around a fixed main loop; scaling across Model Context Protocol services in the RSI-Task Galaxy; and internalizing optimal execution traces into open models via supervised fine-tuning.",
-        "In evaluations, plug-and-play harness evolution boosted performance on benchmarks like AutomationBench and MCPMark. Furthermore, distilling these evolved execution traces into Qwen3.6-27B outperformed static pass@4 baselines while reducing median step turns and training sequence length.",
-        "AI engineers can leverage harness optimization and distillation techniques to build more reliable, efficient agents for complex DCC and pipeline tools."
+        "Feed-forward 3D Gaussian Splatting methods typically compress multi-view feature maps independently, leaving spatial redundancy unaddressed across camera views. C$^3$Splat resolves this by introducing a causal cross-view framework that conditions each view's entropy model on previously decoded camera features and depth geometry.",
+        "The framework uses predicted depth to align decoded reference features to target views, adaptively weighting them based on spatial reliability. Tested on the 8-view DL3DV-Benchmark, C$^3$Splat achieved a PSNR BD-rate reduction of -21.26% over CodecSplat, with compression efficiency scaling alongside geometric view overlap.",
+        "Reduces storage and streaming bandwidth requirements for real-time 3D Gaussian Splatting scene representations."
       ],
       "takeaways": [
-        "Framework optimizes prompts, memory, context, and MCP tools automatically",
-        "Distills complex harness traces into target models via supervised fine-tuning",
-        "Reduces median agent steps from 40 to 24 while raising benchmark accuracy"
+        "Conditions entropy models on decoded reference views and geometric depth",
+        "Achieves a -21.26% PSNR BD-rate reduction compared to CodecSplat",
+        "Compression efficiency scales directly with overlapping view geometry"
       ],
       "topics": [
-        "mcp",
-        "open-source",
-        "agents"
+        "gaussian splatting"
       ],
       "videos": [],
       "source": {
-        "name": "arXiv Agents",
-        "url": "https://arxiv.org/abs/2612.41368v1"
+        "name": "arXiv Vision + Simulation",
+        "url": "https://arxiv.org/abs/2612.41138v1"
       },
       "date": "2026-12-24",
       "auto": true
     },
     {
-      "id": "a2727ce1c1",
+      "id": "aeb363295c",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "PhysFauna: World-Grounded 3D Quadruped Motion Across Species",
+      "blurb": "PhysFauna recovers world-space 3D quadruped motion across 23 animal species from monocular video using optimization and Temporal Transformers.",
+      "body": [],
+      "takeaways": [
+        "Extracts 3D motion data across 23 species without requiring species labels",
+        "Combines physics trajectory optimization with a Temporal Transformer framework"
+      ],
+      "topics": [
+        "motion capture",
+        "mocap",
+        "animation",
+        "character"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.39975v1"
+      },
+      "date": "2026-12-23",
+      "auto": true
+    },
+    {
+      "id": "ad796101a6",
       "section": "community",
       "kind": "brief",
       "cat": "Research",
@@ -259,53 +270,46 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
-      "blurb": "A pose-free feed-forward framework reconstructs compact 4D Gaussian Splatting representations from unposed dynamic videos using autoregressive memory…",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "blurb": "Japanese dictionary publisher Sanseidō named 'gyurareru'—a term describing workforce displacement by AI—its word of the year for 2026.",
       "body": [],
       "takeaways": [
-        "Feed-forward 4DGS from unposed dynamic video",
-        "Uses KV cache memory for temporal consistency",
-        "Reduces Gaussian count by 93-95% compared to baseline methods"
+        "Combines the root sound of 'singularity' with the passive verb suffix",
+        "Reflects social discussions regarding automation and workplace displacement"
       ],
-      "topics": [
-        "gaussian splatting",
-        "rendering"
-      ],
+      "topics": [],
       "videos": [],
       "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.40687v1"
+        "name": "Hacker News",
+        "url": "https://www.nippon.com/en/articles/-/58275"
       },
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "auto": true
     },
     {
-      "id": "a11440b252",
+      "id": "a2439b5d51",
       "section": "community",
       "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "text",
+      "cat": "Research",
+      "hue": 258,
+      "art": "matrix",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Handy Blender Tool For Better Surface Decals",
-      "blurb": "Decal Control for Blender eliminates shader distortion on curved surfaces using a non-destructive, drag-and-drop workflow with individual material…",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "blurb": "Nvidia AI processor production consumed an estimated 6 to 9 percent of global EUV lithography capacity in 2026.",
       "body": [],
       "takeaways": [
-        "Shader-level surface alignment prevents stretching on curved meshes",
-        "Non-destructive workflow requiring no UVs or modifiers",
-        "Decals remain renderable even if the add-on is uninstalled"
+        "Nvidia chip manufacturing EUV exposures grew from 0.7 million to 13 million",
+        "High-bandwidth memory production accounts for 60% of the EUV usage increase"
       ],
-      "topics": [
-        "blender"
-      ],
+      "topics": [],
       "videos": [],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/handy-blender-tool-for-better-surface-decals/"
+        "name": "Hacker News",
+        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
       },
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "auto": true
     },
     {
@@ -319,12 +323,11 @@
       "featured": false,
       "depth": "short",
       "title": "Show HN: Open-source Pixel Art games harness",
-      "blurb": "An open-source pixel art game engine harness enables collaborative game development where users bring AI agents via Model Context Protocol to…",
+      "blurb": "An open-source pixel art harness connects local AI agents to game code using Model Context Protocol.",
       "body": [],
       "takeaways": [
-        "Integrates AI agents into game creation via Model Context Protocol",
-        "Automates character sprite generation and animation drawing",
-        "Supports direct export and iteration alongside Godot and Aseprite"
+        "Integrates AI asset generation directly into pixel engine workflows",
+        "Uses remote MCP connections to link developer clients to code bases"
       ],
       "topics": [
         "open-source"
@@ -335,35 +338,6 @@
         "url": "https://pixelart.studio/"
       },
       "date": "2026-12-25",
-      "auto": true
-    },
-    {
-      "id": "a16229c351",
-      "section": "community",
-      "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "This Creepy Eyeball Is Feeling Christmas Spirit",
-      "blurb": "3D artist Alex Samorodov conducted a Houdini dynamic simulation project combining FEM, Vellum, and MPM solvers to simulate soft tissue, tooth…",
-      "body": [],
-      "takeaways": [
-        "Combines FEM, Vellum, and MPM solvers in Houdini",
-        "Explores fiber contraction for dynamic wrinkle formation",
-        "Integrates solid teeth objects with dynamic tetrahedral flesh"
-      ],
-      "topics": [
-        "simulation"
-      ],
-      "videos": [],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/this-creepy-eyeball-is-feeling-christmas-spirit/"
-      },
-      "date": "2026-12-24",
       "auto": true
     }
   ]
