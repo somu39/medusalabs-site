@@ -1,75 +1,111 @@
 {
-  "updated": "2026-12-28T09:46:06+00:00",
+  "updated": "2026-12-29T09:30:05+00:00",
   "generator": "gemini",
   "items": [
     {
-      "id": "a9148e3134",
+      "id": "afa2508fab",
       "section": "community",
       "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 2,
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
+      "read": 1,
       "featured": true,
       "depth": "short",
-      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "blurb": "Google deployed an internal supply chain platform using the Agent Development Kit (ADK) and Model Context Protocol (MCP) to automate data center infrastructure tracking.",
+      "title": "Blender in 2026: A Year in Review",
+      "blurb": "Blender shares a year-end review summarizing community and software milestones achieved throughout 2026.",
       "body": [
-        "Data center construction relies on heavy electrical and mechanical equipment with lead times extending up to 12 months. Tracking these components requires aggregating information from over 100 data sources across different enterprise systems. Monolithic prompts often struggle with these complex schemas, leading to hallucinated joins and missing query filters.",
-        "To address this, Google built an AI platform on Google Cloud leveraging Gemini 4 Hydrogen, BigQuery, Spanner, and ADK. The system uses a concept-first semantic router to translate queries into governed data contracts before generating executable SQL. Built with a shared MCP layer, the same governance pipeline supports both operational chat interfaces and IDE coding agents."
+        "The Blender team has published its annual retrospective looking back at the milestones and developments accomplished collectively by the community and developers throughout 2026.",
+        "The review highlights key collaborative efforts, project updates, and technical achievements that shaped the open-source 3D creation suite over the past year."
       ],
       "takeaways": [
-        "Implements concept-first semantic routing to prevent prompt SQL hallucinations",
-        "Uses Model Context Protocol to serve both chat interfaces and developer IDE agents",
-        "Enforces two-tier IAM guardrails at the entry boundary prior to query execution"
+        "Summarizes community and software milestones for 2026",
+        "Reflects on collaborative development efforts"
       ],
       "topics": [
-        "mcp"
+        "blender"
       ],
       "videos": [],
       "source": {
-        "name": "Hacker News",
-        "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+        "name": "Blender",
+        "url": "https://www.blender.org/news/blender-in-2026/"
       },
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "auto": true
     },
     {
-      "id": "a2ed2a33d5",
+      "id": "a7561f3f3a",
       "section": "community",
       "kind": "research",
+      "cat": "Research",
+      "hue": 258,
+      "art": "matrix",
+      "read": 2,
+      "featured": false,
+      "depth": "deep",
+      "title": "CodeVFX: Programmable Proxies for Controllable and Editable Visual Effects",
+      "blurb": "CodeVFX introduces programmable proxies and an agentic framework to achieve fine-grained, editable visual effects in video generation.",
+      "body": [
+        "Current video generation models struggle with fine-grained control and multi-round editing of visual effects, often requiring repeated sampling. Researchers have introduced CodeVFX, a framework that unifies control and iterative editing using programmable proxies. The core idea is to encode an effect's timing, placement, and appearance into an executable program that guides diffusion rendering while preserving creative decisions across revisions.",
+        "To train the system, the authors built the VFXProxy40K dataset containing roughly 40K temporally aligned pairs, reconstructing executable Three.js scenes from finished VFX shots and pairing rendered RGB proxies with original videos. This data adapts MiniMax-H3 to follow proxy dynamics during detail synthesis. For new shots, a coding agent programs the effect from a first frame and a text instruction.",
+        "The framework uses Inference Harness Evolution, utilizing feedback from development shots to refine the agent's programming guidelines prior to inference. The resulting rendered proxy acts as a visual condition for diffusion rendering and a preview for artists. Users can iteratively refine shots through natural language feedback, modifying specific parts of the underlying program while maintaining earlier requirements.",
+        "Bridges the gap between unpredictable text-to-video generation and the precise, controllable, iterative requirements of professional VFX pipelines."
+      ],
+      "takeaways": [
+        "Uses executable programs to encode VFX timing, placement, and appearance",
+        "Trained on VFXProxy40K, a new dataset of 40K aligned render-video pairs",
+        "Supports iterative shot refinement via natural language and agent program updates"
+      ],
+      "topics": [
+        "visual effects",
+        "vfx",
+        "video generation",
+        "rendering"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Vision + Simulation",
+        "url": "https://arxiv.org/abs/2612.44984v1"
+      },
+      "date": "2026-12-28",
+      "auto": true
+    },
+    {
+      "id": "a090be9e98",
+      "section": "community",
+      "kind": "news",
       "cat": "VFX & CG",
       "hue": 342,
       "art": "matrix",
       "read": 2,
       "featured": false,
-      "depth": "standard",
-      "title": "Painter's GS: Progressive Residual Learning for Gaussian Splatting",
-      "blurb": "Painter's GS presents a multi-layer Gaussian Splatting architecture that progressively renders scenes from coarse structure to fine appearance details.",
+      "depth": "short",
+      "title": "Man I Just Wanna Go Home MSPaint-Noir Is Getting a Sequel with 16 Endings",
+      "blurb": "JZPS Games announces Man I Just Wanna Live, a surreal MSPaint-noir sequel featuring 16 distinct endings.",
       "body": [
-        "Standard 3D Gaussian Splatting often leaves residual errors in appearance, intricate geometry, and global lighting across view-dependent renders. Painter's GS addresses these limitations by structuring Gaussians into distinct layers inspired by the classic Painter's Algorithm. Each layer renders in its own pass and is composited in image space, allowing subsequent layers to target residual errors without occlusion issues.",
-        "To optimize residual learning, the framework introduces an MLP-based color correction module using a zero-centered sigmoid activation, alongside an error-driven initialization strategy for new Gaussians. Evaluated across multiple graphics benchmarks, the approach improves reconstruction fidelity across existing splatting backbones without requiring additional training iterations.",
-        "Improves novel view rendering quality and color fidelity for 3D visual effects assets built with Gaussian Splatting."
+        "JZPS Games has announced Man I Just Wanna Live, a sequel to the atmospheric 2D visual novel Man I Just Wanna Go Home. Built in the distinct MSPaint-noir aesthetic that mimics playing inside a comic book, the game follows Mia, a character who wakes up with a severe hangover and a dead body in her apartment.",
+        "Facing down the dead man's criminal associates while navigating her own family ties to a notorious local crime lord, the player must lie, persuade, and blackmail their way out of trouble. Depending on these choices, the game offers 16 unique endings and is scheduled for release on March 3, 2027."
       ],
       "takeaways": [
-        "Decomposes 3D Gaussian representations into image-space composited layers",
-        "Incorporates zero-centered sigmoid MLP color correction for residual detail",
-        "Enhances reconstruction quality across backbones without extra training iterations"
+        "Continuation of the MSPaint-noir comic book visual style",
+        "Features 16 unique narrative endings based on player choices"
       ],
-      "topics": [
-        "gaussian splatting",
-        "rendering"
+      "topics": [],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "q_1GZGdFzm4"
+        }
       ],
-      "videos": [],
       "source": {
-        "name": "arXiv Graphics",
-        "url": "https://arxiv.org/abs/2612.37777v1"
+        "name": "80 Level",
+        "url": "https://80.lv/articles/man-i-just-wanna-go-home-mspaint-noir-is-getting-a-sequel-with-16-endings/"
       },
-      "date": "2026-12-22",
+      "date": "2026-12-29",
       "auto": true
     },
     {
-      "id": "ab927be03c",
+      "id": "ac186b4453",
       "section": "community",
       "kind": "news",
       "cat": "VFX & CG",
@@ -78,266 +114,221 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Solve Mysteries in a World Inspired by 1950s England in This Heavy Rain-Like Noir Thriller",
-      "blurb": "Indie narrative game Hollow Mire combines 1950s noir storytelling with hand-painted Victorian and Edwardian architectural environments.",
+      "title": "Warhammer Deathmaster Mixes Mark of the Ninja with Hollow Knight",
+      "blurb": "Old Skull Games and Dotemu announce Warhammer Age of Sigmar: Deathmaster, a dark 2D stealth action platformer planned for 2027.",
       "body": [
-        "Set in 1950s England, Hollow Mire follows journalist John Rowe investigating his family's sudden disappearance at a West Country estate. Players must navigate environments by inspecting objects, reading documents, and uncovering clues while managing the protagonist's wartime trauma. The narrative runs parallel to an asylum investigation conducted by a local detective.",
-        "The title utilizes hand-painted environmental graphics based on historical British architecture, paired with an orchestral film noir soundtrack. Player choices directly impact the investigation, leading to eight distinct narrative endings based on decisions made during play."
+        "Warhammer Age of Sigmar: Deathmaster is an upcoming dark 2D stealth-action platformer developed by Old Skull Games and published by Dotemu. Slated for release in 2027, the game puts players in the role of Vihneek, a Skaven assassin belonging to Clan Eshin.",
+        "Drawing stylistic and gameplay comparisons to Mark of the Ninja and Hollow Knight, the title requires players to use heightened senses, navigate corrupt environments, and master brutal stealth mechanics across shifting tunnel networks."
       ],
       "takeaways": [
-        "Features environments styled on historical Victorian and Edwardian architecture",
-        "Includes eight narrative endings determined by player investigation choices",
-        "Combines detailed object-inspection mechanics with an orchestral 1950s score"
+        "2D stealth-action platformer featuring a Skaven assassin protagonist",
+        "Scheduled for 2027 release across PC and major console platforms"
       ],
       "topics": [],
       "videos": [
         {
           "p": "youtube",
-          "id": "9hZKrVh9ic4"
+          "id": "Cxj585pIeRI"
         }
       ],
       "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/solve-mysteries-in-a-world-inspired-by-1950s-england-in-this-heavy-rain-like-noir-thriller/"
+        "url": "https://80.lv/articles/warhammer-deathmaster-mixes-mark-of-the-ninja-with-hollow-knight/"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a174b93082",
+      "section": "community",
+      "kind": "news",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "US launches airstrikes on Cuba",
+      "blurb": "A brief source item reporting unverified news events.",
+      "body": [
+        "The source item contains no text or context regarding its headline."
+      ],
+      "takeaways": [
+        "Empty source data"
+      ],
+      "topics": [],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1"
       },
       "date": "2026-12-28",
       "auto": true
     },
     {
-      "id": "aa9af9ae65",
+      "id": "aa59c6e0de",
       "section": "community",
       "kind": "news",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "Oscar Shortlist Interviews: Directors Paulo Garcia And Natalia Gouvea’s Favorite Shot From ‘18 Months’ (EXCLUSIVE)",
+      "blurb": "Directors Paulo Garcia and Natália Gouvea discuss the technical and emotional design of a complex courtroom shot in their animated short '18 Months'.",
+      "body": [
+        "In an interview for Cartoon Brew's My Favorite Shot series, directors Paulo Garcia and Natália Gouvea discussed their Oscar-shortlisted animated short 18 Months, produced by Brazil's Zombie Studio. The film tells the true story of two men becoming parents after finding a baby in a New York subway station, combining stop-motion puppets, miniature sets, projected 2D animation, and digital facial expressions.",
+        "The directors highlighted a technically ambitious courtroom sequence as their favorite shot. The scene represents the culmination of the couple's 18-month legal and emotional struggle. To convey the overwhelming weight of justice, the team designed an oversized puppet judge to embody the scale and power of the institution over the protagonists' lives.",
+        "Technically, the shot bridges multiple mediums by transitioning background figures from abstract projected shadows into physical presences that surround and watch the couple. A moving camera circles the protagonists while maintaining emotional focus. Combining stop-motion elements, miniatures, projections, lighting changes, and camera movement within a single take presented significant technical coordination challenges."
+      ],
+      "takeaways": [
+        "Combines stop-motion puppets, miniatures, and projected 2D elements",
+        "Uses character scale and physical shadows to symbolize emotional weight",
+        "Integrates multiple distinct animation techniques into a single continuous camera move"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Cartoon Brew",
+        "url": "https://www.cartoonbrew.com/awards/paulo-garcia-natalia-gouvea-favorite-shot-18-months-271202.html"
+      },
+      "date": "2026-12-28",
+      "auto": true
+    },
+    {
+      "id": "ac1a9029dd",
+      "section": "community",
+      "kind": "research",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 2,
+      "featured": false,
+      "depth": "deep",
+      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+      "blurb": "Researchers present an open-source agentic security operations system running on basic SIEM licenses to assist resource-constrained teams.",
+      "body": [
+        "Security teams in resource-constrained regions often face high volumes of SIEM alerts with limited budgets. To address this, researchers developed an open-source agentic security operations system operating on the free tier of the Elastic Stack. The system uses a triage agent to group alerts by host, query an LLM for verdicts, and label routine items for review.",
+        "For malicious or inconclusive hosts, an investigation agent executes read-only queries through typed tools and compiles a case file. When the SIEM lacks answers, a fleet of local security nodes polls the orchestrator via mutual TLS to run a bounded, read-only investigation loop on the host itself before reporting findings back.",
+        "A two-week pilot across academic deployments tested four hosted models, tracking investigation rates and false-positive handoffs. Human analysts maintain complete control via a web assistant under strict SIEM permissions, while containment and reversal tasks require isolated, single-use human approvals that AI agents cannot access.",
+        "Demonstrates robust architectural patterns for safely bounding autonomous AI agents within restricted enterprise infrastructure."
+      ],
+      "takeaways": [
+        "Open-source agentic SOC built on basic SIEM licenses",
+        "Uses tiered triage, investigation agents, and localized security nodes",
+        "Enforces strict human-in-the-loop controls for system remediation"
+      ],
+      "topics": [
+        "open-source",
+        "agents",
+        "agent"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Agents",
+        "url": "https://arxiv.org/abs/2612.45199v1"
+      },
+      "date": "2026-12-28",
+      "auto": true
+    },
+    {
+      "id": "a73e33bba9",
+      "section": "community",
+      "kind": "brief",
+      "cat": "Research",
+      "hue": 258,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+      "blurb": "BlenderWorks introduces a benchmark to evaluate multimodal coding agents on complex, multi-stage 3D engineering tasks inside Blender.",
+      "body": [],
+      "takeaways": [],
+      "topics": [
+        "blender",
+        "animation"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.43824v1"
+      },
+      "date": "2026-12-27",
+      "auto": true
+    },
+    {
+      "id": "a3398d7a53",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Animation No-Shows Biggest Christmas Box Office In A Decade",
+      "blurb": "Animated features accounted for a low market share of the domestic Christmas box office despite an overall strong holiday weekend.",
+      "body": [],
+      "takeaways": [],
+      "topics": [
+        "animation"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Cartoon Brew",
+        "url": "https://www.cartoonbrew.com/box-office-report/animation-christmas-box-office-market-share-decade-low-271195.html"
+      },
+      "date": "2026-12-28",
+      "auto": true
+    },
+    {
+      "id": "a0c5d5efcc",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Explore Endless Procedural World in This Tabletop Roguelike",
+      "blurb": "Candletales utilizes procedural generation to construct seamless, expanding modular ruin environments on a tabletop grid.",
+      "body": [],
+      "takeaways": [],
+      "topics": [],
+      "videos": [],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/explore-endless-procedural-world-in-this-tabletop-roguelike/"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "ae2333778a",
+      "section": "community",
+      "kind": "brief",
       "cat": "Models",
       "hue": 24,
       "art": "wave",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "blurb": "Benchmark tracking indicates open-weight models small enough to run on high-end laptops lag frontier cloud models by approximately 11 months on average.",
-      "body": [
-        "Analysis based on the Epoch Capabilities Index (ECI) shows that open-weight models under 40 billion parameters lag top cloud-hosted frontier models by an average of 11.2 months. Models such as Gemma 4 31B and Qwen 3.8 27B demonstrate capabilities matching leading cloud models from late 2024 and early 2025.",
-        "These parameter sizes allow developer agents and complex reasoning workflows to execute locally on consumer hardware, such as a 48GB MacBook Pro. This enables offline deployment of advanced coding and reasoning pipelines without relying on cloud API endpoints."
-      ],
-      "takeaways": [
-        "Local open models lag cloud frontier capabilities by an average of 11.2 months",
-        "Sub-40B models achieve capabilities comparable to 2024 frontier releases",
-        "Enables local execution of agentic coding workflows on 48GB hardware"
-      ],
+      "title": "The Mind of a DeepSeek Engineer",
+      "blurb": "A year-end essay by DeepSeek kernel developer Liu Shengyu explores AI safety, open-source models, and industry anxieties.",
+      "body": [],
+      "takeaways": [],
       "topics": [],
       "videos": [],
       "source": {
         "name": "Hacker News",
-        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
-      },
-      "date": "2026-12-26",
-      "auto": true
-    },
-    {
-      "id": "aa384f696b",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 2,
-      "featured": false,
-      "depth": "standard",
-      "title": "2026 Gaming Industry Recap: GTA 6, BioWare's Closure & Sony's Digital Shift",
-      "blurb": "The 2026 video game industry saw major structural shifts, highlighted by record launch figures for GTA 6, large acquisitions, and studio closures.",
-      "body": [
-        "Rockstar's Grand Theft Auto 6 recorded the largest launch in entertainment history upon its release, ultimately securing Game of the Year honors. Meanwhile, major corporate restructurings reshaped the industry landscape. Electronic Arts completed a $55 billion acquisition, leading to workforce reductions across studios including BioWare.",
-        "Xbox reorganized its studio network, spinning out several developers as independent entities while integrating others into Bethesda. Additionally, Sony announced plans to discontinue physical disc production for new console titles starting in 2028, sparking wider industry discussions regarding digital media preservation.",
-        "Provides visibility into studio restructurings, platform distribution shifts, and production trends affecting game graphics teams."
-      ],
-      "takeaways": [
-        "Grand Theft Auto 6 set entertainment launch records and earned Game of the Year",
-        "Electronic Arts completed a $55B acquisition accompanied by studio restructuring",
-        "Sony announced the end of physical console disc production starting in 2028"
-      ],
-      "topics": [
-        "launch"
-      ],
-      "videos": [],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/2026-gaming-industry-recap-gta-6-bioware-s-closure-sony-s-digital-shift/"
-      },
-      "date": "2026-12-25",
-      "auto": true
-    },
-    {
-      "id": "ac9ae5b93d",
-      "section": "community",
-      "kind": "news",
-      "cat": "Research",
-      "hue": 258,
-      "art": "wave",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "STAT+: 3 major trends to watch in telehealth",
-      "blurb": "Telehealth regulatory frameworks face updates as federal agencies adjust rules on remote patient monitoring and direct-to-consumer digital health marketing.",
-      "body": [
-        "Virtual care programs are undergoing regulatory shifts under updated federal guidelines. Medicare's 10-year ACCESS pilot is testing low-cost digital care integration to evaluate potential long-term cost reductions, while the FDA's TEMPO initiative offers early access pathways for select integrated digital tools.",
-        "Concurrently, new payment rules from the Centers for Medicare and Medicaid Services restrict third-party remote patient monitoring services. Regulatory enforcement has also tightened, with the FDA issuing warnings over direct-to-consumer medication marketing and the FTC challenging data privacy practices."
-      ],
-      "takeaways": [
-        "Medicare ACCESS pilot evaluates digital health models for chronic care management",
-        "New CMS rules restrict reimbursement pathways for third-party remote monitoring",
-        "Regulatory agencies increase scrutiny on direct-to-consumer telehealth marketing"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "STAT (AI in health)",
-        "url": "https://www.statnews.com/2026/12/28/3-major-telehealth-trends-to-watch-in-2027/?utm_campaign=rss"
+        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
       },
       "date": "2026-12-28",
-      "auto": true
-    },
-    {
-      "id": "ad7ed955c1",
-      "section": "community",
-      "kind": "research",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 1,
-      "featured": false,
-      "depth": "standard",
-      "title": "C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting",
-      "blurb": "C$^3$Splat introduces causal cross-view compression for feed-forward 3D Gaussian Splatting to reduce dataset transmission size.",
-      "body": [
-        "Feed-forward 3D Gaussian Splatting methods typically compress multi-view feature maps independently, leaving spatial redundancy unaddressed across camera views. C$^3$Splat resolves this by introducing a causal cross-view framework that conditions each view's entropy model on previously decoded camera features and depth geometry.",
-        "The framework uses predicted depth to align decoded reference features to target views, adaptively weighting them based on spatial reliability. Tested on the 8-view DL3DV-Benchmark, C$^3$Splat achieved a PSNR BD-rate reduction of -21.26% over CodecSplat, with compression efficiency scaling alongside geometric view overlap.",
-        "Reduces storage and streaming bandwidth requirements for real-time 3D Gaussian Splatting scene representations."
-      ],
-      "takeaways": [
-        "Conditions entropy models on decoded reference views and geometric depth",
-        "Achieves a -21.26% PSNR BD-rate reduction compared to CodecSplat",
-        "Compression efficiency scales directly with overlapping view geometry"
-      ],
-      "topics": [
-        "gaussian splatting"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.41138v1"
-      },
-      "date": "2026-12-24",
-      "auto": true
-    },
-    {
-      "id": "aeb363295c",
-      "section": "community",
-      "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "PhysFauna: World-Grounded 3D Quadruped Motion Across Species",
-      "blurb": "PhysFauna recovers world-space 3D quadruped motion across 23 animal species from monocular video using optimization and Temporal Transformers.",
-      "body": [],
-      "takeaways": [
-        "Extracts 3D motion data across 23 species without requiring species labels",
-        "Combines physics trajectory optimization with a Temporal Transformer framework"
-      ],
-      "topics": [
-        "motion capture",
-        "mocap",
-        "animation",
-        "character"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Graphics",
-        "url": "https://arxiv.org/abs/2612.39975v1"
-      },
-      "date": "2026-12-23",
-      "auto": true
-    },
-    {
-      "id": "ad796101a6",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "blurb": "Japanese dictionary publisher Sanseidō named 'gyurareru'—a term describing workforce displacement by AI—its word of the year for 2026.",
-      "body": [],
-      "takeaways": [
-        "Combines the root sound of 'singularity' with the passive verb suffix",
-        "Reflects social discussions regarding automation and workplace displacement"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://www.nippon.com/en/articles/-/58275"
-      },
-      "date": "2026-12-27",
-      "auto": true
-    },
-    {
-      "id": "a2439b5d51",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "blurb": "Nvidia AI processor production consumed an estimated 6 to 9 percent of global EUV lithography capacity in 2026.",
-      "body": [],
-      "takeaways": [
-        "Nvidia chip manufacturing EUV exposures grew from 0.7 million to 13 million",
-        "High-bandwidth memory production accounts for 60% of the EUV usage increase"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
-      },
-      "date": "2026-12-27",
-      "auto": true
-    },
-    {
-      "id": "ad87fb187b",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "text",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Show HN: Open-source Pixel Art games harness",
-      "blurb": "An open-source pixel art harness connects local AI agents to game code using Model Context Protocol.",
-      "body": [],
-      "takeaways": [
-        "Integrates AI asset generation directly into pixel engine workflows",
-        "Uses remote MCP connections to link developer clients to code bases"
-      ],
-      "topics": [
-        "open-source"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://pixelart.studio/"
-      },
-      "date": "2026-12-25",
       "auto": true
     }
   ]
