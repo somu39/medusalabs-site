@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:30:05+00:00",
+  "updated": "2026-12-30T09:18:01+00:00",
   "generator": "gemini",
   "items": [
     {
@@ -13,14 +13,14 @@
       "featured": true,
       "depth": "short",
       "title": "Blender in 2026: A Year in Review",
-      "blurb": "Blender shares a year-end review summarizing community and software milestones achieved throughout 2026.",
+      "blurb": "Blender has published its 2026 year-in-review post, inviting the community to reflect on achievements made across the open-source platform over the past year.",
       "body": [
-        "The Blender team has published its annual retrospective looking back at the milestones and developments accomplished collectively by the community and developers throughout 2026.",
-        "The review highlights key collaborative efforts, project updates, and technical achievements that shaped the open-source 3D creation suite over the past year."
+        "Blender has released its official 2026 year-in-review overview, providing a retrospective look back at the accomplishments achieved across the project and its user community throughout the past year."
       ],
       "takeaways": [
-        "Summarizes community and software milestones for 2026",
-        "Reflects on collaborative development efforts"
+        "Blender published its annual review overview for 2026",
+        "Highlights collective community and platform achievements",
+        "Reflects ongoing developments in the open-source 3D toolset"
       ],
       "topics": [
         "blender"
@@ -34,220 +34,29 @@
       "auto": true
     },
     {
-      "id": "a7561f3f3a",
-      "section": "community",
-      "kind": "research",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 2,
-      "featured": false,
-      "depth": "deep",
-      "title": "CodeVFX: Programmable Proxies for Controllable and Editable Visual Effects",
-      "blurb": "CodeVFX introduces programmable proxies and an agentic framework to achieve fine-grained, editable visual effects in video generation.",
-      "body": [
-        "Current video generation models struggle with fine-grained control and multi-round editing of visual effects, often requiring repeated sampling. Researchers have introduced CodeVFX, a framework that unifies control and iterative editing using programmable proxies. The core idea is to encode an effect's timing, placement, and appearance into an executable program that guides diffusion rendering while preserving creative decisions across revisions.",
-        "To train the system, the authors built the VFXProxy40K dataset containing roughly 40K temporally aligned pairs, reconstructing executable Three.js scenes from finished VFX shots and pairing rendered RGB proxies with original videos. This data adapts MiniMax-H3 to follow proxy dynamics during detail synthesis. For new shots, a coding agent programs the effect from a first frame and a text instruction.",
-        "The framework uses Inference Harness Evolution, utilizing feedback from development shots to refine the agent's programming guidelines prior to inference. The resulting rendered proxy acts as a visual condition for diffusion rendering and a preview for artists. Users can iteratively refine shots through natural language feedback, modifying specific parts of the underlying program while maintaining earlier requirements.",
-        "Bridges the gap between unpredictable text-to-video generation and the precise, controllable, iterative requirements of professional VFX pipelines."
-      ],
-      "takeaways": [
-        "Uses executable programs to encode VFX timing, placement, and appearance",
-        "Trained on VFXProxy40K, a new dataset of 40K aligned render-video pairs",
-        "Supports iterative shot refinement via natural language and agent program updates"
-      ],
-      "topics": [
-        "visual effects",
-        "vfx",
-        "video generation",
-        "rendering"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.44984v1"
-      },
-      "date": "2026-12-28",
-      "auto": true
-    },
-    {
-      "id": "a090be9e98",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
-      "read": 2,
-      "featured": false,
-      "depth": "short",
-      "title": "Man I Just Wanna Go Home MSPaint-Noir Is Getting a Sequel with 16 Endings",
-      "blurb": "JZPS Games announces Man I Just Wanna Live, a surreal MSPaint-noir sequel featuring 16 distinct endings.",
-      "body": [
-        "JZPS Games has announced Man I Just Wanna Live, a sequel to the atmospheric 2D visual novel Man I Just Wanna Go Home. Built in the distinct MSPaint-noir aesthetic that mimics playing inside a comic book, the game follows Mia, a character who wakes up with a severe hangover and a dead body in her apartment.",
-        "Facing down the dead man's criminal associates while navigating her own family ties to a notorious local crime lord, the player must lie, persuade, and blackmail their way out of trouble. Depending on these choices, the game offers 16 unique endings and is scheduled for release on March 3, 2027."
-      ],
-      "takeaways": [
-        "Continuation of the MSPaint-noir comic book visual style",
-        "Features 16 unique narrative endings based on player choices"
-      ],
-      "topics": [],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "q_1GZGdFzm4"
-        }
-      ],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/man-i-just-wanna-go-home-mspaint-noir-is-getting-a-sequel-with-16-endings/"
-      },
-      "date": "2026-12-29",
-      "auto": true
-    },
-    {
-      "id": "ac186b4453",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Warhammer Deathmaster Mixes Mark of the Ninja with Hollow Knight",
-      "blurb": "Old Skull Games and Dotemu announce Warhammer Age of Sigmar: Deathmaster, a dark 2D stealth action platformer planned for 2027.",
-      "body": [
-        "Warhammer Age of Sigmar: Deathmaster is an upcoming dark 2D stealth-action platformer developed by Old Skull Games and published by Dotemu. Slated for release in 2027, the game puts players in the role of Vihneek, a Skaven assassin belonging to Clan Eshin.",
-        "Drawing stylistic and gameplay comparisons to Mark of the Ninja and Hollow Knight, the title requires players to use heightened senses, navigate corrupt environments, and master brutal stealth mechanics across shifting tunnel networks."
-      ],
-      "takeaways": [
-        "2D stealth-action platformer featuring a Skaven assassin protagonist",
-        "Scheduled for 2027 release across PC and major console platforms"
-      ],
-      "topics": [],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "Cxj585pIeRI"
-        }
-      ],
-      "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/warhammer-deathmaster-mixes-mark-of-the-ninja-with-hollow-knight/"
-      },
-      "date": "2026-12-29",
-      "auto": true
-    },
-    {
-      "id": "a174b93082",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "US launches airstrikes on Cuba",
-      "blurb": "A brief source item reporting unverified news events.",
-      "body": [
-        "The source item contains no text or context regarding its headline."
-      ],
-      "takeaways": [
-        "Empty source data"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "Hacker News",
-        "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1"
-      },
-      "date": "2026-12-28",
-      "auto": true
-    },
-    {
-      "id": "aa59c6e0de",
-      "section": "community",
-      "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "text",
-      "read": 2,
-      "featured": false,
-      "depth": "short",
-      "title": "Oscar Shortlist Interviews: Directors Paulo Garcia And Natalia Gouvea’s Favorite Shot From ‘18 Months’ (EXCLUSIVE)",
-      "blurb": "Directors Paulo Garcia and Natália Gouvea discuss the technical and emotional design of a complex courtroom shot in their animated short '18 Months'.",
-      "body": [
-        "In an interview for Cartoon Brew's My Favorite Shot series, directors Paulo Garcia and Natália Gouvea discussed their Oscar-shortlisted animated short 18 Months, produced by Brazil's Zombie Studio. The film tells the true story of two men becoming parents after finding a baby in a New York subway station, combining stop-motion puppets, miniature sets, projected 2D animation, and digital facial expressions.",
-        "The directors highlighted a technically ambitious courtroom sequence as their favorite shot. The scene represents the culmination of the couple's 18-month legal and emotional struggle. To convey the overwhelming weight of justice, the team designed an oversized puppet judge to embody the scale and power of the institution over the protagonists' lives.",
-        "Technically, the shot bridges multiple mediums by transitioning background figures from abstract projected shadows into physical presences that surround and watch the couple. A moving camera circles the protagonists while maintaining emotional focus. Combining stop-motion elements, miniatures, projections, lighting changes, and camera movement within a single take presented significant technical coordination challenges."
-      ],
-      "takeaways": [
-        "Combines stop-motion puppets, miniatures, and projected 2D elements",
-        "Uses character scale and physical shadows to symbolize emotional weight",
-        "Integrates multiple distinct animation techniques into a single continuous camera move"
-      ],
-      "topics": [
-        "animation"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/awards/paulo-garcia-natalia-gouvea-favorite-shot-18-months-271202.html"
-      },
-      "date": "2026-12-28",
-      "auto": true
-    },
-    {
-      "id": "ac1a9029dd",
-      "section": "community",
-      "kind": "research",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 2,
-      "featured": false,
-      "depth": "deep",
-      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
-      "blurb": "Researchers present an open-source agentic security operations system running on basic SIEM licenses to assist resource-constrained teams.",
-      "body": [
-        "Security teams in resource-constrained regions often face high volumes of SIEM alerts with limited budgets. To address this, researchers developed an open-source agentic security operations system operating on the free tier of the Elastic Stack. The system uses a triage agent to group alerts by host, query an LLM for verdicts, and label routine items for review.",
-        "For malicious or inconclusive hosts, an investigation agent executes read-only queries through typed tools and compiles a case file. When the SIEM lacks answers, a fleet of local security nodes polls the orchestrator via mutual TLS to run a bounded, read-only investigation loop on the host itself before reporting findings back.",
-        "A two-week pilot across academic deployments tested four hosted models, tracking investigation rates and false-positive handoffs. Human analysts maintain complete control via a web assistant under strict SIEM permissions, while containment and reversal tasks require isolated, single-use human approvals that AI agents cannot access.",
-        "Demonstrates robust architectural patterns for safely bounding autonomous AI agents within restricted enterprise infrastructure."
-      ],
-      "takeaways": [
-        "Open-source agentic SOC built on basic SIEM licenses",
-        "Uses tiered triage, investigation agents, and localized security nodes",
-        "Enforces strict human-in-the-loop controls for system remediation"
-      ],
-      "topics": [
-        "open-source",
-        "agents",
-        "agent"
-      ],
-      "videos": [],
-      "source": {
-        "name": "arXiv Agents",
-        "url": "https://arxiv.org/abs/2612.45199v1"
-      },
-      "date": "2026-12-28",
-      "auto": true
-    },
-    {
       "id": "a73e33bba9",
       "section": "community",
-      "kind": "brief",
+      "kind": "research",
       "cat": "Research",
       "hue": 258,
       "art": "matrix",
-      "read": 1,
+      "read": 2,
       "featured": false,
-      "depth": "short",
+      "depth": "deep",
       "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
-      "blurb": "BlenderWorks introduces a benchmark to evaluate multimodal coding agents on complex, multi-stage 3D engineering tasks inside Blender.",
-      "body": [],
-      "takeaways": [],
+      "blurb": "Researchers have introduced BlenderWorks, a benchmark grounded in engineering practice to test whether multimodal AI agents can execute complete 3D workflows in Blender.",
+      "body": [
+        "Multimodal coding agents can generate visually impressive 3D assets, but production workflows demand technical precision that surface-level renders often hide. Camera angles can easily conceal geometry errors, improper kinematics, or unintended modifications to static components. To evaluate true technical capability, researchers introduced BlenderWorks, a benchmark grounded in real-world 3D engineering practice within Blender.",
+        "The benchmark consists of 67 curated tasks derived from measured drawings, technical manuals, and patents. These tasks span three core operational workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise).",
+        "To evaluate open-ended 3D output with geometric precision, BlenderWorks implements a two-stage Bind-then-Probe protocol. The Bind stage maps custom object names and hierarchies to semantic parts, while the Probe stage executes 505 programmatic checks covering 3D geometry, kinematics, baseline preservation, and orthographic form.",
+        "Testing across eight frontier AI models showed that GPT-6.2 Sol led with an 81.4% success score, followed by GPT-6.1 Sol at 79.6% and Kimi K3.1 Pro at 71.5%. However, even top models fully completed fewer than half of the tasks (49.3%), frequently failing on cross-view 3D coherence, rigid-body motion, and non-destructive editing.",
+        "Provides technical directors and tool builders with objective metrics on where AI agents fail in precise 3D asset creation and scene maintenance."
+      ],
+      "takeaways": [
+        "Features 67 technical tasks spanning scene construction, animation, and repair",
+        "Uses 505 programmatic checks to evaluate 3D geometry and kinematics",
+        "Top model GPT-6.2 Sol scored 81.4%, but overall complete task resolution remained under 50%"
+      ],
       "topics": [
         "blender",
         "animation"
@@ -261,6 +70,204 @@
       "auto": true
     },
     {
+      "id": "ad216a0f50",
+      "section": "community",
+      "kind": "news",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Jon Favreau’s Oswald Series Revives a 100-Year-Old Disney Character in Hand-Drawn 2D",
+      "blurb": "Disney has released the trailer for Jon Favreau’s upcoming three-episode Disney+ special bringing Oswald the Lucky Rabbit into a live-action world.",
+      "body": [
+        "Disney has unveiled the first trailer for Jon Favreau’s upcoming three-episode special featuring Oswald the Lucky Rabbit. Premiering February 17, 2027, on Disney+, the series brings the 100-year-old character into a live-action world following an earthquake that releases him after decades in hiding.",
+        "The production preserves Oswald’s original rubber-hose style and monochromatic silhouette against live-action plates. Madrid-based The SPA Studios, known for their work on Klaus, is providing 2D animation for the project, though specific compositing workflows have not been detailed."
+      ],
+      "takeaways": [
+        "Three-episode hybrid series premieres February 17, 2027, on Disney+",
+        "Features hand-drawn 2D animation provided by The SPA Studios",
+        "Integrates classic rubber-hose character design with live-action environments"
+      ],
+      "topics": [
+        "character"
+      ],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "RUEoBAXjhls"
+        },
+        {
+          "p": "youtube",
+          "id": "1f4CZIk6a6c"
+        }
+      ],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/jon-favreau-s-oswald-series-revives-a-100-year-old-disney-character-in-hand-drawn-2d/"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a29fab4f81",
+      "section": "community",
+      "kind": "news",
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "blurb": "Trapman is an open-source honeynet designed to stall autonomous AI attack agents by generating deterministic, endless mazes of fake network services.",
+      "body": [
+        "Developer colombo-77 has released Trapman, an open-source honeynet built to distract autonomous AI attack agents like ARTEX. Operating on Node 20 without external dependencies, Trapman functions as a low-interaction tarpit that contains no real shell or underlying operating system.",
+        "The system simulates the network of a fictional company using a deterministic seed, ensuring consistent responses without storing data. Each fake service leaks minor tokens, addresses, or notes that unlock additional simulated endpoints, continuously wasting an attack agent's processing time and API tokens."
+      ],
+      "takeaways": [
+        "Simulates endless network services without running active shells or real backends",
+        "Uses secret-based generation to produce consistent responses for returning agents",
+        "Consumes AI agent execution time and tokens through dynamic, fake leaks"
+      ],
+      "topics": [
+        "agents"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://github.com/colombo-77/trapman"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a0a64d9598",
+      "section": "community",
+      "kind": "news",
+      "cat": "Models",
+      "hue": 24,
+      "art": "stack",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "60 of our biggest announcements in 2026",
+      "blurb": "Google has published a monthly timeline reviewing 60 major AI model, hardware, and feature announcements released during 2026.",
+      "body": [
+        "Google published a retrospective highlighting 60 significant AI updates delivered throughout 2026. The recap outlines a continuous schedule of model releases, open-source weight distributions, and hardware developments across the calendar year.",
+        "Key technical updates included reasoning models like Gemini 3 Deep Think, creative tools such as Nano Banana 2, Flow, and Lyria 3, alongside open model releases in the Gemma 4 series. Hardware additions featured eighth-generation infrastructure with TPU 8t for training and TPU 8i for inference."
+      ],
+      "takeaways": [
+        "Summarizes 60 AI product and research updates released by Google in 2026",
+        "Highlights creative generation models including Nano Banana 2, Flow, and Lyria 3",
+        "Details eighth-generation hardware updates TPU 8t and TPU 8i"
+      ],
+      "topics": [],
+      "videos": [],
+      "source": {
+        "name": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a5b47fd950",
+      "section": "community",
+      "kind": "news",
+      "cat": "Models",
+      "hue": 24,
+      "art": "stack",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "The latest AI news we announced in December 2026",
+      "blurb": "Google announced several December model releases, including Gemini Helium for efficient execution, Nano Banana 3 for image editing, and Gemini Titanium for security…",
+      "body": [
+        "Google detailed a collection of AI model updates shipped in December 2026. The releases focus on reducing API latency and token output costs while introducing specialized capabilities for media generation and vulnerability discovery.",
+        "Gemini Helium matches top intelligence scores while using over 40% fewer output tokens, cutting internal live coding costs by 20% to 30%. On the creative side, Google launched Nano Banana 3 for targeted object-level image editing and Lyria 4 for timestamped multi-track music production, alongside Gemini Titanium for automated cybersecurity testing."
+      ],
+      "takeaways": [
+        "Gemini Helium matches top benchmarks while reducing output token usage by over 40%",
+        "Nano Banana 3 enables precise, object-level visual editing",
+        "Lyria 4 introduces timestamped multi-track music co-production"
+      ],
+      "topics": [],
+      "videos": [],
+      "source": {
+        "name": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a8ce555ccb",
+      "section": "community",
+      "kind": "research",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 1,
+      "featured": false,
+      "depth": "standard",
+      "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
+      "blurb": "PanoExchange introduces a framework for generating multi-agent perspective videos that maintain spatial consistency using a shared global panoramic state.",
+      "body": [
+        "Maintaining dynamic consistency across multiple camera views in generative video remains difficult. To fix view discrepancies, researchers developed PanoExchange, a framework that models multi-agent visual generation as a joint prediction between perspective streams and an explicit global panoramic state.",
+        "The pipeline projects initial observations into a sparse panorama using depth guidance. During dynamic video synthesis, a dedicated attention mechanism aligns geometry-guided token correspondences, letting perspective views retrieve context from the evolving panorama while adding local camera details.",
+        "Helps resolve camera drift and cross-view conflicts in multi-camera synthetic rendering and generative video workflows."
+      ],
+      "takeaways": [
+        "Maintains multi-camera visual consistency using a shared panoramic state",
+        "Applies geometry-guided attention to synchronize perspective cameras",
+        "Includes the new PanoXAgent dataset containing synchronized perspective and panoramic video"
+      ],
+      "topics": [
+        "video generation"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Vision + Simulation",
+        "url": "https://arxiv.org/abs/2612.47118v1"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
+      "id": "a58f60fcaf",
+      "section": "community",
+      "kind": "brief",
+      "cat": "Research",
+      "hue": 258,
+      "art": "wave",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "blurb": "PixelWorld is a training-free framework where LLMs write Python code to compute scene dynamics and generate raw RGB video frames directly without…",
+      "body": [],
+      "takeaways": [
+        "LLMs write Python code to output RGB frames directly",
+        "Eliminates traditional diffusion models and 3D rendering engines",
+        "Outperforms baseline video diffusion models on physical consistency metrics"
+      ],
+      "topics": [
+        "video generation",
+        "simulation",
+        "rendering",
+        "physics"
+      ],
+      "videos": [],
+      "source": {
+        "name": "arXiv Vision + Simulation",
+        "url": "https://arxiv.org/abs/2612.47147v1"
+      },
+      "date": "2026-12-29",
+      "auto": true
+    },
+    {
       "id": "a3398d7a53",
       "section": "community",
       "kind": "brief",
@@ -271,9 +278,13 @@
       "featured": false,
       "depth": "short",
       "title": "Animation No-Shows Biggest Christmas Box Office In A Decade",
-      "blurb": "Animated features accounted for a low market share of the domestic Christmas box office despite an overall strong holiday weekend.",
+      "blurb": "Animated features recorded their lowest domestic Christmas weekend market share in a decade, taking in just 3.9% of total ticket sales despite record…",
       "body": [],
-      "takeaways": [],
+      "takeaways": [
+        "Animation generated 3.9% of the $275 million domestic Christmas box office",
+        "Holiday animation revenue fell 75% compared to the prior year",
+        "The Angry Birds Movie 3 and Hexed were the primary holiday animated entries"
+      ],
       "topics": [
         "animation"
       ],
@@ -286,49 +297,59 @@
       "auto": true
     },
     {
-      "id": "a0c5d5efcc",
+      "id": "ad67f36dfc",
       "section": "community",
       "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Explore Endless Procedural World in This Tabletop Roguelike",
-      "blurb": "Candletales utilizes procedural generation to construct seamless, expanding modular ruin environments on a tabletop grid.",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "blurb": "Google security teams blocked unauthorized access to a cloud testing environment after an attacker used compromised credentials to exfiltrate code…",
       "body": [],
-      "takeaways": [],
+      "takeaways": [
+        "Attacker exfiltrated code for Gemini 4 Hydrogen and Carbon testing models",
+        "Breach exploited employee credentials in a standalone cloud test environment",
+        "No user, customer, or training data was accessed or altered"
+      ],
       "topics": [],
       "videos": [],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/explore-endless-procedural-world-in-this-tabletop-roguelike/"
+        "name": "Hacker News",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
       },
       "date": "2026-12-29",
       "auto": true
     },
     {
-      "id": "ae2333778a",
+      "id": "a7359074b0",
       "section": "community",
       "kind": "brief",
-      "cat": "Models",
-      "hue": 24,
-      "art": "wave",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "graph",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "The Mind of a DeepSeek Engineer",
-      "blurb": "A year-end essay by DeepSeek kernel developer Liu Shengyu explores AI safety, open-source models, and industry anxieties.",
+      "title": "Nearly 100 New Games Launched on Steam Every Day in 2026",
+      "blurb": "Steam added over 35,800 new game releases in 2026, marking a 69% increase over 2025 and averaging nearly 100 launches per day.",
       "body": [],
-      "takeaways": [],
-      "topics": [],
+      "takeaways": [
+        "Steam releases grew 69% year-over-year to 35,874 games in 2026",
+        "2026 releases accounted for only 10% of total user playtime",
+        "More than 80% of released games failed to build a sustained audience"
+      ],
+      "topics": [
+        "release"
+      ],
       "videos": [],
       "source": {
-        "name": "Hacker News",
-        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+        "name": "80 Level",
+        "url": "https://80.lv/articles/nearly-100-new-games-launched-on-steam-every-day-in-2026/"
       },
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "auto": true
     }
   ]
