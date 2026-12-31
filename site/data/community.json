@@ -1,113 +1,154 @@
 {
-  "updated": "2026-12-30T09:18:01+00:00",
+  "updated": "2026-12-31T09:23:06+00:00",
   "generator": "gemini",
   "items": [
     {
-      "id": "afa2508fab",
+      "id": "ae3de9e0ca",
       "section": "community",
       "kind": "news",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "text",
-      "read": 1,
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
+      "read": 2,
       "featured": true,
       "depth": "short",
-      "title": "Blender in 2026: A Year in Review",
-      "blurb": "Blender has published its 2026 year-in-review post, inviting the community to reflect on achievements made across the open-source platform over the past year.",
+      "title": "Create Custom Hair Partings With Ease In Blender",
+      "blurb": "The Parting Placer Tool by Ebonix is a Blender add-on that lets artists click directly on character head meshes to create custom scalp parting patterns for braided…",
       "body": [
-        "Blender has released its official 2026 year-in-review overview, providing a retrospective look back at the accomplishments achieved across the project and its user community throughout the past year."
+        "Ebonix has released the Parting Placer Tool, a Blender add-on designed to create custom scalp parting patterns for braided, loc, and cornrow hairstyles. The tool allows artists to project partings directly onto a head mesh surface by clicking, following the head's natural shape from crown to sides without deforming the geometry. It works independently of UV coordinates during placement, preventing texture stretching or distortion during creation.",
+        "The tool includes pre-made shape masks such as soft or sharp squares and triangles, while also supporting custom user-loaded masks. To use it, artists require Blender 4.4 or newer along with a head mesh assigned a material and UV map for texture baking. Final partings can be baked into Color, Roughness, and Normal maps for game-ready export. Limitations include an inability to bake partings on mirrored geometry, and exported overlays remain tied to the primary UV layout."
       ],
       "takeaways": [
-        "Blender published its annual review overview for 2026",
-        "Highlights collective community and platform achievements",
-        "Reflects ongoing developments in the open-source 3D toolset"
+        "Projects parting lines directly onto head meshes without UV distortion",
+        "Supports custom and preset shape masks for braids, locs, and cornrows",
+        "Bakes geometry partings to Color, Roughness, and Normal maps for Blender 4.4+"
       ],
       "topics": [
-        "blender"
+        "blender",
+        "hair"
       ],
-      "videos": [],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "jZ5iQ7yxcYM"
+        }
+      ],
       "source": {
-        "name": "Blender",
-        "url": "https://www.blender.org/news/blender-in-2026/"
+        "name": "80 Level",
+        "url": "https://80.lv/articles/create-custom-hair-partings-with-ease-in-blender/"
       },
-      "date": "2026-12-28",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a73e33bba9",
+      "id": "a0877ef5c1",
       "section": "community",
       "kind": "research",
       "cat": "Research",
       "hue": 258,
-      "art": "matrix",
+      "art": "wave",
       "read": 2,
       "featured": false,
-      "depth": "deep",
-      "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
-      "blurb": "Researchers have introduced BlenderWorks, a benchmark grounded in engineering practice to test whether multimodal AI agents can execute complete 3D workflows in Blender.",
+      "depth": "standard",
+      "title": "HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting",
+      "blurb": "HighVisc-GS is a physics-aware 3D Gaussian Splatting framework designed to simulate high-viscosity materials like honey and dough with physical accuracy.",
       "body": [
-        "Multimodal coding agents can generate visually impressive 3D assets, but production workflows demand technical precision that surface-level renders often hide. Camera angles can easily conceal geometry errors, improper kinematics, or unintended modifications to static components. To evaluate true technical capability, researchers introduced BlenderWorks, a benchmark grounded in real-world 3D engineering practice within Blender.",
-        "The benchmark consists of 67 curated tasks derived from measured drawings, technical manuals, and patents. These tasks span three core operational workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise).",
-        "To evaluate open-ended 3D output with geometric precision, BlenderWorks implements a two-stage Bind-then-Probe protocol. The Bind stage maps custom object names and hierarchies to semantic parts, while the Probe stage executes 505 programmatic checks covering 3D geometry, kinematics, baseline preservation, and orthographic form.",
-        "Testing across eight frontier AI models showed that GPT-6.2 Sol led with an 81.4% success score, followed by GPT-6.1 Sol at 79.6% and Kimi K3.1 Pro at 71.5%. However, even top models fully completed fewer than half of the tasks (49.3%), frequently failing on cross-view 3D coherence, rigid-body motion, and non-destructive editing.",
-        "Provides technical directors and tool builders with objective metrics on where AI agents fail in precise 3D asset creation and scene maintenance."
+        "HighVisc-GS is a physics-aware 3D Gaussian Splatting framework designed to simulate high-viscosity materials such as honey and dough. To resolve physical inaccuracies common in static reconstruction conversions, the framework introduces a shared reference configuration that unifies physical simulation with Gaussian visual updates.",
+        "Physical dynamics are calculated using a reference-anchored implicit Material Point Method (MPM) solver, maintaining material connectivity and stability across large deformations. Simultaneously, adaptive Gaussian splitting within the shared reference configuration creates particle-driven rendering primitives, ensuring visual continuity during motion. Quantitative verification confirms strong agreement with analytical references and physical fluid spreading measurements.",
+        "It enables photorealistic and physically accurate simulation of complex viscous liquids like honey and dough in Gaussian splatting workflows."
       ],
       "takeaways": [
-        "Features 67 technical tasks spanning scene construction, animation, and repair",
-        "Uses 505 programmatic checks to evaluate 3D geometry and kinematics",
-        "Top model GPT-6.2 Sol scored 81.4%, but overall complete task resolution remained under 50%"
+        "Unifies implicit MPM solver physics with 3D Gaussian Splatting visual rendering",
+        "Uses a shared reference configuration for stable dynamic deformation",
+        "Validated against real-world material spreading experiments and analytical standards"
       ],
       "topics": [
-        "blender",
-        "animation"
+        "gaussian splatting",
+        "simulation",
+        "physics"
       ],
       "videos": [],
       "source": {
         "name": "arXiv Graphics",
-        "url": "https://arxiv.org/abs/2612.43824v1"
+        "url": "https://arxiv.org/abs/2612.47900v1"
       },
-      "date": "2026-12-27",
+      "date": "2026-12-30",
       "auto": true
     },
     {
-      "id": "ad216a0f50",
+      "id": "a19ac02c9a",
+      "section": "community",
+      "kind": "news",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "text",
+      "read": 2,
+      "featured": false,
+      "depth": "standard",
+      "title": "Tim Sweeney Says Game Developers Have \"A Few Months\" to Adapt to AI, Not Years",
+      "blurb": "Epic Games CEO Tim Sweeney stated developers must quickly adapt to AI, while confirming Unreal Engine 6 plans to replace Blueprints with Verse and Scene Graph.",
+      "body": [
+        "Epic Games CEO Tim Sweeney stated that game developers have a few months rather than years to integrate AI into their development workflows. Epic plans to incorporate AI deeply into Unreal Engine 6, which reportedly leaves out Blueprints and the Actor Gameplay Framework in favor of Verse and Scene Graph. Epic intends for AI conversion tools to assist developers in migrating existing Unreal Engine 5 projects to the new architecture.",
+        "To test this conversion process internally, Epic used AI tools to convert over 20,000 Fortnite Blueprints into approximately three million lines of Verse code for a working prototype. Broader AI tooling is already appearing in Unreal Engine 5.9 through the experimental Unreal MCP, which enables AI agents to interact with editor tools for material edits and scene profiling. Early Access for Unreal Engine 6 is targeted for late 2027.",
+        "Engine architecture changes in UE6 will require technical artists and developers to adapt from visual scripting to AI-assisted Verse workflows."
+      ],
+      "takeaways": [
+        "Epic Games plans to omit Blueprints in Unreal Engine 6 in favor of Verse and Scene Graph",
+        "AI translation tools were used internally to port 20,000 Fortnite Blueprints to Verse",
+        "Unreal Engine 5.9 introduces experimental MCP agent tooling for direct editor tasks"
+      ],
+      "topics": [
+        "unreal"
+      ],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "9ikOoOzAhPE"
+        }
+      ],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/"
+      },
+      "date": "2026-12-30",
+      "auto": true
+    },
+    {
+      "id": "a9e7766d87",
       "section": "community",
       "kind": "news",
       "cat": "VFX & CG",
       "hue": 342,
-      "art": "text",
+      "art": "graph",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Jon Favreau’s Oswald Series Revives a 100-Year-Old Disney Character in Hand-Drawn 2D",
-      "blurb": "Disney has released the trailer for Jon Favreau’s upcoming three-episode Disney+ special bringing Oswald the Lucky Rabbit into a live-action world.",
+      "title": "Oscar Shortlist Interviews: Director Alice Guimarães’ Favorite Shot From ‘Because Today Is Saturday’ (EXCLUSIVE)",
+      "blurb": "Director Alice Guimarães discussed the visual staging and animation techniques behind her Oscar-shortlisted hand-drawn animated short, 'Because Today Is Saturday'.",
       "body": [
-        "Disney has unveiled the first trailer for Jon Favreau’s upcoming three-episode special featuring Oswald the Lucky Rabbit. Premiering February 17, 2027, on Disney+, the series brings the 100-year-old character into a live-action world following an earthquake that releases him after decades in hiding.",
-        "The production preserves Oswald’s original rubber-hose style and monochromatic silhouette against live-action plates. Madrid-based The SPA Studios, known for their work on Klaus, is providing 2D animation for the project, though specific compositing workflows have not been detailed."
+        "Director Alice Guimarães discussed her favorite shot from her Oscar-shortlisted hand-drawn animated short, 'Because Today Is Saturday'. The selected shot features an almost static view of a hallway following an emotional outburst by the main character, relying heavily on off-screen action and audio to drive the narrative.",
+        "Animated by Ronni Shalev and Ambre Gaultier, the sequence captures character emotion through subtle physical cues, such as a character deflating against the wall or cautiously moving across the space to collect takeout. Guimarães highlighted how static staging and unseen activity can build tension while allowing audiences room to process narrative beats."
       ],
       "takeaways": [
-        "Three-episode hybrid series premieres February 17, 2027, on Disney+",
-        "Features hand-drawn 2D animation provided by The SPA Studios",
-        "Integrates classic rubber-hose character design with live-action environments"
+        "Uses static framing and off-screen audio to generate emotional narrative tension",
+        "Features subtle hand-drawn character animation focused on emotional deflation",
+        "Demonstrates off-screen pacing techniques in short-form 2D visual storytelling"
       ],
       "topics": [
+        "animation",
         "character"
       ],
       "videos": [
         {
           "p": "youtube",
-          "id": "RUEoBAXjhls"
-        },
-        {
-          "p": "youtube",
-          "id": "1f4CZIk6a6c"
+          "id": "TiLwIl1X3vs"
         }
       ],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/jon-favreau-s-oswald-series-revives-a-100-year-old-disney-character-in-hand-drawn-2d/"
+        "name": "Cartoon Brew",
+        "url": "https://www.cartoonbrew.com/awards/alice-guimaraes-favorite-shot-because-today-is-saturday-exclusive-271289.html"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "auto": true
     },
     {
@@ -121,15 +162,15 @@
       "featured": false,
       "depth": "short",
       "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "blurb": "Trapman is an open-source honeynet designed to stall autonomous AI attack agents by generating deterministic, endless mazes of fake network services.",
+      "blurb": "Trapman is an open-source, low-interaction honeypot designed to stall AI attack agents by serving an endless, deterministic web of fake credentials and endpoints.",
       "body": [
-        "Developer colombo-77 has released Trapman, an open-source honeynet built to distract autonomous AI attack agents like ARTEX. Operating on Node 20 without external dependencies, Trapman functions as a low-interaction tarpit that contains no real shell or underlying operating system.",
-        "The system simulates the network of a fictional company using a deterministic seed, ensuring consistent responses without storing data. Each fake service leaks minor tokens, addresses, or notes that unlock additional simulated endpoints, continuously wasting an attack agent's processing time and API tokens."
+        "Trapman is an open-source, low-interaction honeypot designed to entrap and delay AI security attack agents like ARTEX. Operating as a tarpit without a real shell or backend system, the tool continuously consumes an agent's processing time and API tokens by serving endless, plausible network paths.",
+        "The environment simulates a fictitious freight company network where every service leaks minor credentials, tokens, or handover notes that lead to additional fake services. Responses, hosts, and tokens are computed deterministically using a single secret key rather than saved database records, requiring only Node 20 or newer to run."
       ],
       "takeaways": [
-        "Simulates endless network services without running active shells or real backends",
-        "Uses secret-based generation to produce consistent responses for returning agents",
-        "Consumes AI agent execution time and tokens through dynamic, fake leaks"
+        "Acts as a deterministic tarpit honeypot specifically targeting AI attack agents",
+        "Continuously generates fake service paths and tokens to waste LLM resources",
+        "Runs locally on Node 20 with zero external database dependencies"
       ],
       "topics": [
         "agents"
@@ -153,15 +194,15 @@
       "featured": false,
       "depth": "short",
       "title": "60 of our biggest announcements in 2026",
-      "blurb": "Google has published a monthly timeline reviewing 60 major AI model, hardware, and feature announcements released during 2026.",
+      "blurb": "Google published a year-end retrospective highlighting 60 major announcements from 2026 across Gemini models, Gemma open weights, and hardware developments.",
       "body": [
-        "Google published a retrospective highlighting 60 significant AI updates delivered throughout 2026. The recap outlines a continuous schedule of model releases, open-source weight distributions, and hardware developments across the calendar year.",
-        "Key technical updates included reasoning models like Gemini 3 Deep Think, creative tools such as Nano Banana 2, Flow, and Lyria 3, alongside open model releases in the Gemma 4 series. Hardware additions featured eighth-generation infrastructure with TPU 8t for training and TPU 8i for inference."
+        "Google released a retrospective covering 60 product and AI announcements made throughout 2026. The recap highlighted new core model releases, including Gemini 3.1 Pro, Gemini 3 Deep Think, Gemini Omni, and the end-of-year Titanium and Helium models, alongside open-weights updates like Gemma 4.",
+        "Hardware and media tooling milestones were also featured, such as the TPU 8t and TPU 8i processors, the Googlebook laptop, and generative media tools including Nano Banana 2, Flow, and Lyria 3. The company also integrated Gemini features across Search, Docs, Maps, and Android throughout the year."
       ],
       "takeaways": [
-        "Summarizes 60 AI product and research updates released by Google in 2026",
-        "Highlights creative generation models including Nano Banana 2, Flow, and Lyria 3",
-        "Details eighth-generation hardware updates TPU 8t and TPU 8i"
+        "Summarizes Google's 2026 releases across Gemini models, Gemma 4, and TPUs",
+        "Highlights creative AI tools including Flow, Lyria 3, and Nano Banana 2",
+        "Tracks model expansion across enterprise, open-source, and on-device hardware"
       ],
       "topics": [],
       "videos": [],
@@ -173,102 +214,130 @@
       "auto": true
     },
     {
-      "id": "a5b47fd950",
-      "section": "community",
-      "kind": "news",
-      "cat": "Models",
-      "hue": 24,
-      "art": "stack",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "The latest AI news we announced in December 2026",
-      "blurb": "Google announced several December model releases, including Gemini Helium for efficient execution, Nano Banana 3 for image editing, and Gemini Titanium for security…",
-      "body": [
-        "Google detailed a collection of AI model updates shipped in December 2026. The releases focus on reducing API latency and token output costs while introducing specialized capabilities for media generation and vulnerability discovery.",
-        "Gemini Helium matches top intelligence scores while using over 40% fewer output tokens, cutting internal live coding costs by 20% to 30%. On the creative side, Google launched Nano Banana 3 for targeted object-level image editing and Lyria 4 for timestamped multi-track music production, alongside Gemini Titanium for automated cybersecurity testing."
-      ],
-      "takeaways": [
-        "Gemini Helium matches top benchmarks while reducing output token usage by over 40%",
-        "Nano Banana 3 enables precise, object-level visual editing",
-        "Lyria 4 introduces timestamped multi-track music co-production"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "Google AI",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
-      },
-      "date": "2026-12-29",
-      "auto": true
-    },
-    {
-      "id": "a8ce555ccb",
+      "id": "a2688f4fd5",
       "section": "community",
       "kind": "research",
       "cat": "Research",
       "hue": 258,
-      "art": "wave",
-      "read": 1,
+      "art": "matrix",
+      "read": 2,
       "featured": false,
       "depth": "standard",
-      "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
-      "blurb": "PanoExchange introduces a framework for generating multi-agent perspective videos that maintain spatial consistency using a shared global panoramic state.",
+      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+      "blurb": "A research study examines latent hidden states in multi-agent LLMs, finding that shared peer context significantly aligns internal representations across models.",
       "body": [
-        "Maintaining dynamic consistency across multiple camera views in generative video remains difficult. To fix view discrepancies, researchers developed PanoExchange, a framework that models multi-agent visual generation as a joint prediction between perspective streams and an explicit global panoramic state.",
-        "The pipeline projects initial observations into a sparse panorama using depth guidance. During dynamic video synthesis, a dedicated attention mechanism aligns geometry-guided token correspondences, letting perspective views retrieve context from the evolving panorama while adding local camera details.",
-        "Helps resolve camera drift and cross-view conflicts in multi-camera synthetic rendering and generative video workflows."
+        "A research paper investigates how multi-agent LLM representations align during collaboration when processing shared versus individual context. Examining three identical models on the GSM8K and MATH benchmarks, researchers evaluated final-layer, last-token hidden states after agents were exposed to their own prior answers or shared peer responses.",
+        "The findings show that sharing peer answers substantially reduces state variance outside a shared linear subspace, drawing agent representations closer regardless of context length or whether answers already agree. Additionally, the study demonstrated that sparse-dictionary features labeled as 'private' often fail to track agent-specific information consistently, warning against using absolute thresholds to identify private features.",
+        "Understanding how LLM hidden states align helps developers build more efficient multi-agent systems and latent communication protocols."
       ],
       "takeaways": [
-        "Maintains multi-camera visual consistency using a shared panoramic state",
-        "Applies geometry-guided attention to synchronize perspective cameras",
-        "Includes the new PanoXAgent dataset containing synchronized perspective and panoramic video"
+        "Sharing peer context significantly reduces internal state variance among multi-agent LLMs",
+        "State alignment occurs even when final answers are already consistent",
+        "Sparse-dictionary 'private' feature labels do not reliably indicate agent-specific data"
       ],
       "topics": [
-        "video generation"
+        "agents",
+        "agent",
+        "model"
       ],
       "videos": [],
       "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.47118v1"
+        "name": "arXiv Agents",
+        "url": "https://arxiv.org/abs/2612.49102v1"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "auto": true
     },
     {
-      "id": "a58f60fcaf",
+      "id": "a73e33bba9",
       "section": "community",
       "kind": "brief",
       "cat": "Research",
       "hue": 258,
-      "art": "wave",
+      "art": "matrix",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
-      "blurb": "PixelWorld is a training-free framework where LLMs write Python code to compute scene dynamics and generate raw RGB video frames directly without…",
+      "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+      "blurb": "BlenderWorks introduces a 67-task benchmark evaluating whether multimodal coding agents can handle production 3D tasks in Blender across modeling…",
       "body": [],
       "takeaways": [
-        "LLMs write Python code to output RGB frames directly",
-        "Eliminates traditional diffusion models and 3D rendering engines",
-        "Outperforms baseline video diffusion models on physical consistency metrics"
+        "Presents a 67-task benchmark for Blender 3D production workflows",
+        "Uses a Bind-then-Probe evaluation system with 505 executable geometric and kinematic checks",
+        "Top frontier models solved under half of complex 3D tasks completely"
       ],
       "topics": [
-        "video generation",
-        "simulation",
-        "rendering",
-        "physics"
+        "blender",
+        "animation"
       ],
       "videos": [],
       "source": {
-        "name": "arXiv Vision + Simulation",
-        "url": "https://arxiv.org/abs/2612.47147v1"
+        "name": "arXiv Graphics",
+        "url": "https://arxiv.org/abs/2612.43824v1"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-27",
       "auto": true
     },
     {
-      "id": "a3398d7a53",
+      "id": "aad8759253",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Building the World of CHAOSGOD, a Dark Fantasy Short Film",
+      "blurb": "Writer and director Elliott Gonzo breaks down the short film CHAOSGOD, detailing its combination of physical sets, Unreal Engine environments, and…",
+      "body": [],
+      "takeaways": [
+        "Combines physical set construction with Unreal Engine virtual environments",
+        "Focuses on lighting techniques for dark fantasy narrative filmmaking"
+      ],
+      "topics": [
+        "vfx",
+        "unreal",
+        "film"
+      ],
+      "videos": [],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/building-the-world-of-chaosgod-a-dark-fantasy-short-film/"
+      },
+      "date": "2026-12-30",
+      "auto": true
+    },
+    {
+      "id": "ad6426c53d",
+      "section": "community",
+      "kind": "brief",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "matrix",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "2D Soulslike Series Salt And Sanctuary Returns With Third Game",
+      "blurb": "Ska Studios has announced Salt and Sacrilege, the third entry in its 2D Soulslike action-RPG series featuring interconnected open-world exploration…",
+      "body": [],
+      "takeaways": [
+        "Features parry-focused combat and four unique schools of magic",
+        "Offers seamless online and local co-op across an interconnected open world"
+      ],
+      "topics": [
+        "character"
+      ],
+      "videos": [],
+      "source": {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/2d-soulslike-series-salt-and-sanctuary-returns-with-third-game/"
+      },
+      "date": "2026-12-30",
+      "auto": true
+    },
+    {
+      "id": "a96b42833d",
       "section": "community",
       "kind": "brief",
       "cat": "VFX & CG",
@@ -277,79 +346,20 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Animation No-Shows Biggest Christmas Box Office In A Decade",
-      "blurb": "Animated features recorded their lowest domestic Christmas weekend market share in a decade, taking in just 3.9% of total ticket sales despite record…",
+      "title": "Explore a Mysterious World & Solve Puzzles in This Animal Well-Like 2D Adventure",
+      "blurb": "Gentle Giant announced MONOMOON, a non-linear atmospheric Metroidvania centered on moonlight-guided puzzle solving in a tiny open world.",
       "body": [],
       "takeaways": [
-        "Animation generated 3.9% of the $275 million domestic Christmas box office",
-        "Holiday animation revenue fell 75% compared to the prior year",
-        "The Angry Birds Movie 3 and Hexed were the primary holiday animated entries"
-      ],
-      "topics": [
-        "animation"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/box-office-report/animation-christmas-box-office-market-share-decade-low-271195.html"
-      },
-      "date": "2026-12-28",
-      "auto": true
-    },
-    {
-      "id": "ad67f36dfc",
-      "section": "community",
-      "kind": "brief",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "stack",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Unauthorized exfiltration from a testing environment",
-      "blurb": "Google security teams blocked unauthorized access to a cloud testing environment after an attacker used compromised credentials to exfiltrate code…",
-      "body": [],
-      "takeaways": [
-        "Attacker exfiltrated code for Gemini 4 Hydrogen and Carbon testing models",
-        "Breach exploited employee credentials in a standalone cloud test environment",
-        "No user, customer, or training data was accessed or altered"
+        "Integrates moonlight mechanics into environmental 2D puzzle solving",
+        "Emphasizes non-linear, clue-driven open-world exploration"
       ],
       "topics": [],
       "videos": [],
       "source": {
-        "name": "Hacker News",
-        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
-      },
-      "date": "2026-12-29",
-      "auto": true
-    },
-    {
-      "id": "a7359074b0",
-      "section": "community",
-      "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "Nearly 100 New Games Launched on Steam Every Day in 2026",
-      "blurb": "Steam added over 35,800 new game releases in 2026, marking a 69% increase over 2025 and averaging nearly 100 launches per day.",
-      "body": [],
-      "takeaways": [
-        "Steam releases grew 69% year-over-year to 35,874 games in 2026",
-        "2026 releases accounted for only 10% of total user playtime",
-        "More than 80% of released games failed to build a sustained audience"
-      ],
-      "topics": [
-        "release"
-      ],
-      "videos": [],
-      "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/nearly-100-new-games-launched-on-steam-every-day-in-2026/"
+        "url": "https://80.lv/articles/explore-a-mysterious-world-solve-puzzles-in-this-animal-well-like-2d-adventure/"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-31",
       "auto": true
     }
   ]
