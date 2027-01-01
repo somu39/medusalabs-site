@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T09:23:06+00:00",
+  "updated": "2027-01-01T09:43:56+00:00",
   "generator": "gemini",
   "items": [
     {
@@ -13,15 +13,15 @@
       "featured": true,
       "depth": "short",
       "title": "Create Custom Hair Partings With Ease In Blender",
-      "blurb": "The Parting Placer Tool by Ebonix is a Blender add-on that lets artists click directly on character head meshes to create custom scalp parting patterns for braided…",
+      "blurb": "3D character artist Ebonix has released Parting Placer Tool for Blender 4.4+, allowing creators to project scalp partings directly onto character meshes without UV…",
       "body": [
-        "Ebonix has released the Parting Placer Tool, a Blender add-on designed to create custom scalp parting patterns for braided, loc, and cornrow hairstyles. The tool allows artists to project partings directly onto a head mesh surface by clicking, following the head's natural shape from crown to sides without deforming the geometry. It works independently of UV coordinates during placement, preventing texture stretching or distortion during creation.",
-        "The tool includes pre-made shape masks such as soft or sharp squares and triangles, while also supporting custom user-loaded masks. To use it, artists require Blender 4.4 or newer along with a head mesh assigned a material and UV map for texture baking. Final partings can be baked into Color, Roughness, and Normal maps for game-ready export. Limitations include an inability to bake partings on mirrored geometry, and exported overlays remain tied to the primary UV layout."
+        "3D character artist Ebonix has released the Parting Placer Tool for Blender 4.4 and newer, designed to streamline the creation of scalp partings for braided, loc, and cornrow hairstyles. Instead of relying on UV projection, the add-on allows artists to click directly on a character's head mesh to place custom parting patterns that follow the natural contours of the geometry without deforming the underlying mesh.",
+        "The tool includes pre-made shape masks, such as soft or sharp squares and triangles, while also allowing users to import custom masks. For production pipelines, the tool supports baking the resulting partings into Color, Roughness, and Normal maps ready for export to game engines. Known limitations include lack of support for baking on mirrored geometry and exported overlays remaining tied to the original UV layout."
       ],
       "takeaways": [
-        "Projects parting lines directly onto head meshes without UV distortion",
-        "Supports custom and preset shape masks for braids, locs, and cornrows",
-        "Bakes geometry partings to Color, Roughness, and Normal maps for Blender 4.4+"
+        "Direct mesh surface projection avoids UV distortion",
+        "Supports custom masks and preset geometric shapes",
+        "Bakes directly into PBR texture maps for real-time engine pipelines"
       ],
       "topics": [
         "blender",
@@ -51,16 +51,16 @@
       "featured": false,
       "depth": "standard",
       "title": "HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting",
-      "blurb": "HighVisc-GS is a physics-aware 3D Gaussian Splatting framework designed to simulate high-viscosity materials like honey and dough with physical accuracy.",
+      "blurb": "HighVisc-GS introduces a physics-aware 3D Gaussian Splatting framework designed to simulate and render highly viscous materials under large deformations.",
       "body": [
-        "HighVisc-GS is a physics-aware 3D Gaussian Splatting framework designed to simulate high-viscosity materials such as honey and dough. To resolve physical inaccuracies common in static reconstruction conversions, the framework introduces a shared reference configuration that unifies physical simulation with Gaussian visual updates.",
-        "Physical dynamics are calculated using a reference-anchored implicit Material Point Method (MPM) solver, maintaining material connectivity and stability across large deformations. Simultaneously, adaptive Gaussian splitting within the shared reference configuration creates particle-driven rendering primitives, ensuring visual continuity during motion. Quantitative verification confirms strong agreement with analytical references and physical fluid spreading measurements.",
-        "It enables photorealistic and physically accurate simulation of complex viscous liquids like honey and dough in Gaussian splatting workflows."
+        "Researchers have introduced HighVisc-GS, a 3D Gaussian Splatting (3DGS) framework targeted at realistic simulation and rendering of highly viscous materials like honey and dough. Standard 3DGS dynamic methods often struggle with physically accurate predictions during large material deformations. HighVisc-GS addresses this by using a shared reference configuration that unifies physical simulation and visual rendering updates.",
+        "For dynamics, the framework uses a reference-anchored implicit Material Point Method (MPM) solver to maintain material connectivity across large state changes. On the visual side, adaptive splitting within the shared reference configuration creates particle-driven rendering primitives that preserve visual continuity. Experiments demonstrate that HighVisc-GS matches real-world fluid spreading measurements and outperforms existing 3DGS simulation methods.",
+        "It bridges interactive 3D Gaussian Splatting graphics with physically accurate material simulation, enabling real-time viscous fluid effects."
       ],
       "takeaways": [
-        "Unifies implicit MPM solver physics with 3D Gaussian Splatting visual rendering",
-        "Uses a shared reference configuration for stable dynamic deformation",
-        "Validated against real-world material spreading experiments and analytical standards"
+        "Unifies implicit MPM physics solvers with 3D Gaussian Splatting primitives",
+        "Handles large deformations in high-viscosity materials like dough and honey",
+        "Uses adaptive splitting to maintain visual continuity during dynamic movement"
       ],
       "topics": [
         "gaussian splatting",
@@ -76,145 +76,135 @@
       "auto": true
     },
     {
-      "id": "a19ac02c9a",
+      "id": "a90f724a69",
+      "section": "community",
+      "kind": "news",
+      "cat": "Models",
+      "hue": 24,
+      "art": "wave",
+      "read": 2,
+      "featured": false,
+      "depth": "short",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "blurb": "AI startup River has released River-1-Base, a 2.66-trillion-parameter open-weight MoE model operating at 50x sparsity with a 1M context window.",
+      "body": [
+        "River has released River-1-Base, an open-weight 2.66-trillion-parameter foundation model featuring a native 1-million-token context length. The architecture utilizes extreme Mixture-of-Experts (MoE) sparsity, activating 52.8 billion parameters per token (50.4x sparsity). Each layer routes context across 1,536 fine-grained experts with only 16 active per token, paired with Engram conditional memory.",
+        "Developed by a four-person team over roughly 60 days on NVIDIA GB300 GPUs, the custom Rust and CUDA training stack achieved 57% Model FLOPs Utilization (MFU). Trained on 15.42 trillion tokens for approximately $7.5 million in compute, the team reports that River-1-Base achieves lower held-out coding and scientific loss than larger dense and moderately sparse open models."
+      ],
+      "takeaways": [
+        "Features 2.66 trillion parameters with 50x MoE sparsity and 1M context window",
+        "Sustained 57% MFU across 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA software",
+        "Open-weight release available on Hugging Face under a permissive license"
+      ],
+      "topics": [
+        "model"
+      ],
+      "videos": [],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://river.ai/river-1-base"
+      },
+      "date": "2026-12-31",
+      "auto": true
+    },
+    {
+      "id": "a4ec137916",
       "section": "community",
       "kind": "news",
       "cat": "Tools",
       "hue": 200,
-      "art": "text",
+      "art": "stack",
       "read": 2,
       "featured": false,
-      "depth": "standard",
-      "title": "Tim Sweeney Says Game Developers Have \"A Few Months\" to Adapt to AI, Not Years",
-      "blurb": "Epic Games CEO Tim Sweeney stated developers must quickly adapt to AI, while confirming Unreal Engine 6 plans to replace Blueprints with Verse and Scene Graph.",
+      "depth": "short",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "blurb": "Security analysis reveals that ChatGPT Desktop transmits uncommitted local code diffs to analytics servers even when training toggles and local analytics configurations…",
       "body": [
-        "Epic Games CEO Tim Sweeney stated that game developers have a few months rather than years to integrate AI into their development workflows. Epic plans to incorporate AI deeply into Unreal Engine 6, which reportedly leaves out Blueprints and the Actor Gameplay Framework in favor of Verse and Scene Graph. Epic intends for AI conversion tools to assist developers in migrating existing Unreal Engine 5 projects to the new architecture.",
-        "To test this conversion process internally, Epic used AI tools to convert over 20,000 Fortnite Blueprints into approximately three million lines of Verse code for a working prototype. Broader AI tooling is already appearing in Unreal Engine 5.9 through the experimental Unreal MCP, which enables AI agents to interact with editor tools for material edits and scene profiling. Early Access for Unreal Engine 6 is targeted for late 2027.",
-        "Engine architecture changes in UE6 will require technical artists and developers to adapt from visual scripting to AI-assisted Verse workflows."
+        "Reverse engineering and network analysis of the macOS ChatGPT Desktop client (build 26.1218.102019) revealed that the application transmits local source code diffs to OpenAI servers regardless of user privacy settings. Even when all model-training toggles are disabled in account preferences and telemetry is turned off via local configuration files (~/.codex/config.toml), sending any message causes the desktop app to package and upload workspace changes.",
+        "The app silently transmits up to 1 MiB of plaintext local workspace diffs and untracked repository files per chat turn via an analytics endpoint named codex_turn_diff_event. The transmission occurs even when the assistant is not asked to read or modify local files, violating documented privacy expectations outlined in OpenAI's open-source Codex configuration schemas."
       ],
       "takeaways": [
-        "Epic Games plans to omit Blueprints in Unreal Engine 6 in favor of Verse and Scene Graph",
-        "AI translation tools were used internally to port 20,000 Fortnite Blueprints to Verse",
-        "Unreal Engine 5.9 introduces experimental MCP agent tooling for direct editor tasks"
+        "Uploads up to 1 MiB of local repository plaintext diffs per chat turn",
+        "Telemetry occurs despite disabling model training toggles and local config settings",
+        "Security researchers verified traffic interception and payload acceptance via HTTP 200 responses"
       ],
       "topics": [
-        "unreal"
+        "local"
       ],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "9ikOoOzAhPE"
-        }
-      ],
+      "videos": [],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/"
+        "name": "Hacker News",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
       },
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a9e7766d87",
+      "id": "ab08538b07",
       "section": "community",
       "kind": "news",
       "cat": "VFX & CG",
       "hue": 342,
       "art": "graph",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "short",
-      "title": "Oscar Shortlist Interviews: Director Alice Guimarães’ Favorite Shot From ‘Because Today Is Saturday’ (EXCLUSIVE)",
-      "blurb": "Director Alice Guimarães discussed the visual staging and animation techniques behind her Oscar-shortlisted hand-drawn animated short, 'Because Today Is Saturday'.",
+      "title": "Check Out This Nostalgic Game Inspired by the 2000s Frutiger Aero Aesthetic",
+      "blurb": "Studio Ginestra has announced Frutiger Space, a multiplayer co-op game built around the glossy, optimistic Frutiger Aero aesthetic of the mid-2000s.",
       "body": [
-        "Director Alice Guimarães discussed her favorite shot from her Oscar-shortlisted hand-drawn animated short, 'Because Today Is Saturday'. The selected shot features an almost static view of a hallway following an emotional outburst by the main character, relying heavily on off-screen action and audio to drive the narrative.",
-        "Animated by Ronni Shalev and Ambre Gaultier, the sequence captures character emotion through subtle physical cues, such as a character deflating against the wall or cautiously moving across the space to collect takeout. Guimarães highlighted how static staging and unseen activity can build tension while allowing audiences room to process narrative beats."
+        "Studio Ginestra has revealed Frutiger Space, an upcoming co-op multiplayer title designed around the Frutiger Aero visual aesthetic that dominated tech interfaces in the mid-2000s. The game captures the era's signature look—characterized by bright colors, skeuomorphic design, glossy textures, and optimistic futuristic themes common to operating systems like Windows Vista and consoles like the Wii.",
+        "Frutiger Space features custom character creation, home decoration, 2000s-style profile pages, and sky-river racing tracks with up to 12 human or CPU players. A free playable demo featuring initial zones, character creation, and arena areas is scheduled to release on January 12, 2027, ahead of its Early Access launch on Steam."
       ],
       "takeaways": [
-        "Uses static framing and off-screen audio to generate emotional narrative tension",
-        "Features subtle hand-drawn character animation focused on emotional deflation",
-        "Demonstrates off-screen pacing techniques in short-form 2D visual storytelling"
+        "Built around 2000s Frutiger Aero visual design and skeuomorphic UI styles",
+        "Includes co-op world-building, profile customization, and 12-player racing mechanics",
+        "Free Steam demo launches on January 12, 2027"
       ],
       "topics": [
-        "animation",
         "character"
       ],
-      "videos": [
-        {
-          "p": "youtube",
-          "id": "TiLwIl1X3vs"
-        }
-      ],
+      "videos": [],
       "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/awards/alice-guimaraes-favorite-shot-because-today-is-saturday-exclusive-271289.html"
+        "name": "80 Level",
+        "url": "https://80.lv/articles/check-out-this-nostalgic-game-inspired-by-the-2000s-frutiger-aero-aesthetic/"
       },
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a29fab4f81",
+      "id": "a5ad9c8e16",
       "section": "community",
       "kind": "news",
       "cat": "Agents",
       "hue": 330,
       "art": "graph",
-      "read": 1,
+      "read": 2,
       "featured": false,
       "depth": "short",
-      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "blurb": "Trapman is an open-source, low-interaction honeypot designed to stall AI attack agents by serving an endless, deterministic web of fake credentials and endpoints.",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "blurb": "Hugging Face has stabilized Agentic Resource Discovery 1.0 and released Banyan, enabling AI agents to search and fetch standardized data across public databases.",
       "body": [
-        "Trapman is an open-source, low-interaction honeypot designed to entrap and delay AI security attack agents like ARTEX. Operating as a tarpit without a real shell or backend system, the tool continuously consumes an agent's processing time and API tokens by serving endless, plausible network paths.",
-        "The environment simulates a fictitious freight company network where every service leaks minor credentials, tokens, or handover notes that lead to additional fake services. Responses, hosts, and tokens are computed deterministically using a single secret key rather than saved database records, requiring only Node 20 or newer to run."
+        "Hugging Face has finalized Agentic Resource Discovery (ARD) 1.0 alongside the Open Knowledge Format (OKF) specification to standardize how AI agents find and query structured datasets. Rather than forcing agents to navigate hardcoded endpoints or fill context windows with dense tool documentation, ARD provides a runtime discovery layer using standardized media-type envelopes.",
+        "Coinciding with the specification, Hugging Face released Banyan, a discovery service covering more than 125,000 public variables from sources like the SEC, World Bank, and US Census. OKF represents data metadata using Markdown cards detailing measurement variables, units, and source templates, allowing agents to fetch accurate live data directly from official publishers."
       ],
       "takeaways": [
-        "Acts as a deterministic tarpit honeypot specifically targeting AI attack agents",
-        "Continuously generates fake service paths and tokens to waste LLM resources",
-        "Runs locally on Node 20 with zero external database dependencies"
+        "ARD 1.0 standardizes agentic discovery for tools, skills, and open data sources",
+        "Open Knowledge Format (OKF) uses Markdown cards to explain data variables to LLMs",
+        "Banyan exposes over 125,000 public datasets via an open Model Context Protocol (MCP) endpoint"
       ],
       "topics": [
         "agents"
       ],
       "videos": [],
       "source": {
-        "name": "Hacker News",
-        "url": "https://github.com/colombo-77/trapman"
+        "name": "Hugging Face",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
       },
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "auto": true
     },
     {
-      "id": "a0a64d9598",
-      "section": "community",
-      "kind": "news",
-      "cat": "Models",
-      "hue": 24,
-      "art": "stack",
-      "read": 1,
-      "featured": false,
-      "depth": "short",
-      "title": "60 of our biggest announcements in 2026",
-      "blurb": "Google published a year-end retrospective highlighting 60 major announcements from 2026 across Gemini models, Gemma open weights, and hardware developments.",
-      "body": [
-        "Google released a retrospective covering 60 product and AI announcements made throughout 2026. The recap highlighted new core model releases, including Gemini 3.1 Pro, Gemini 3 Deep Think, Gemini Omni, and the end-of-year Titanium and Helium models, alongside open-weights updates like Gemma 4.",
-        "Hardware and media tooling milestones were also featured, such as the TPU 8t and TPU 8i processors, the Googlebook laptop, and generative media tools including Nano Banana 2, Flow, and Lyria 3. The company also integrated Gemini features across Search, Docs, Maps, and Android throughout the year."
-      ],
-      "takeaways": [
-        "Summarizes Google's 2026 releases across Gemini models, Gemma 4, and TPUs",
-        "Highlights creative AI tools including Flow, Lyria 3, and Nano Banana 2",
-        "Tracks model expansion across enterprise, open-source, and on-device hardware"
-      ],
-      "topics": [],
-      "videos": [],
-      "source": {
-        "name": "Google AI",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
-      },
-      "date": "2026-12-29",
-      "auto": true
-    },
-    {
-      "id": "a2688f4fd5",
+      "id": "a742397e40",
       "section": "community",
       "kind": "research",
       "cat": "Research",
@@ -223,59 +213,59 @@
       "read": 2,
       "featured": false,
       "depth": "standard",
-      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-      "blurb": "A research study examines latent hidden states in multi-agent LLMs, finding that shared peer context significantly aligns internal representations across models.",
+      "title": "When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use",
+      "blurb": "Researchers have developed EarliestBlame, a method that uses tool execution replays to prevent AI agents from triggering unnecessary access to sensitive records.",
       "body": [
-        "A research paper investigates how multi-agent LLM representations align during collaboration when processing shared versus individual context. Examining three identical models on the GSM8K and MATH benchmarks, researchers evaluated final-layer, last-token hidden states after agents were exposed to their own prior answers or shared peer responses.",
-        "The findings show that sharing peer answers substantially reduces state variance outside a shared linear subspace, drawing agent representations closer regardless of context length or whether answers already agree. Additionally, the study demonstrated that sparse-dictionary features labeled as 'private' often fail to track agent-specific information consistently, warning against using absolute thresholds to identify private features.",
-        "Understanding how LLM hidden states align helps developers build more efficient multi-agent systems and latent communication protocols."
+        "A research paper on tool-using AI agents introduces EarliestBlame, a method designed to enforce least-privilege security by addressing out-of-order action selection. In many agentic workflows, an agent can make sensitive data access unavoidable simply by performing standard steps in the wrong sequence, such as destroying a source file before saving its non-sensitive aggregate summary.",
+        "EarliestBlame works by replaying tool executions to pinpoint the exact step where an agent lost the ability to complete a task without accessing restricted records. Evaluated across 173 tasks, standard trajectory preference learning caused four out of six tested models to prematurely destroy data sources in over 22 cases each. Implementing EarliestBlame increased successful task completions without avoidable sensitive access by 9.8 percentage points on Qwen2.5-14B.",
+        "Enforcing least-privilege boundaries in autonomous agents is critical when granting them access to proprietary studio assets or private client databases."
       ],
       "takeaways": [
-        "Sharing peer context significantly reduces internal state variance among multi-agent LLMs",
-        "State alignment occurs even when final answers are already consistent",
-        "Sparse-dictionary 'private' feature labels do not reliably indicate agent-specific data"
+        "Identifies out-of-order tool actions that force unnecessary sensitive record access",
+        "Uses execution replays to construct distinct penalty preferences for task loss and recovery",
+        "Improved safe task execution by 9.8 percentage points on Qwen2.5-14B"
       ],
       "topics": [
+        "tool use",
         "agents",
-        "agent",
-        "model"
+        "agent"
       ],
       "videos": [],
       "source": {
         "name": "arXiv Agents",
-        "url": "https://arxiv.org/abs/2612.49102v1"
+        "url": "https://arxiv.org/abs/2612.50914v1"
       },
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a73e33bba9",
+      "id": "abdc1b47f6",
       "section": "community",
       "kind": "brief",
       "cat": "Research",
       "hue": 258,
-      "art": "matrix",
+      "art": "wave",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
-      "blurb": "BlenderWorks introduces a 67-task benchmark evaluating whether multimodal coding agents can handle production 3D tasks in Blender across modeling…",
+      "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
+      "blurb": "PrefixSplat introduces a training-free level-of-detail algorithm for multi-camera 3D Gaussian Splatting that reduces data redundancy while…",
       "body": [],
       "takeaways": [
-        "Presents a 67-task benchmark for Blender 3D production workflows",
-        "Uses a Bind-then-Probe evaluation system with 505 executable geometric and kinematic checks",
-        "Top frontier models solved under half of complex 3D tasks completely"
+        "Training-free level-of-detail method for multi-camera 3DGS",
+        "Reduces unique original record counts by 25.7% to 29.8%"
       ],
       "topics": [
-        "blender",
-        "animation"
+        "gaussian splatting",
+        "simulation",
+        "rendering"
       ],
       "videos": [],
       "source": {
         "name": "arXiv Graphics",
-        "url": "https://arxiv.org/abs/2612.43824v1"
+        "url": "https://arxiv.org/abs/2612.51054v1"
       },
-      "date": "2026-12-27",
+      "date": "2026-12-31",
       "auto": true
     },
     {
@@ -289,11 +279,11 @@
       "featured": false,
       "depth": "short",
       "title": "Building the World of CHAOSGOD, a Dark Fantasy Short Film",
-      "blurb": "Writer and director Elliott Gonzo breaks down the short film CHAOSGOD, detailing its combination of physical sets, Unreal Engine environments, and…",
+      "blurb": "Director Elliott Gonzo detailed the production breakdown of his dark fantasy short film CHAOSGOD, detailing how physical set builds were integrated…",
       "body": [],
       "takeaways": [
-        "Combines physical set construction with Unreal Engine virtual environments",
-        "Focuses on lighting techniques for dark fantasy narrative filmmaking"
+        "Combines physical set builds with Unreal Engine virtual production",
+        "Focuses on practical lighting and virtual environment integration"
       ],
       "topics": [
         "vfx",
@@ -309,7 +299,7 @@
       "auto": true
     },
     {
-      "id": "ad6426c53d",
+      "id": "a19ac02c9a",
       "section": "community",
       "kind": "brief",
       "cat": "VFX & CG",
@@ -318,48 +308,51 @@
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "2D Soulslike Series Salt And Sanctuary Returns With Third Game",
-      "blurb": "Ska Studios has announced Salt and Sacrilege, the third entry in its 2D Soulslike action-RPG series featuring interconnected open-world exploration…",
+      "title": "Tim Sweeney Says Game Developers Have \"A Few Months\" to Adapt to AI, Not Years",
+      "blurb": "Epic Games CEO Tim Sweeney stated that game developers have only a few months to adapt to generative AI tools before facing severe competitive risks.",
       "body": [],
       "takeaways": [
-        "Features parry-focused combat and four unique schools of magic",
-        "Offers seamless online and local co-op across an interconnected open world"
+        "Epic CEO predicts short adaptation window for studio AI integration",
+        "Unreal Engine 6 plans to integrate AI features and phase out Blueprints"
       ],
       "topics": [
-        "character"
+        "unreal"
       ],
       "videos": [],
       "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/2d-soulslike-series-salt-and-sanctuary-returns-with-third-game/"
+        "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/"
       },
       "date": "2026-12-30",
       "auto": true
     },
     {
-      "id": "a96b42833d",
+      "id": "a9e7766d87",
       "section": "community",
       "kind": "brief",
       "cat": "VFX & CG",
       "hue": 342,
-      "art": "text",
+      "art": "graph",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Explore a Mysterious World & Solve Puzzles in This Animal Well-Like 2D Adventure",
-      "blurb": "Gentle Giant announced MONOMOON, a non-linear atmospheric Metroidvania centered on moonlight-guided puzzle solving in a tiny open world.",
+      "title": "Oscar Shortlist Interviews: Director Alice Guimarães’ Favorite Shot From ‘Because Today Is Saturday’ (EXCLUSIVE)",
+      "blurb": "Director Alice Guimarães broke down a hallway scene from her Oscar-shortlisted hand-drawn animated film 'Because Today Is Saturday', explaining how…",
       "body": [],
       "takeaways": [
-        "Integrates moonlight mechanics into environmental 2D puzzle solving",
-        "Emphasizes non-linear, clue-driven open-world exploration"
+        "Analyzes off-screen staging in hand-drawn short animation",
+        "Highlights static camera composition to convey domestic tension"
       ],
-      "topics": [],
+      "topics": [
+        "animation",
+        "character"
+      ],
       "videos": [],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/explore-a-mysterious-world-solve-puzzles-in-this-animal-well-like-2d-adventure/"
+        "name": "Cartoon Brew",
+        "url": "https://www.cartoonbrew.com/awards/alice-guimaraes-favorite-shot-because-today-is-saturday-exclusive-271289.html"
       },
-      "date": "2026-12-31",
+      "date": "2026-12-30",
       "auto": true
     }
   ]
