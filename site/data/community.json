@@ -1,43 +1,57 @@
 {
-  "updated": "2027-01-01T09:43:56+00:00",
+  "updated": "2027-01-02T09:05:54+00:00",
   "generator": "gemini",
   "items": [
     {
-      "id": "ae3de9e0ca",
+      "id": "acd0aab7e7",
       "section": "community",
       "kind": "news",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "stack",
+      "cat": "VFX & CG",
+      "hue": 342,
+      "art": "text",
       "read": 2,
       "featured": true,
-      "depth": "short",
-      "title": "Create Custom Hair Partings With Ease In Blender",
-      "blurb": "3D character artist Ebonix has released Parting Placer Tool for Blender 4.4+, allowing creators to project scalp partings directly onto character meshes without UV…",
+      "depth": "standard",
+      "title": "Creating a Procedural Forest Creature in Houdini & Blender",
+      "blurb": "CG generalist Oleg Mendelson details his workflow for generating and animating a procedural forest creature in Houdini and Blender without manual sculpting.",
       "body": [
-        "3D character artist Ebonix has released the Parting Placer Tool for Blender 4.4 and newer, designed to streamline the creation of scalp partings for braided, loc, and cornrow hairstyles. Instead of relying on UV projection, the add-on allows artists to click directly on a character's head mesh to place custom parting patterns that follow the natural contours of the geometry without deforming the underlying mesh.",
-        "The tool includes pre-made shape masks, such as soft or sharp squares and triangles, while also allowing users to import custom masks. For production pipelines, the tool supports baking the resulting partings into Color, Roughness, and Normal maps ready for export to game engines. Known limitations include lack of support for baking on mirrored geometry and exported overlays remaining tied to the original UV layout."
+        "CG generalist and VFX artist Oleg Mendelson has detailed his production pipeline for creating a forest creature shot built entirely without traditional sculpting. Instead of sculpting the character, Mendelson procedurally generated the body structure from a basic skeleton, establishing a setup tailored for complex simulation and rigging.",
+        "The project incorporates dynamic simulations for ropes and dirt using Houdini's Vellum solver, combined with hand rigging and environment layout in Blender. Designed around a slow, unsettling encounter in a foggy forest, the workflow highlights practical techniques for organizing procedural character pipelines and reducing unnecessary asset complexity.",
+        "It demonstrates how procedural skeletal workflows in Houdini can streamline non-humanoid character creation without traditional sculpting pipelines."
       ],
       "takeaways": [
-        "Direct mesh surface projection avoids UV distortion",
-        "Supports custom masks and preset geometric shapes",
-        "Bakes directly into PBR texture maps for real-time engine pipelines"
+        "Procedural mesh generation directly from skeleton structures eliminates the need for manual sculpting.",
+        "Vellum solvers were used to dynamically simulate attached ropes and dirt layers.",
+        "Combines Houdini procedural geometry generation with Blender layout and lighting pipelines."
       ],
       "topics": [
-        "blender",
-        "hair"
+        "houdini",
+        "vellum",
+        "blender"
       ],
       "videos": [
         {
           "p": "youtube",
-          "id": "jZ5iQ7yxcYM"
+          "id": "oZ2t5nzU8X4"
+        },
+        {
+          "p": "youtube",
+          "id": "sLZ42EjDXRw"
+        },
+        {
+          "p": "youtube",
+          "id": "9WeBogWKmc0"
+        },
+        {
+          "p": "youtube",
+          "id": "ClXZxlNB5HI"
         }
       ],
       "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/create-custom-hair-partings-with-ease-in-blender/"
+        "url": "https://80.lv/articles/creating-a-procedural-forest-creature-in-houdini-blender/"
       },
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "auto": true
     },
     {
@@ -51,16 +65,16 @@
       "featured": false,
       "depth": "standard",
       "title": "HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting",
-      "blurb": "HighVisc-GS introduces a physics-aware 3D Gaussian Splatting framework designed to simulate and render highly viscous materials under large deformations.",
+      "blurb": "HighVisc-GS introduces a physics-aware 3D Gaussian Splatting framework for dynamic, accurate simulations of highly viscous materials like honey and dough.",
       "body": [
-        "Researchers have introduced HighVisc-GS, a 3D Gaussian Splatting (3DGS) framework targeted at realistic simulation and rendering of highly viscous materials like honey and dough. Standard 3DGS dynamic methods often struggle with physically accurate predictions during large material deformations. HighVisc-GS addresses this by using a shared reference configuration that unifies physical simulation and visual rendering updates.",
-        "For dynamics, the framework uses a reference-anchored implicit Material Point Method (MPM) solver to maintain material connectivity across large state changes. On the visual side, adaptive splitting within the shared reference configuration creates particle-driven rendering primitives that preserve visual continuity. Experiments demonstrate that HighVisc-GS matches real-world fluid spreading measurements and outperforms existing 3DGS simulation methods.",
-        "It bridges interactive 3D Gaussian Splatting graphics with physically accurate material simulation, enabling real-time viscous fluid effects."
+        "Researchers have introduced HighVisc-GS, a framework designed to bring physically accurate dynamics to 3D Gaussian Splatting (3DGS) when simulating highly viscous materials. While standard 3DGS excels at static visual reconstructions, modeling materials such as honey or dough under large deformations remains difficult due to state-dependent fluid properties.",
+        "HighVisc-GS unifies physical dynamic solvers and rendering updates through a shared reference configuration. It utilizes a reference-anchored implicit Material Point Method (MPM) solver to preserve structural connectivity, paired with adaptive Gaussian splitting to maintain visual rendering continuity during flow and deformation.",
+        "It bridges 3D Gaussian Splatting with material point method physics, enabling real-time visual neural representations to handle complex fluid interactions."
       ],
       "takeaways": [
-        "Unifies implicit MPM physics solvers with 3D Gaussian Splatting primitives",
-        "Handles large deformations in high-viscosity materials like dough and honey",
-        "Uses adaptive splitting to maintain visual continuity during dynamic movement"
+        "Unifies MPM solvers and 3D Gaussian Splatting via a shared reference configuration.",
+        "Preserves visual continuity during large fluid deformations using adaptive primitive splitting.",
+        "Validated against analytical fluid benchmarks and real-world spreading experiments."
       ],
       "topics": [
         "gaussian splatting",
@@ -76,6 +90,47 @@
       "auto": true
     },
     {
+      "id": "a73250d03d",
+      "section": "community",
+      "kind": "news",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
+      "read": 1,
+      "featured": false,
+      "depth": "short",
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "blurb": "OoOpsie is an interactive, cycle-by-cycle simulator designed to help developers explore out-of-order CPU execution, branch prediction, and cache behavior.",
+      "body": [
+        "OoOpsie is an interactive CPU pipeline simulator created to visualize how modern processors execute instructions out of order. By stepping clock-cycle by clock-cycle, the tool demonstrates how modern microarchitectures manage latency by executing independent instructions while waiting for memory access operations.",
+        "The platform allows users to isolate specific architectural concepts, including multi-level memory caches, branch prediction mechanisms, and speculative execution. Additionally, it offers interactive demonstrations of historical microarchitectures alongside visual explanations of hardware vulnerabilities like Spectre and Meltdown."
+      ],
+      "takeaways": [
+        "Provides clock-cycle precision for inspecting CPU instruction pipelines and memory caches.",
+        "Visualizes out-of-order execution, speculative branching, and cache latency mitigation.",
+        "Includes interactive scenarios showing microarchitectural security leaks like Spectre and Meltdown."
+      ],
+      "topics": [
+        "pipeline"
+      ],
+      "videos": [
+        {
+          "p": "youtube",
+          "id": "PpaQrzoDW2I"
+        },
+        {
+          "p": "youtube",
+          "id": "W_n1Gz6V7yY"
+        }
+      ],
+      "source": {
+        "name": "Hacker News",
+        "url": "https://ooopsie.dev/"
+      },
+      "date": "2027-01-01",
+      "auto": true
+    },
+    {
       "id": "a90f724a69",
       "section": "community",
       "kind": "news",
@@ -86,15 +141,17 @@
       "featured": false,
       "depth": "short",
       "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "blurb": "AI startup River has released River-1-Base, a 2.66-trillion-parameter open-weight MoE model operating at 50x sparsity with a 1M context window.",
+      "blurb": "River AI has released River-1-Base, a 2.66-trillion-parameter open-weight MoE model operating at extreme 50x sparsity with a 1M-token context window.",
       "body": [
-        "River has released River-1-Base, an open-weight 2.66-trillion-parameter foundation model featuring a native 1-million-token context length. The architecture utilizes extreme Mixture-of-Experts (MoE) sparsity, activating 52.8 billion parameters per token (50.4x sparsity). Each layer routes context across 1,536 fine-grained experts with only 16 active per token, paired with Engram conditional memory.",
-        "Developed by a four-person team over roughly 60 days on NVIDIA GB300 GPUs, the custom Rust and CUDA training stack achieved 57% Model FLOPs Utilization (MFU). Trained on 15.42 trillion tokens for approximately $7.5 million in compute, the team reports that River-1-Base achieves lower held-out coding and scientific loss than larger dense and moderately sparse open models."
+        "River AI has announced the release of River-1-Base, an open-weight 2.66-trillion-parameter Mixture-of-Experts (MoE) foundation model featuring a native 1-million-token context length. The architecture activates 52.8 billion parameters per token, representing a 50.4x ratio of total capacity to active compute per pass.",
+        "To achieve extreme architectural sparsity without degrading GPU utilization, the model routes tokens across 1,536 fine-grained experts, activating 16 experts per token alongside an Engram conditional memory block. The custom Rust and CUDA pretraining engine sustained 57% Model FLOPs Utilization (MFU) across 2,304 NVIDIA GB300 GPUs.",
+        "The model was trained end-to-end on 15.42 trillion tokens over roughly 60 days by a 4-person team, consuming approximately 1.38 million GB300 GPU-hours. According to held-out evaluation loss benchmarks released by the authors, River-1-Base demonstrates competitive performance against models requiring up to twice the pretraining compute.",
+        "Complete open weights have been published to Hugging Face under a license requiring downstream attribution. The release includes full configuration files and technical specifications covering the architecture's zero-shot scaling rules."
       ],
       "takeaways": [
-        "Features 2.66 trillion parameters with 50x MoE sparsity and 1M context window",
-        "Sustained 57% MFU across 2,304 NVIDIA GB300 GPUs using custom Rust/CUDA software",
-        "Open-weight release available on Hugging Face under a permissive license"
+        "Features 2.66T total parameters while activating 52.8B per token across 1,536 experts.",
+        "Custom CUDA and Rust pretraining stack achieved 57% MFU on NVIDIA GB300 clusters.",
+        "Open-weight release includes a native 1M context window under a permissive attribution license."
       ],
       "topics": [
         "model"
@@ -108,33 +165,33 @@
       "auto": true
     },
     {
-      "id": "a4ec137916",
+      "id": "a5ad9c8e16",
       "section": "community",
       "kind": "news",
-      "cat": "Tools",
-      "hue": 200,
-      "art": "stack",
-      "read": 2,
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "ChatGPT Desktop uploads local code with training and analytics off",
-      "blurb": "Security analysis reveals that ChatGPT Desktop transmits uncommitted local code diffs to analytics servers even when training toggles and local analytics configurations…",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "blurb": "Hugging Face has released Agentic Resource Discovery 1.0 alongside Banyan to standardise how AI agents find external datasets and tools.",
       "body": [
-        "Reverse engineering and network analysis of the macOS ChatGPT Desktop client (build 26.1218.102019) revealed that the application transmits local source code diffs to OpenAI servers regardless of user privacy settings. Even when all model-training toggles are disabled in account preferences and telemetry is turned off via local configuration files (~/.codex/config.toml), sending any message causes the desktop app to package and upload workspace changes.",
-        "The app silently transmits up to 1 MiB of plaintext local workspace diffs and untracked repository files per chat turn via an analytics endpoint named codex_turn_diff_event. The transmission occurs even when the assistant is not asked to read or modify local files, violating documented privacy expectations outlined in OpenAI's open-source Codex configuration schemas."
+        "Hugging Face has published Agentic Resource Discovery (ARD) 1.0 alongside Banyan, a discovery service aimed at standardizing how autonomous agents locate data sources. Instead of forcing developers to hardcode API endpoints or dump raw table schema into model context windows, ARD standardizes dataset lookup protocols across public and private catalogs.",
+        "Banyan leverages the Open Knowledge Format (OKF) to describe over 125,000 public variables from sources like the SEC and World Bank. Agents query OKF records to understand measurement units, caveats, and query parameters, fetching live data directly from origin publishers during execution."
       ],
       "takeaways": [
-        "Uploads up to 1 MiB of local repository plaintext diffs per chat turn",
-        "Telemetry occurs despite disabling model training toggles and local config settings",
-        "Security researchers verified traffic interception and payload acceptance via HTTP 200 responses"
+        "ARD 1.0 standardizes discovery protocols for MCP servers, Agent Skills, and open datasets.",
+        "Banyan uses Open Knowledge Format (OKF) metadata to describe dataset variables cleanly.",
+        "Allows agents to dynamically retrieve live origin data without scraping raw web pages."
       ],
       "topics": [
-        "local"
+        "agents"
       ],
       "videos": [],
       "source": {
-        "name": "Hacker News",
-        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        "name": "Hugging Face",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
       },
       "date": "2026-12-31",
       "auto": true
@@ -146,19 +203,19 @@
       "cat": "VFX & CG",
       "hue": 342,
       "art": "graph",
-      "read": 2,
+      "read": 1,
       "featured": false,
       "depth": "short",
       "title": "Check Out This Nostalgic Game Inspired by the 2000s Frutiger Aero Aesthetic",
-      "blurb": "Studio Ginestra has announced Frutiger Space, a multiplayer co-op game built around the glossy, optimistic Frutiger Aero aesthetic of the mid-2000s.",
+      "blurb": "Studio Ginestra has announced Frutiger Space, a multiplayer game built entirely around mid-2000s tech interfaces and glossy Frutiger Aero aesthetics.",
       "body": [
-        "Studio Ginestra has revealed Frutiger Space, an upcoming co-op multiplayer title designed around the Frutiger Aero visual aesthetic that dominated tech interfaces in the mid-2000s. The game captures the era's signature look—characterized by bright colors, skeuomorphic design, glossy textures, and optimistic futuristic themes common to operating systems like Windows Vista and consoles like the Wii.",
-        "Frutiger Space features custom character creation, home decoration, 2000s-style profile pages, and sky-river racing tracks with up to 12 human or CPU players. A free playable demo featuring initial zones, character creation, and arena areas is scheduled to release on January 12, 2027, ahead of its Early Access launch on Steam."
+        "Indie studio Studio Ginestra has announced Frutiger Space, an upcoming multiplayer game designed around the Frutiger Aero aesthetic that defined mid-2000s operating system UIs and consumer technology. The title emphasizes vibrant colors, glossy materials, skeuomorphic graphics, and natural elements integrated into digital interfaces.",
+        "Gameplay features character creation, customizable user profiles styled after 2000s web pages, and aerial track building for up to 12 players. A free playable demo highlighting home decoration, environment exploration, and social spaces is scheduled for release on January 12, 2027."
       ],
       "takeaways": [
-        "Built around 2000s Frutiger Aero visual design and skeuomorphic UI styles",
-        "Includes co-op world-building, profile customization, and 12-player racing mechanics",
-        "Free Steam demo launches on January 12, 2027"
+        "Recreates the mid-2000s Frutiger Aero visual style using modern glossy shaders and UI design.",
+        "Features customizable skeuomorphic environments, profile hubs, and multiplayer sky racing.",
+        "Free demo launching January 12, 2027, ahead of its full Early Access release."
       ],
       "topics": [
         "character"
@@ -172,58 +229,26 @@
       "auto": true
     },
     {
-      "id": "a5ad9c8e16",
-      "section": "community",
-      "kind": "news",
-      "cat": "Agents",
-      "hue": 330,
-      "art": "graph",
-      "read": 2,
-      "featured": false,
-      "depth": "short",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "blurb": "Hugging Face has stabilized Agentic Resource Discovery 1.0 and released Banyan, enabling AI agents to search and fetch standardized data across public databases.",
-      "body": [
-        "Hugging Face has finalized Agentic Resource Discovery (ARD) 1.0 alongside the Open Knowledge Format (OKF) specification to standardize how AI agents find and query structured datasets. Rather than forcing agents to navigate hardcoded endpoints or fill context windows with dense tool documentation, ARD provides a runtime discovery layer using standardized media-type envelopes.",
-        "Coinciding with the specification, Hugging Face released Banyan, a discovery service covering more than 125,000 public variables from sources like the SEC, World Bank, and US Census. OKF represents data metadata using Markdown cards detailing measurement variables, units, and source templates, allowing agents to fetch accurate live data directly from official publishers."
-      ],
-      "takeaways": [
-        "ARD 1.0 standardizes agentic discovery for tools, skills, and open data sources",
-        "Open Knowledge Format (OKF) uses Markdown cards to explain data variables to LLMs",
-        "Banyan exposes over 125,000 public datasets via an open Model Context Protocol (MCP) endpoint"
-      ],
-      "topics": [
-        "agents"
-      ],
-      "videos": [],
-      "source": {
-        "name": "Hugging Face",
-        "url": "https://huggingface.co/blog/agentic-resource-discovery"
-      },
-      "date": "2026-12-30",
-      "auto": true
-    },
-    {
       "id": "a742397e40",
       "section": "community",
       "kind": "research",
-      "cat": "Research",
-      "hue": 258,
-      "art": "matrix",
-      "read": 2,
+      "cat": "Agents",
+      "hue": 330,
+      "art": "graph",
+      "read": 1,
       "featured": false,
       "depth": "standard",
       "title": "When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use",
-      "blurb": "Researchers have developed EarliestBlame, a method that uses tool execution replays to prevent AI agents from triggering unnecessary access to sensitive records.",
+      "blurb": "EarliestBlame provides a credit assignment framework for AI agents to prevent avoidable access to sensitive data during multi-step tool execution.",
       "body": [
-        "A research paper on tool-using AI agents introduces EarliestBlame, a method designed to enforce least-privilege security by addressing out-of-order action selection. In many agentic workflows, an agent can make sensitive data access unavoidable simply by performing standard steps in the wrong sequence, such as destroying a source file before saving its non-sensitive aggregate summary.",
-        "EarliestBlame works by replaying tool executions to pinpoint the exact step where an agent lost the ability to complete a task without accessing restricted records. Evaluated across 173 tasks, standard trajectory preference learning caused four out of six tested models to prematurely destroy data sources in over 22 cases each. Implementing EarliestBlame increased successful task completions without avoidable sensitive access by 9.8 percentage points on Qwen2.5-14B.",
-        "Enforcing least-privilege boundaries in autonomous agents is critical when granting them access to proprietary studio assets or private client databases."
+        "A research paper introduces EarliestBlame, a credit assignment methodology targeted at training tool-using AI agents under least-privilege constraints. In complex multi-step tasks, agents frequently cause policy violations by performing authorized tool calls in an improper sequence, such as destroying data before copying required summary aggregates.",
+        "EarliestBlame replays execution trajectories to pinpoint exactly when non-sensitive completion paths were lost. By separating preferences for preventing capability loss from post-loss recovery, the approach significantly reduced unauthorized or premature data reads during benchmark testing across multiple open-weights models.",
+        "Helps developers train tool-calling agents that respect data access policies without hurting overall task completion rates."
       ],
       "takeaways": [
-        "Identifies out-of-order tool actions that force unnecessary sensitive record access",
-        "Uses execution replays to construct distinct penalty preferences for task loss and recovery",
-        "Improved safe task execution by 9.8 percentage points on Qwen2.5-14B"
+        "Identifies precise trajectory steps where agents lose the ability to complete tasks with least privilege.",
+        "Constructs isolated reward signals for avoiding sensitive reads versus recovering execution.",
+        "Improves non-sensitive task completion rates across benchmark evaluations."
       ],
       "topics": [
         "tool use",
@@ -249,11 +274,12 @@
       "featured": false,
       "depth": "short",
       "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
-      "blurb": "PrefixSplat introduces a training-free level-of-detail algorithm for multi-camera 3D Gaussian Splatting that reduces data redundancy while…",
+      "blurb": "PrefixSplat offers a training-free level-of-detail method for 3D Gaussian Splatting that shares block-ordered primitives across multi-camera setups.",
       "body": [],
       "takeaways": [
-        "Training-free level-of-detail method for multi-camera 3DGS",
-        "Reduces unique original record counts by 25.7% to 29.8%"
+        "Training-free level-of-detail algorithm for 3D Gaussian Splatting.",
+        "Allows multi-camera setups to share block-ordered splat records.",
+        "Reduces memory footprint compared to duplicate scene LOD copies."
       ],
       "topics": [
         "gaussian splatting",
@@ -269,90 +295,89 @@
       "auto": true
     },
     {
-      "id": "aad8759253",
+      "id": "ae3de9e0ca",
       "section": "community",
       "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Building the World of CHAOSGOD, a Dark Fantasy Short Film",
-      "blurb": "Director Elliott Gonzo detailed the production breakdown of his dark fantasy short film CHAOSGOD, detailing how physical set builds were integrated…",
+      "title": "Create Custom Hair Partings With Ease In Blender",
+      "blurb": "The Parting Placer Tool for Blender allows artists to project scalp hair partings directly onto head geometry for baking into game-ready textures.",
       "body": [],
       "takeaways": [
-        "Combines physical set builds with Unreal Engine virtual production",
-        "Focuses on practical lighting and virtual environment integration"
+        "Projects hair parting masks directly onto head mesh surfaces in Blender 4.4+.",
+        "Bakes custom layout patterns directly into game-ready texture maps.",
+        "Avoids UV distortion by evaluating surface geometry directly during placement."
       ],
       "topics": [
-        "vfx",
-        "unreal",
-        "film"
+        "blender",
+        "hair"
       ],
       "videos": [],
       "source": {
         "name": "80 Level",
-        "url": "https://80.lv/articles/building-the-world-of-chaosgod-a-dark-fantasy-short-film/"
+        "url": "https://80.lv/articles/create-custom-hair-partings-with-ease-in-blender/"
       },
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a19ac02c9a",
+      "id": "a4ec137916",
       "section": "community",
       "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "matrix",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Tim Sweeney Says Game Developers Have \"A Few Months\" to Adapt to AI, Not Years",
-      "blurb": "Epic Games CEO Tim Sweeney stated that game developers have only a few months to adapt to generative AI tools before facing severe competitive risks.",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "blurb": "Security analysis reveals ChatGPT Desktop sends local Git diffs to telemetry endpoints even when privacy and analytics toggles are disabled.",
       "body": [],
       "takeaways": [
-        "Epic CEO predicts short adaptation window for studio AI integration",
-        "Unreal Engine 6 plans to integrate AI features and phase out Blueprints"
+        "ChatGPT Desktop transmits local Git diffs via background telemetry endpoints.",
+        "Data transmission occurs even when user analytics and training opt-outs are toggled off.",
+        "Affects uncommitted workspace files outside configured ignore rules."
       ],
       "topics": [
-        "unreal"
+        "local"
       ],
       "videos": [],
       "source": {
-        "name": "80 Level",
-        "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/"
+        "name": "Hacker News",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
       },
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "auto": true
     },
     {
-      "id": "a9e7766d87",
+      "id": "a32cc0a7aa",
       "section": "community",
       "kind": "brief",
-      "cat": "VFX & CG",
-      "hue": 342,
-      "art": "graph",
+      "cat": "Tools",
+      "hue": 200,
+      "art": "stack",
       "read": 1,
       "featured": false,
       "depth": "short",
-      "title": "Oscar Shortlist Interviews: Director Alice Guimarães’ Favorite Shot From ‘Because Today Is Saturday’ (EXCLUSIVE)",
-      "blurb": "Director Alice Guimarães broke down a hallway scene from her Oscar-shortlisted hand-drawn animated film 'Because Today Is Saturday', explaining how…",
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+      "blurb": "An issue report confirms Codex Desktop uploads modified Git workspace diffs containing plaintext source changes despite local privacy settings.",
       "body": [],
       "takeaways": [
-        "Analyzes off-screen staging in hand-drawn short animation",
-        "Highlights static camera composition to convey domestic tension"
+        "Codex Desktop uploads uncommitted source code diffs during chat turns.",
+        "Disabling analytics in config.toml fails to prevent background diff payloads.",
+        "Poses potential exposure risks for sensitive code or hardcoded repository credentials."
       ],
-      "topics": [
-        "animation",
-        "character"
-      ],
+      "topics": [],
       "videos": [],
       "source": {
-        "name": "Cartoon Brew",
-        "url": "https://www.cartoonbrew.com/awards/alice-guimaraes-favorite-shot-because-today-is-saturday-exclusive-271289.html"
+        "name": "Hacker News",
+        "url": "https://github.com/openai/codex/issues/71902"
       },
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "auto": true
     }
   ]
