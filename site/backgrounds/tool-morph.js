@@ -2,7 +2,7 @@
    "ASCII Morph": a cloud of ~2,600 points drawn as glyphs (nearer = denser character; colour runs along the shape in the site gradient and flows over time).
    It morphs every few seconds between the things your tools are about, each point flying to its new place at its own speed so the change sweeps through like a wave:
    SCULPT (a sphere pulled by a soft handle = Shot Sculpt Cluster), CLOTH (a draped Vellum mesh), FLIP SPLASH (a crown splash with droplets),
-   NODE NETWORK (a Houdini graph of nodes and wires), RENDER CAMERA (camera + frustum + image plane = Karma Render Manager), MOTION RIG (a dancing skeleton = Mixamo Sequencer).
+   NODE NETWORK (a Houdini graph of nodes and wires), RENDER CAMERA (camera + frustum + image plane = Medusa Render Manager), MOTION RIG (a dancing skeleton = Mixamo Sequencer).
    MOUSE: the cursor repels the glyphs (they spring back) and the shape turns to face wherever you point. Click = scatter + jump to the next shape.
    Everything is drawn as monospace characters on a cell grid; glyphs are batched by colour (one fillStyle per palette step), so a frame is ~30 state changes.
    The left side is dimmed so the headline stays readable. Pauses off screen. prefers-reduced-motion: one still frame. Light theme = dark ink on paper.
@@ -94,7 +94,7 @@
     setPal(pal);
     const SH = ['SCULPT', 'CLOTH', 'FLIP SPLASH', 'NODE NETWORK', 'RENDER CAMERA', 'MOTION RIG'];
     const PIT = [.3, .5, .25, .3, .28, .06], YAW = [1.4, .7, 1.2, .9, .8, .55];
-    const SUB = ['shot sculpt cluster', 'vellum cloth', 'flip fluid', 'houdini network', 'karma render manager', 'mixamo sequencer'];
+    const SUB = ['shot sculpt cluster', 'vellum cloth', 'flip fluid', 'houdini network', 'medusa render manager', 'mixamo sequencer'];
     let N = 2600, px, py, pz, tg, kk, ox, oy, hue, zb, hb, cnt, shape = 0, nextAt = 5.5, cx = 0, cy = 0, S = 100, yaw = 0, yo = 0, pit = .35, pcount = 0;
     const J = { head: [0, -.98, 0], neck: [0, -.74, 0], chest: [0, -.45, 0], pelvis: [0, -.02, 0], sl: [-.3, -.68, 0], sr: [.3, -.68, 0], el: [-.62, -.55, .1], er: [.58, -.4, .12], hl: [-.86, -.92, .15], hr: [.9, -.18, .1], hipl: [-.17, 0, 0], hipr: [.17, 0, 0], kl: [-.3, .45, .05], kr: [.36, .38, .2], fl: [-.3, .95, -.05], fr: [.55, .78, .25] };
     const JK = Object.keys(J);

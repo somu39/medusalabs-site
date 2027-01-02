@@ -87,7 +87,7 @@
 
     const NP = 28;
     setPal(ramp([STOPS[0], STOPS[1], WHITE], NP).concat(ramp([STOPS[2], WHITE], NP)));
-    const MSG = ['SHOT SCULPT CLUSTER', 'KARMA RENDER MANAGER', 'MIXAMO SEQUENCER', 'HOUDINI DIGITAL ASSETS', 'BUILT ON REAL SHOTS'];
+    const MSG = ['SHOT SCULPT CLUSTER', 'MEDUSA RENDER MANAGER', 'MIXAMO SEQUENCER', 'HOUDINI DIGITAL ASSETS', 'BUILT ON REAL SHOTS'];
     const UNITS = MSG.map((s) => s + '   //   ');
     const RAINCH = '01<>/\\|+=*#:;ABCDEFXYZ', RING = [58, 43, 42, 43];
     let ys, sp, ln, lit, rainK, rainC, shocks = [], lens = { x: 0, y: 0, R: 0 }, Rpx = 120, decoded = 0;

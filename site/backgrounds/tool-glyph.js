@@ -2,7 +2,7 @@
    A sculptable donut drawn entirely in text characters, and it is a small poster for your three tools:
    - SHOT SCULPT CLUSTER: a soft-falloff handle pulls the surface out, with the same heat-map idea as the tool (violet -> pink -> orange).
      The handle follows your cursor, sticks to the surface as the donut spins, and idles along its own path when you are elsewhere. Click = a big pull + ripple.
-   - KARMA RENDER MANAGER: three render "buckets" sweep the shape in a spiral (orange bracket frames, noisy glyphs while rendering). Finished buckets turn
+   - MEDUSA RENDER MANAGER: three render "buckets" sweep the shape in a spiral (orange bracket frames, noisy glyphs while rendering). Finished buckets turn
      into the full-colour final image and slowly fall back to the dim live preview, so a bright band keeps sweeping around.
    - MIXAMO SEQUENCER: the little status lines in the corner count the clip frame, like a timeline.
    RENDERING: Canvas2D. Every cell raymarches a small signed-distance donut (lumps + the handle's gaussian pull), shades it, and picks a glyph from a density
@@ -245,7 +245,7 @@
       if (wide) {
         ctx.font = '600 11px ' + FONT; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
         const frame = String(Math.floor(time * 24) % 10000).padStart(4, '0'), n = Math.min(buckets.length, sweep.next), push = (amp >= 0 ? '+' : '') + amp.toFixed(2);
-        const lines = ['mix.seq   clip=idle_loop   f=' + frame, 'ssc.ctrl  handle=01   r=' + SIG.toFixed(2) + "  push=" + push, 'krm.bkt   ' + String(n).padStart(3, '0') + '/' + String(buckets.length).padStart(3, '0') + '   ' + Math.round(100 * n / Math.max(1, buckets.length)) + '%'];
+        const lines = ['mix.seq   clip=idle_loop   f=' + frame, 'ssc.ctrl  handle=01   r=' + SIG.toFixed(2) + "  push=" + push, 'mrm.bkt   ' + String(n).padStart(3, '0') + '/' + String(buckets.length).padStart(3, '0') + '   ' + Math.round(100 * n / Math.max(1, buckets.length)) + '%'];
         ctx.fillStyle = css(mix(BG, INK, .55));
         lines.forEach((s, i) => ctx.fillText(s, W - 24, Ht - 24 - (lines.length - 1 - i) * 15));
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';

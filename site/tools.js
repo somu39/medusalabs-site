@@ -11,7 +11,7 @@
                 { type: 'drive', src: '<Google Drive file ID>', caption: 'Demo' }   <- file shared as "Anyone with the link" ]
      Empty media = no gallery shown.                                                          */
   const products = [
-    { id: 'krm', name: 'Karma Render Manager', cats: ['Houdini', 'Rendering'], art: 'queue', hue: [24, -30],
+    { id: 'krm', name: 'Medusa Render Manager', cats: ['Houdini', 'Rendering'], art: 'queue', hue: [24, -30],
       featured: true, badge: 'In development',
       blurb: 'A background render farm for Karma. Queue, prioritise and resume renders even after Houdini is closed.',
       features: ['Background agent keeps rendering with Houdini closed', 'Priorities, parallel slots and resume', 'Job database saved next to your .hip', 'Standalone Render Manager window', 'Installs itself from the HDA'],

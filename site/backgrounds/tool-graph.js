@@ -1,5 +1,5 @@
 /* BACKGROUND: "Tool Graph"
-   Your three tools as live nodes in a pipeline: Mixamo Sequencer + Animated Body -> Shot Sculpt Cluster -> Karma Render Manager -> EXR.
+   Your three tools as live nodes in a pipeline: Mixamo Sequencer + Animated Body -> Shot Sculpt Cluster -> Medusa Render Manager -> EXR.
    Drag any node (the rest of the graph stretches and springs back), hover to light up its wires,
    click a tool node to open its product popup. Faint ambient nodes drift behind, like the Node Network.
    Select it with ?bg=tool-graph */
@@ -15,7 +15,7 @@
       { id: 'mix', tool: true, title: 'Mixamo Sequencer', sub: 'Animation', hue: 205, icon: 'clips', nx: .12, ny: .16 },
       { id: 'cache', title: 'Animated Body', sub: 'Input', hue: 150, icon: 'cache', nx: .12, ny: .64, small: true },
       { id: 'ssc', tool: true, title: 'Shot Sculpt Cluster', sub: 'CFX', hue: 24, icon: 'cluster', nx: .5, ny: .4 },
-      { id: 'krm', tool: true, title: 'Karma Render Manager', sub: 'Rendering', hue: 340, icon: 'queue', nx: .88, ny: .62 },
+      { id: 'krm', tool: true, title: 'Medusa Render Manager', sub: 'Rendering', hue: 340, icon: 'queue', nx: .88, ny: .62 },
       { id: 'out', title: 'EXR Sequence', sub: 'Output', hue: 265, icon: 'frame', nx: .88, ny: .93, small: true }
     ];
     const by = Object.fromEntries(gn.map(n => [n.id, n]));
@@ -33,6 +33,7 @@
       wN = wide ? Math.min(200, W * .14) : Math.min(150, W * .3);
       for (const n of gn) {
         n.w = n.small ? wN * .8 : wN; n.h = (n.small ? .74 : 1) * Math.max(44, wN * .29);
+        ctx.font = '600 9px "Plus Jakarta Sans",system-ui,sans-serif'; if (n.title) n.w = Math.max(n.w, Math.ceil(ctx.measureText(n.title).width) + 62);   // long titles get a wider node
         n.hx = W * (reg.x + reg.w * n.nx); n.hy = H * (reg.y + reg.h * n.ny);
         if (!n.placed) { n.x = n.hx; n.y = n.hy; n.placed = true; }
       }
